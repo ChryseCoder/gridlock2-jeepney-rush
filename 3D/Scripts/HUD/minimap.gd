@@ -13,6 +13,7 @@ extends Control
 @export var map_screen_offset: Vector2 = Vector2(0, 0)
 
 @export_group("Map Markers")
+@export_range(0.0, 30.0, 1.0) var player_marker_padding: float = 8.0
 @export_range(1.0, 200.0, 1.0) var passenger_detection_radius: float = 40.0
 @export var destination_marker_color: Color = Color("fb4140ff")
 @export var passenger_marker_color: Color = Color("7bf45aff")
@@ -114,12 +115,24 @@ func _process(_delta):
 	# Map texture and marker can have different parent transforms.
 	player_marker.pivot_offset = player_marker.size / 2.0
 	player_marker.rotation = -player.global_rotation.y
-	player_marker.position = _position_in_control(
-		map_position,
-		player_marker.get_parent() as CanvasItem
-	) - player_marker.size / 2.0
+	_position_player_marker(map_position)
 
 	_update_map_markers()
+
+
+func _position_player_marker(map_position: Vector2) -> void:
+	# Measure the rotated/scaled icon in the clipping rectangle's coordinates.
+	var relative := map_clip.get_global_transform().affine_inverse() * player_marker.get_global_transform()
+	var half := player_marker.size / 2.0
+	var extent := Vector2(
+		absf(relative.x.x) * half.x + absf(relative.y.x) * half.y,
+		absf(relative.x.y) * half.x + absf(relative.y.y) * half.y
+	)
+	var margin := (extent + Vector2.ONE * player_marker_padding).min(map_clip.size / 2.0)
+	var point := _position_in_control(map_position, map_clip).clamp(margin, map_clip.size - margin)
+	var parent := player_marker.get_parent() as CanvasItem
+	var parent_point := parent.get_global_transform().affine_inverse() * (map_clip.get_global_transform() * point)
+	player_marker.position = parent_point - half
 
 
 func _world_to_map_position(world_position: Vector3) -> Vector2:
