@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 @export var path_node: Path3D
+var spawn_reservation: int = 0
+@onready var traffic_population: Node = get_node("/root/TrafficPopulation")
 @onready var shape_cast: ShapeCast3D = $ShapeCast3D
 
 # All driving values use world units, independently of the model's scale.
@@ -31,13 +33,11 @@ func _ready() -> void:
 		push_warning("NPC vehicle needs a nonempty route with at least two points.")
 		set_physics_process(false)
 		return
-	path_points = path_node.curve.get_baked_points()
+	# Packed arrays share their buffer until written; never mutate cached points.
+	path_points = traffic_population.route_points(path_node)
 	if path_points.size() < 2:
-		push_warning("NPC route has no traversable baked segments.")
 		set_physics_process(false)
 		return
-	for i in range(path_points.size()):
-		path_points[i] = path_node.to_global(path_points[i])
 	# Planarity is enforced below; a native Y lock can retain the spawn height.
 	axis_lock_linear_y = false
 	global_position = path_points[0]
@@ -58,6 +58,10 @@ func _ready() -> void:
 		if barrier is PhysicsBody3D:
 			add_collision_exception_with(barrier)
 			shape_cast.add_exception(barrier)
+
+	if not traffic_population.register_vehicle(self, spawn_reservation):
+		set_physics_process(false)
+		queue_free()
 
 func _physics_process(delta: float) -> void:
 	if path_points.is_empty() or delta <= 0.0:

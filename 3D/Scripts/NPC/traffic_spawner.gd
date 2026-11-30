@@ -2,61 +2,36 @@ extends Node3D
 
 @export var npc_car_scene: PackedScene
 @export var traffic_path: Path3D
-@export var spawn_interval: float = 4.0 # Spawns a new car every 4 seconds
+@export var spawn_interval: float = 4.0
 @export var camera: Camera3D
 @export_range(0.5, 10.0, 0.1) var minimum_spawn_distance: float = 2.0
-
 var spawn_timer: Timer
 
-func _ready():
-	# Create and configure the timer entirely in code
+func _ready() -> void:
 	spawn_timer = Timer.new()
-	spawn_timer.wait_time = spawn_interval
-	spawn_timer.autostart = true
+	spawn_timer.one_shot = true
 	spawn_timer.timeout.connect(_on_timer_timeout)
-	
 	add_child(spawn_timer)
+	_schedule(true)
 
-func _on_timer_timeout():
-	if not npc_car_scene or not traffic_path or not camera:
+func _schedule(first: bool = false) -> void:
+	var interval := maxf(0.1, spawn_interval * TrafficPopulation.spawn_interval_multiplier)
+	# Dephase entrances without polling, while retaining each authored base rate.
+	spawn_timer.start(interval * randf_range(0.8, 1.2) if first else interval * randf_range(0.95, 1.05))
+
+func _on_timer_timeout() -> void:
+	_schedule()
+	var request := TrafficPopulation.request_spawn(traffic_path, camera, npc_car_scene, minimum_spawn_distance)
+	if request.is_empty():
 		return
-
-	var spawn_position = traffic_path.curve.sample_baked(0.0)
-	spawn_position = traffic_path.to_global(spawn_position)
-
-	# Don't spawn if the player can currently see the spawn point.
-	if camera.is_position_in_frustum(spawn_position):
+	var vehicle = npc_car_scene.instantiate()
+	if not vehicle is CharacterBody3D or not "spawn_reservation" in vehicle:
+		vehicle.free()
+		TrafficPopulation.cancel_spawn(request.token)
 		return
-
-	# Routes can share a lane entrance and trigger in the same frame.
-	if _spawn_is_occupied(spawn_position):
-		return
-
-	var new_car = npc_car_scene.instantiate()
-
-	new_car.path_node = traffic_path
-
-	add_child(new_car)
-	
-	var start_pos = traffic_path.curve.sample_baked(0.0)
-	var next_pos = traffic_path.curve.sample_baked(1.0)
-
-	start_pos = traffic_path.to_global(start_pos)
-	next_pos = traffic_path.to_global(next_pos)
-
-	new_car.global_position = start_pos
-	new_car.look_at(next_pos, Vector3.UP)
-
-
-func _spawn_is_occupied(spawn_position: Vector3) -> bool:
-	for group in [&"npc_vehicles", &"Player", &"player"]:
-		for vehicle in get_tree().get_nodes_in_group(group):
-			if not vehicle is Node3D:
-				continue
-			var offset: Vector3 = vehicle.global_position - spawn_position
-			if absf(offset.y) > 1.0:
-				continue
-			offset.y = 0.0
-			if offset.length_squared() < minimum_spawn_distance * minimum_spawn_distance:
-				return true
-	return false
+	vehicle.path_node = traffic_path
+	vehicle.spawn_reservation = request.token
+	add_child(vehicle)
+	if not TrafficPopulation.vehicles.has(vehicle.get_instance_id()):
+		TrafficPopulation.cancel_spawn(request.token)
+		vehicle.queue_free()
