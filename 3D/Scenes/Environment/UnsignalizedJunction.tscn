@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://3D/Scripts/Environment/IntersectionController.gd" id="1"]
+[sub_resource type="BoxShape3D" id="Core"]
+size = Vector3(10, 1, 10)
+[sub_resource type="BoxShape3D" id="NS"]
+size = Vector3(3, 1, 4)
+[sub_resource type="BoxShape3D" id="EW"]
+size = Vector3(4, 1, 3)
+
+[node name="UnsignalizedJunction" type="Node3D" node_paths=PackedStringArray("conflict_area", "north_stop_zone", "south_stop_zone", "east_stop_zone", "west_stop_zone")]
+script = ExtResource("1")
+signalized = false
+conflict_area = NodePath("ConflictArea")
+north_stop_zone = NodePath("North")
+south_stop_zone = NodePath("South")
+east_stop_zone = NodePath("East")
+west_stop_zone = NodePath("West")
+east_rule = 2
+west_rule = 2
+
+[node name="ConflictArea" type="Area3D" parent="."]
+collision_layer = 0
+monitoring = false
+monitorable = false
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ConflictArea"]
+shape = SubResource("Core")
+[node name="North" type="Area3D" parent="."]
+position = Vector3(-1, 0, -7)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="North"]
+shape = SubResource("NS")
+[node name="South" type="Area3D" parent="."]
+position = Vector3(1, 0, 7)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="South"]
+shape = SubResource("NS")
+[node name="West" type="Area3D" parent="."]
+position = Vector3(-7, 0, 1)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="West"]
+shape = SubResource("EW")
+[node name="East" type="Area3D" parent="."]
+position = Vector3(7, 0, -1)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="East"]
+shape = SubResource("EW")

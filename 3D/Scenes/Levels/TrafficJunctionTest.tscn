@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://3D/Scripts/Environment/junction_demo.gd" id="1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Environment/UnsignalizedJunction.tscn" id="2"]
+[sub_resource type="StandardMaterial3D" id="RoadMaterial"]
+shading_mode = 0
+albedo_color = Color(0.3, 0.32, 0.35, 1)
+[sub_resource type="BoxMesh" id="NSRoad"]
+material = SubResource("RoadMaterial")
+size = Vector3(6, 0.1, 45)
+[sub_resource type="BoxMesh" id="EWRoad"]
+material = SubResource("RoadMaterial")
+size = Vector3(45, 0.1, 6)
+[node name="TrafficJunctionTest" type="Node3D"]
+script = ExtResource("1")
+[node name="Junction" parent="." instance=ExtResource("2")]
+position = Vector3(0, 2.3, 0)
+[node name="NSRoad" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2, 0)
+mesh = SubResource("NSRoad")
+[node name="EWRoad" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2, 0)
+mesh = SubResource("EWRoad")
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 40, 0)
+projection = 1
+size = 50.0
+current = true

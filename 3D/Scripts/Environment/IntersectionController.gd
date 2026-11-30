@@ -2,6 +2,22 @@ extends Node3D
 class_name IntersectionController
 
 
+const JunctionCoordinator = preload("res://3D/Scripts/Environment/junction_coordinator.gd")
+@export_group("Junction Access")
+@export var signalized: bool = true
+@export var conflict_area: Area3D
+@export_range(0.0, 120.0, 0.5) var initial_phase_offset: float = 0.0
+@export_range(0.0, 10.0, 0.1) var exit_clearance: float = 2.0
+@export_range(0.0, 5.0, 0.1) var stop_hold_time: float = 1.0
+@export_range(1.0, 60.0, 1.0) var fairness_wait: float = 8.0
+@export_range(1.0, 30.0, 0.5) var reservation_timeout: float = 5.0
+@export_enum("Disabled", "Priority", "Yield", "Stop") var north_rule: int = 1
+@export_enum("Disabled", "Priority", "Yield", "Stop") var south_rule: int = 1
+@export_enum("Disabled", "Priority", "Yield", "Stop") var east_rule: int = 1
+@export_enum("Disabled", "Priority", "Yield", "Stop") var west_rule: int = 1
+@export var debug_intersections: bool = false
+var junction: Node
+
 # =========================================================
 # TRAFFIC LIGHT STATES
 # =========================================================
@@ -82,10 +98,13 @@ func _ready() -> void:
 	TrafficManager.register_intersection(self)
 
 	_create_phase_timer()
+	junction = JunctionCoordinator.new()
+	junction.controller = self
+	add_child(junction)
 	_connect_stop_zones()
 
 	# Start traffic cycle.
-	_set_phase(Phase.NORTH_SOUTH_GREEN)
+	_start_cycle()
 
 
 func _exit_tree() -> void:
@@ -149,6 +168,10 @@ func _on_vehicle_entered_zone(
 
 	if not body.is_in_group("npc_vehicles"):
 		return
+	if approach_rule(approach) == 0:
+		body.set_traffic_light_stop(true)
+		return
+	junction.approach(body, zone, approach)
 
 	if axis == &"north_south":
 		if body not in north_south_vehicles:
@@ -184,6 +207,9 @@ func _on_vehicle_exited_zone(
 		north_south_vehicles.erase(body)
 	elif axis == &"east_west":
 		east_west_vehicles.erase(body)
+
+	if body.is_in_group("npc_vehicles"):
+		junction.leave_approach(body)
 
 	# Clear a stale stop flag after an NPC leaves the zone.
 	if body.is_in_group("npc_vehicles"):
@@ -414,7 +440,9 @@ func _update_vehicle_for_axis(
 		return
 
 
-	# NPCs currently stop only for RED.
+	if junction != null and junction.waiting.has(vehicle.get_instance_id()):
+		return # Coordinator owns this vehicle until its rear clears the junction.
+	# Legacy/direct callers retain the stop command API.
 	var should_stop: bool = (
 		state == TrafficManager.LightState.RED
 	)
@@ -439,6 +467,71 @@ func get_east_west_state() -> TrafficManager.LightState:
 # =========================================================
 # TRAFFIC LIGHT DETECTION
 # =========================================================
+
+
+func approach_rule(side: StringName) -> int:
+	return {&"north": north_rule, &"south": south_rule, &"east": east_rule, &"west": west_rule}.get(side, 0)
+
+func stop_geometry(zone: Area3D, side: StringName) -> Dictionary:
+	var shape := zone.get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if shape == null or not shape.shape is BoxShape3D:
+		return {}
+	var direction: Vector3 = {&"north": Vector3.BACK, &"south": Vector3.FORWARD, &"east": Vector3.LEFT, &"west": Vector3.RIGHT}[side]
+	direction = (global_basis * direction).normalized()
+	var half: Vector3 = shape.shape.size / 2.0
+	var basis_world := shape.global_basis
+	var extent := absf(direction.dot(basis_world.x))*half.x + absf(direction.dot(basis_world.y))*half.y + absf(direction.dot(basis_world.z))*half.z
+	return {"direction": direction, "line": shape.global_position + direction * extent}
+
+func conflict_rect() -> Rect2:
+	if conflict_area != null:
+		var shape := conflict_area.get_node("CollisionShape3D") as CollisionShape3D
+		var bounds: AABB = shape.global_transform * AABB(-shape.shape.size/2.0, shape.shape.size)
+		return Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z))
+	var lines := {}
+	for side in [&"north", &"south", &"east", &"west"]:
+		var zone: Area3D = {&"north": north_stop_zone, &"south": south_stop_zone, &"east": east_stop_zone, &"west": west_stop_zone}[side]
+		if zone != null and approach_rule(side) != 0:
+			var geometry := stop_geometry(zone, side)
+			if not geometry.is_empty():
+				lines[side] = geometry.line
+	if lines.is_empty():
+		return Rect2(Vector2(global_position.x, global_position.z)-Vector2(2,2), Vector2(4,4))
+	var points: Array = lines.values()
+	var minimum := Vector2(points[0].x, points[0].z)
+	var maximum := minimum
+	for p in points:
+		minimum = minimum.min(Vector2(p.x,p.z))
+		maximum = maximum.max(Vector2(p.x,p.z))
+	# Each approach defines only its own stop plane. Taking the union of
+	# lateral lane centers can incorrectly count waiting bumpers as occupancy.
+	var left: float = lines[&"west"].x if lines.has(&"west") else minimum.x - 3.0
+	var right: float = lines[&"east"].x if lines.has(&"east") else maximum.x + 3.0
+	var top: float = lines[&"north"].z if lines.has(&"north") else minimum.y - 3.0
+	var bottom: float = lines[&"south"].z if lines.has(&"south") else maximum.y + 3.0
+	return Rect2(Vector2(minf(left,right),minf(top,bottom)), Vector2(maxf(0.5,absf(right-left)),maxf(0.5,absf(bottom-top))))
+
+func _start_cycle() -> void:
+	if not signalized:
+		north_south_state = TrafficManager.LightState.GREEN
+		east_west_state = TrafficManager.LightState.GREEN
+		_update_all_lights()
+		return
+	var ns := north_stop_zone != null and north_rule != 0 or south_stop_zone != null and south_rule != 0
+	var ew := east_stop_zone != null and east_rule != 0 or west_stop_zone != null and west_rule != 0
+	if not ns or not ew:
+		_set_phase(Phase.NORTH_SOUTH_GREEN if ns else Phase.EAST_WEST_GREEN)
+		phase_timer.stop() # No phantom phase for a nonexistent road axis.
+		return
+	var durations := [green_time, yellow_time, all_red_time, green_time, yellow_time, all_red_time]
+	var cycle := 2.0 * (green_time + yellow_time + all_red_time)
+	var offset := fposmod(initial_phase_offset, maxf(cycle, 0.001))
+	for phase in range(6):
+		if offset < durations[phase]:
+			_set_phase(phase as Phase)
+			phase_timer.start(maxf(0.001, durations[phase] - offset))
+			return
+		offset -= durations[phase]
 
 
 func _crossing_key(body: Node, zone: Area3D) -> String:

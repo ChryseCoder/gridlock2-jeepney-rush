@@ -23,6 +23,9 @@ var spawn_reservation: int = 0
 var path_points: PackedVector3Array
 var current_point_index: int = 0
 var current_speed: float = 0.0
+var _intersections: Dictionary = {}
+var intersection_stop_distance: float = INF
+var intersection_waiting: bool = false
 var traffic_light_stop: bool = false
 var traffic_queue_stop: bool = false
 var locked_y: float
@@ -73,6 +76,14 @@ func _physics_process(delta: float) -> void:
 		return
 	var direction := (path_points[current_point_index] - global_position).normalized()
 	var desired_speed := _following_speed(direction)
+	intersection_stop_distance = INF
+	intersection_waiting = false
+	for id in _intersections.keys():
+		var coordinator = _intersections[id].get_ref()
+		if is_instance_valid(coordinator):
+			desired_speed = minf(desired_speed, coordinator.speed_limit(self))
+		else:
+			_intersections.erase(id)
 	if traffic_light_stop:
 		desired_speed = 0.0
 	var rate := acceleration if desired_speed > current_speed else braking_force
@@ -109,7 +120,7 @@ func _following_speed(direction: Vector3) -> float:
 	return minf(max_speed, minf(gap_speed, sqrt(2.0 * braking_force * free_gap)))
 
 func _move_along_route(delta: float) -> void:
-	var budget := current_speed * delta
+	var budget := minf(current_speed * delta, intersection_stop_distance)
 	var travelled := 0.0
 	# Consume short baked segments without skipping turns or advancing through walls.
 	while budget > POINT_EPSILON and current_point_index < path_points.size():
@@ -141,4 +152,10 @@ func set_traffic_light_stop(should_stop: bool) -> void:
 	traffic_light_stop = should_stop
 
 func is_waiting_for_traffic() -> bool:
-	return traffic_light_stop or traffic_queue_stop
+	return traffic_light_stop or traffic_queue_stop or intersection_waiting
+
+func add_intersection(coordinator: Node) -> void:
+	_intersections[coordinator.get_instance_id()] = weakref(coordinator)
+
+func remove_intersection(coordinator: Node) -> void:
+	_intersections.erase(coordinator.get_instance_id())
