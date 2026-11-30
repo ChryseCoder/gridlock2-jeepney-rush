@@ -10,13 +10,12 @@ size = Vector3(0.24761963, 0.17708588, 0.5288696)
 
 [node name="Npc_Vehicle1" type="CharacterBody3D" unique_id=1975212002 groups=["npc_vehicles"]]
 transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 0, 2.3, 0)
-axis_lock_linear_y = true
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_f6nry")
-max_speed = 2.0
-acceleration = 2.0
-braking_force = 5.0
+max_speed = 6.4
+acceleration = 6.4
+braking_force = 16.0
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1139316289]
 transform = Transform3D(7.54979e-08, -1, 4.371139e-08, 0, -4.371139e-08, -1, 1, 7.54979e-08, -3.300118e-15, 0, 0, 0)

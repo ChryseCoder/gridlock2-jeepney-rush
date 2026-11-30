@@ -1,185 +1,134 @@
 extends CharacterBody3D
 
 @export var path_node: Path3D
-@onready var shape_cast = $ShapeCast3D
+@onready var shape_cast: ShapeCast3D = $ShapeCast3D
 
+# All driving values use world units, independently of the model's scale.
 @export_group("Vehicle Stats")
-@export var max_speed: float = 5.0
-@export var acceleration: float = 5.0
-@export var braking_force: float = 10.0
-@export var steering_speed: float = 2.0
+@export_range(0.1, 30.0, 0.1) var max_speed: float = 6.4
+@export_range(0.1, 50.0, 0.1) var acceleration: float = 6.4
+@export_range(0.1, 100.0, 0.1) var braking_force: float = 16.0
+@export_range(0.1, 10.0, 0.1) var steering_speed: float = 2.0
 
-@export_group("Overtaking Logic")
-@export var overtake_time: float = 1.0
+@export_group("Following")
+@export_range(0.2, 10.0, 0.1) var following_distance: float = 1.5
+@export_range(0.0, 3.0, 0.1) var time_headway: float = 0.6
+@export_range(2.0, 30.0, 0.5) var detection_distance: float = 8.0
+@export_range(0.1, 5.0, 0.1) var gap_response: float = 1.5
+@export_range(0.1, 3.0, 0.05) var sensor_width: float = 0.65
+@export_range(0.1, 5.0, 0.05) var front_offset: float = 0.9
 
 var path_points: PackedVector3Array
 var current_point_index: int = 0
 var current_speed: float = 0.0
-
-var is_overtaking: bool = false
-var overtake_timer: float = 0.0
 var traffic_light_stop: bool = false
 var traffic_queue_stop: bool = false
 var locked_y: float
+const POINT_EPSILON := 0.001
 
-enum ObstacleType {
-	NONE,
-	NORMAL,
-	TRAFFIC_QUEUE
-}
-
-func _ready():
-	locked_y = global_position.y
-	
-	if path_node and path_node.curve:
-		path_points = path_node.curve.get_baked_points()
-		for i in range(path_points.size()):
-			path_points[i] = path_node.to_global(path_points[i])
-		
-		# Snap to the start of the line
-		current_point_index = 0
-		global_position = path_points[0]
-	else:
-		print("No path assigned!")
+func _ready() -> void:
+	if path_node == null or path_node.curve == null or path_node.curve.point_count < 2:
+		push_warning("NPC vehicle needs a nonempty route with at least two points.")
 		set_physics_process(false)
-
-
-func _physics_process(delta):
-	if path_points.is_empty():
 		return
-		
-# ---------------------------------------------------------
-# 1. Obstacle Detection
-# ---------------------------------------------------------
+	path_points = path_node.curve.get_baked_points()
+	if path_points.size() < 2:
+		push_warning("NPC route has no traversable baked segments.")
+		set_physics_process(false)
+		return
+	for i in range(path_points.size()):
+		path_points[i] = path_node.to_global(path_points[i])
+	# Planarity is enforced below; a native Y lock can retain the spawn height.
+	axis_lock_linear_y = false
+	global_position = path_points[0]
+	locked_y = global_position.y
+	current_point_index = 1
+	var direction := path_points[1] - global_position
+	if direction.length_squared() > POINT_EPSILON:
+		look_at(global_position + direction, Vector3.UP)
+	PhysicsServer3D.body_set_state(get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, global_transform)
+	# Per-instance shape: one vehicle's Inspector settings must not affect others.
+	var sensor := BoxShape3D.new()
+	sensor.size = Vector3(sensor_width, 0.35, 0.1)
+	shape_cast.shape = sensor
+	shape_cast.add_exception(self)
 
-	var obstacle_type = check_for_obstacles()
-
-
-	match obstacle_type:
-
-		ObstacleType.TRAFFIC_QUEUE:
-
-			traffic_queue_stop = true
-			is_overtaking = false
-
-
-		ObstacleType.NORMAL:
-
-			traffic_queue_stop = false
-
-			# Only overtake when we are not stopped
-			# directly by a traffic light.
-			if not traffic_light_stop:
-				is_overtaking = true
-				overtake_timer = overtake_time
-
-
-		ObstacleType.NONE:
-
-			traffic_queue_stop = false
-		
-	# 2. Overtake Timer
-	if is_overtaking:
-		overtake_timer -= delta
-		if overtake_timer <= 0:
-			is_overtaking = false
-			
-# ---------------------------------------------------------
-# 3. Dynamic Speed
-# ---------------------------------------------------------
-
-	if traffic_light_stop or traffic_queue_stop:
-
-		# Come to a full stop.
-		current_speed = move_toward(
-			current_speed,
-			0.0,
-			braking_force * delta
-		)
-
-
-	elif is_overtaking:
-
-		current_speed = move_toward(
-			current_speed,
-			max_speed * 0.7,
-			braking_force * delta
-		)
-
-
-	else:
-
-		current_speed = move_toward(
-			current_speed,
-			max_speed,
-			acceleration * delta
-		)
-
-	# 4. Target Tracking
-	var target = path_points[current_point_index]
-	target.y = global_position.y 
-	
-	if global_position.distance_to(target) < 2.0:
+func _physics_process(delta: float) -> void:
+	if path_points.is_empty() or delta <= 0.0:
+		return
+	while current_point_index < path_points.size() and global_position.distance_to(path_points[current_point_index]) <= POINT_EPSILON:
 		current_point_index += 1
-		
-		if current_point_index >= path_points.size():
-			queue_free() # Safely despawns at the end of the road
-			return
-			
-		target = path_points[current_point_index]
-		target.y = global_position.y
+	if current_point_index >= path_points.size():
+		queue_free()
+		return
+	var direction := (path_points[current_point_index] - global_position).normalized()
+	var desired_speed := _following_speed(direction)
+	if traffic_light_stop:
+		desired_speed = 0.0
+	var rate := acceleration if desired_speed > current_speed else braking_force
+	current_speed = move_toward(current_speed, desired_speed, rate * delta)
+	var yaw := (-global_basis.z).normalized().signed_angle_to(direction, Vector3.UP)
+	global_rotate(Vector3.UP, clampf(yaw, -steering_speed * delta, steering_speed * delta))
+	_move_along_route(delta)
 
-	# 5. Steering & Swerving
-	var direction = (target - global_position).normalized()
-	
-	# If overtaking, rotate the target direction 45 degrees left
-	if is_overtaking:
-		direction = direction.rotated(Vector3.UP, deg_to_rad(45))
-		
-	var forward = -global_transform.basis.z
-	var angle_to_target = forward.signed_angle_to(direction, Vector3.UP)
-	
-	rotation.y += sign(angle_to_target) * min(abs(angle_to_target), steering_speed * delta)
-	
-	# 6. Apply Movement
-	velocity = -global_transform.basis.z * current_speed
-	velocity.y = 0.0 
-	
-	move_and_slide()
-	global_position.y = locked_y
-
-func check_for_obstacles() -> ObstacleType:
-	if not shape_cast:
-		return ObstacleType.NONE
-
+func _following_speed(direction: Vector3) -> float:
+	traffic_queue_stop = false
+	var reach := maxf(detection_distance, following_distance + current_speed * time_headway + current_speed * current_speed / (2.0 * braking_force))
+	# Explicit world transform keeps sensing independent of root/visual scale.
+	var heading := Basis.looking_at(direction, Vector3.UP)
+	shape_cast.global_transform = Transform3D(heading, global_position + Vector3.UP * 0.144 + direction * front_offset)
+	shape_cast.target_position = Vector3(0, 0, -reach)
+	shape_cast.force_shapecast_update()
 	if not shape_cast.is_colliding():
-		return ObstacleType.NONE
-
-
+		return max_speed
+	var gap := shape_cast.get_closest_collision_safe_fraction() * reach
+	var leader_speed := max_speed
 	for i in range(shape_cast.get_collision_count()):
-		var collider = shape_cast.get_collider(i)
+		var body = shape_cast.get_collider(i)
+		var speed := 0.0
+		if body is CharacterBody3D:
+			speed = maxf(0.0, body.velocity.dot(direction))
+			if body.is_in_group("npc_vehicles"):
+				speed = minf(speed, body.current_speed)
+		leader_speed = minf(leader_speed, speed)
+	traffic_queue_stop = leader_speed < 0.1 and gap <= following_distance + 0.1
+	var free_gap := maxf(0.0, gap - following_distance)
+	if free_gap <= 0.05:
+		return 0.0
+	var gap_speed := maxf(0.0, leader_speed + (free_gap - current_speed * time_headway) * gap_response)
+	return minf(max_speed, minf(gap_speed, sqrt(2.0 * braking_force * free_gap)))
 
-		if collider == null:
+func _move_along_route(delta: float) -> void:
+	var budget := current_speed * delta
+	var travelled := 0.0
+	# Consume short baked segments without skipping turns or advancing through walls.
+	while budget > POINT_EPSILON and current_point_index < path_points.size():
+		var offset := path_points[current_point_index] - global_position
+		var distance := offset.length()
+		if distance <= POINT_EPSILON:
+			current_point_index += 1
 			continue
+		var direction := offset / distance
+		var step := minf(budget, distance)
+		var before := global_position
+		velocity = direction * step / delta
+		move_and_slide()
+		global_position.y = locked_y
+		var actual := maxf(0.0, (global_position - before).dot(direction))
+		travelled += actual
+		budget -= step
+		if global_position.distance_to(path_points[current_point_index]) <= POINT_EPSILON:
+			current_point_index += 1
+		if actual < step - POINT_EPSILON or get_slide_collision_count() > 0:
+			break
+	current_speed = travelled / delta
+	# Expose measured speed to other vehicles even when the last substep was short.
+	velocity = (-global_basis.z).normalized() * current_speed
+	if current_point_index >= path_points.size():
+		queue_free()
 
-		if collider.is_in_group("npc_vehicles"):
-
-			if collider.has_method("is_waiting_for_traffic"):
-
-				if collider.is_waiting_for_traffic():
-					return ObstacleType.TRAFFIC_QUEUE
-
-
-	# Something exists ahead, but it isn't a traffic queue.
-	return ObstacleType.NORMAL
-	
 func set_traffic_light_stop(should_stop: bool) -> void:
 	traffic_light_stop = should_stop
-
-	# Do not try to overtake while intentionally
-	# stopped at a traffic light.
-	if traffic_light_stop:
-		is_overtaking = false
 
 func is_waiting_for_traffic() -> bool:
 	return traffic_light_stop or traffic_queue_stop
