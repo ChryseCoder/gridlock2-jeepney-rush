@@ -4309,7 +4309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009765625, 2.7991638, -440.
 visible = false
 mesh = SubResource("BoxMesh_5av3g")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier" unique_id=691644024]
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier" unique_id=691644024 groups=["NPCIgnoredBarriers"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundaries/InvisibleBarrier/StaticBody3D" unique_id=1657215982]
 shape = SubResource("BoxShape3D_y4seq")
@@ -4319,7 +4319,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009765625, 2.7991638, 440.4
 visible = false
 mesh = SubResource("BoxMesh_5av3g")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier2" unique_id=1082556049]
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier2" unique_id=1082556049 groups=["NPCIgnoredBarriers"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundaries/InvisibleBarrier2/StaticBody3D" unique_id=1177054282]
 shape = SubResource("BoxShape3D_y4seq")
@@ -4329,7 +4329,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -440
 visible = false
 mesh = SubResource("BoxMesh_5av3g")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier3" unique_id=1087385241]
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier3" unique_id=1087385241 groups=["NPCIgnoredBarriers"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundaries/InvisibleBarrier3/StaticBody3D" unique_id=1583384016]
 shape = SubResource("BoxShape3D_y4seq")
@@ -4339,7 +4339,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 440.
 visible = false
 mesh = SubResource("BoxMesh_5av3g")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier4" unique_id=1705700286]
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldBoundaries/InvisibleBarrier4" unique_id=1705700286 groups=["NPCIgnoredBarriers"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldBoundaries/InvisibleBarrier4/StaticBody3D" unique_id=598857105]
 shape = SubResource("BoxShape3D_y4seq")

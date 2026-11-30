@@ -52,6 +52,12 @@ func _ready() -> void:
 	sensor.size = Vector3(sensor_width, 0.35, 0.1)
 	shape_cast.shape = sensor
 	shape_cast.add_exception(self)
+	# Static map boundaries constrain the player, not through-traffic.
+	# Physics exceptions and ShapeCast exceptions are separate filters.
+	for barrier in get_tree().get_nodes_in_group("NPCIgnoredBarriers"):
+		if barrier is PhysicsBody3D:
+			add_collision_exception_with(barrier)
+			shape_cast.add_exception(barrier)
 
 func _physics_process(delta: float) -> void:
 	if path_points.is_empty() or delta <= 0.0:
