@@ -7,12 +7,14 @@ var _clock := 0.0
 var grants := 0
 var departures := 0
 var _debug_left := 0.0
+var stale_repairs := 0
+var _maintenance := 0.0
 
 func snapshot() -> Dictionary:
 	var reasons := {}
 	for id in waiting:
 		reasons[id] = waiting[id].reason
-	return {"occupants": _observed_occupants(), "phase": controller.current_phase, "waiting": waiting.size(), "reservation": holder, "grants": grants, "departures": departures, "denied": reasons}
+	return {"stale_repairs": stale_repairs, "occupants": _observed_occupants(), "phase": controller.current_phase, "waiting": waiting.size(), "reservation": holder, "grants": grants, "departures": departures, "denied": reasons}
 
 func _observed_occupants() -> Array:
 	var rect := core()
@@ -126,7 +128,7 @@ func _winner() -> int:
 		if _distance(item, car) > maxf(3.0, car.current_speed * car.current_speed / (2.0 * car.braking_force) + 1.0):
 			continue
 		if not _exit_clear(item, car):
-			item.reason = &"exit_blocked"
+			item.reason = &"route_has_no_exit" if item.plan.is_empty() else &"exit_blocked"
 			continue
 		var priority: float = 0.0 if controller.signalized or controller.approach_rule(item.side) == 1 else controller.fairness_wait
 		# Waiting minor roads age into priority; tie order remains arrival order.
@@ -159,7 +161,7 @@ func speed_limit(vehicle: Node3D) -> float:
 	if holder == id:
 		item.reason = &"reserved"
 		return vehicle.max_speed
-	if item.reason != &"exit_blocked":
+	if item.reason not in [&"exit_blocked", &"route_has_no_exit"]:
 		item.reason = &"signal_or_stop" if not permitted else &"conflict_or_priority"
 	vehicle.intersection_waiting = true
 	vehicle.intersection_stop_distance = minf(vehicle.intersection_stop_distance, maxf(0.0, distance))
@@ -167,6 +169,10 @@ func speed_limit(vehicle: Node3D) -> float:
 
 func _physics_process(delta: float) -> void:
 	_clock += delta
+	_maintenance -= delta
+	if _maintenance <= 0:
+		_maintenance = 1.0
+		repair_stale_state()
 	for id in waiting.keys():
 		var item: Dictionary = waiting[id]
 		var car = item.vehicle.get_ref()
@@ -181,7 +187,7 @@ func _physics_process(delta: float) -> void:
 			if _distance(item, car) <= 0.05:
 				item.committed = true
 			var rect := core().grow(car.front_offset)
-			if item.committed and car.current_point_index >= item.plan.index and not rect.has_point(Vector2(car.global_position.x, car.global_position.z)):
+			if item.committed and not item.plan.is_empty() and car.current_point_index >= item.plan.index and not rect.has_point(Vector2(car.global_position.x, car.global_position.z)) and not _observed_occupants().has(id):
 				departures += 1
 				_release(id)
 			elif not item.committed and _clock - item.lease > controller.reservation_timeout:
@@ -205,3 +211,33 @@ func _release(id: int) -> void:
 func _exit_tree() -> void:
 	for id in waiting.keys():
 		_release(id)
+
+func repair_stale_state() -> void:
+	# Missing owners are safe to forget. Real occupancy still gates every grant.
+	if holder != 0 and not waiting.has(holder):
+		holder = 0
+		stale_repairs += 1
+	for id in waiting.keys():
+		var item: Dictionary = waiting[id]
+		var car = item.vehicle.get_ref()
+		if not is_instance_valid(car) or not car.is_inside_tree():
+			_release(id)
+			stale_repairs += 1
+			continue
+		if item.get("plan", {}).is_empty() and item.get("plan_retries", 0) < 3 and _clock >= item.get("next_plan_retry", 0.0):
+			item.plan = _plan(car)
+			item.plan_retries = item.get("plan_retries", 0) + 1
+			item.next_plan_retry = _clock + controller.reservation_timeout
+			if not item.plan.is_empty(): stale_repairs += 1
+		if holder == id and item.committed:
+			var previous: Vector3 = item.get("progress_position", car.global_position)
+			if not item.has("progress_clock") or previous.distance_to(car.global_position) > 0.05 or item.get("progress_index", car.current_point_index) != car.current_point_index:
+				item.progress_clock = _clock
+			item.progress_position = car.global_position
+			item.progress_index = car.current_point_index
+			var point := Vector2(car.global_position.x, car.global_position.z)
+			if _clock - item.progress_clock >= controller.reservation_timeout and not core().grow(car.front_offset + 0.25).has_point(point) and not _observed_occupants().has(id):
+				# A removed/displaced car outside the area cannot own it forever.
+				# Never do this while its physical body still overlaps the core.
+				_release(id)
+				stale_repairs += 1

@@ -7,6 +7,38 @@ extends Node
 @export_range(1.0, 60.0, 1.0) var debug_interval: float = 10.0
 
 var vehicles: Dictionary = {}
+var level_diagnostics := {"natural": 0, "recovery": 0, "external": 0, "attempts": 0, "target_repairs": 0}
+
+func record_recovery(event: StringName) -> void:
+	level_diagnostics[event] = level_diagnostics.get(event, 0) + 1
+
+func diagnostic_snapshot() -> Dictionary:
+	var result := snapshot()
+	var states := {}
+	var waiting_seconds := 0.0
+	var suspects := []
+	for ref in vehicles.values():
+		var car = ref.get_ref()
+		if is_instance_valid(car) and car.recovery != null:
+			var state: StringName = car.recovery.state
+			states[state] = states.get(state, 0) + 1
+			waiting_seconds += car.recovery.waiting_seconds
+			if car.recovery.inactivity >= car.stuck_after:
+				suspects.append({"vehicle": car.get_instance_id(), "route": str(car.path_node.get_path()) if is_instance_valid(car.path_node) else "missing", "state": state, "inactivity_seconds": car.recovery.inactivity, "attempts": car.recovery.attempts, "requested_speed": car.recovery.requested_speed, "actual_speed": car.current_speed, "target_index": car.current_point_index})
+	result["states"] = states
+	result["potentially_stuck"] = suspects
+	result["waiting_seconds_live"] = waiting_seconds
+	result["level"] = level_diagnostics.duplicate()
+	result["junctions"] = []
+	for controller in get_tree().get_nodes_in_group("intersection_controllers"):
+		if controller.junction != null:
+			result.junctions.append(controller.junction.snapshot())
+	return result
+
+func _reset_level_diagnostics_if_empty() -> void:
+	if vehicles.is_empty() and _watched.is_empty():
+		for key in level_diagnostics: level_diagnostics[key] = 0
+
 var _routes: Dictionary = {}
 var _watched: Dictionary = {}
 var _reservations: Dictionary = {}
@@ -20,7 +52,7 @@ func _process(delta: float) -> void:
 		_debug_time += delta
 		if _debug_time >= debug_interval:
 			_debug_time = 0.0
-			print("Traffic population: ", snapshot())
+			print("Traffic population: ", diagnostic_snapshot())
 
 func snapshot() -> Dictionary:
 	var result := stats.duplicate(true)
@@ -84,6 +116,7 @@ func _route_exiting(id: int) -> void:
 			_reservations.erase(token)
 	if _watched.is_empty():
 		_footprints.clear()
+	_reset_level_diagnostics_if_empty()
 
 func _footprint(scene: PackedScene) -> Dictionary:
 	if _footprints.has(scene):
@@ -200,6 +233,10 @@ func register_vehicle(vehicle: Node3D, token: int = 0) -> bool:
 	return true
 
 func _unregister(id: int) -> void:
+	if vehicles.has(id):
+		var car = vehicles[id].get_ref()
+		var reason: StringName = car.despawn_reason if is_instance_valid(car) else &"external"
+		level_diagnostics[reason] = level_diagnostics.get(reason, 0) + 1
 	for token in _reservations.keys():
 		if _reservations[token].get("vehicle_id", 0) == id:
 			_reservations.erase(token)
@@ -209,3 +246,5 @@ func _unregister(id: int) -> void:
 	# Last departure must not retain PackedScenes and their collision resources.
 	if vehicles.is_empty():
 		_footprints.clear()
+
+	_reset_level_diagnostics_if_empty()

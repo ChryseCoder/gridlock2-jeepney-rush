@@ -1,5 +1,22 @@
 extends CharacterBody3D
+const Recovery = preload("res://3D/Scripts/NPC/traffic_recovery.gd")
+@export_group("Recovery")
+@export var recovery_enabled: bool = true
+@export_range(0.1, 5, 0.1) var recovery_sample_interval: float = 0.5
+@export_range(0.01, 1, 0.01) var recovery_progress_threshold: float = 0.05
+@export_range(1, 120, 1) var stuck_after: float = 8.0
+@export_range(1, 120, 1) var recovery_cooldown: float = 10.0
+@export_range(1, 10, 1) var max_recovery_attempts: int = 3
+@export_range(0.1, 3, 0.1) var recovery_radius: float = 1.0
+@export_range(2, 100, 1) var recovery_search_points: int = 32
+@export_range(10, 600, 1) var unrecoverable_after: float = 120.0
+@export var allow_recovery_despawn: bool = false
+@export_range(10, 100, 1) var recovery_player_distance: float = 40.0
+var recovery: RefCounted
+var obstruction_reason: StringName = &"clear"
+var despawn_reason: StringName = &"external"
 
+@export_group("")
 @export var path_node: Path3D
 var spawn_reservation: int = 0
 @onready var traffic_population: Node = get_node("/root/TrafficPopulation")
@@ -62,16 +79,30 @@ func _ready() -> void:
 			add_collision_exception_with(barrier)
 			shape_cast.add_exception(barrier)
 
+	recovery = Recovery.new()
+	recovery.initialize(self)
 	if not traffic_population.register_vehicle(self, spawn_reservation):
 		set_physics_process(false)
 		queue_free()
 
 func _physics_process(delta: float) -> void:
-	if path_points.is_empty() or delta <= 0.0:
+	if delta <= 0.0:
+		return
+	if path_points.is_empty():
+		velocity = Vector3.ZERO
+		current_speed = 0.0
+		if recovery != null:
+			recovery.update(delta, max_speed)
+		return
+	if current_point_index < 1 or (current_point_index >= path_points.size() and global_position.distance_to(path_points[-1]) > POINT_EPSILON):
+		current_speed = 0.0
+		velocity = Vector3.ZERO
+		recovery.update(delta, max_speed)
 		return
 	while current_point_index < path_points.size() and global_position.distance_to(path_points[current_point_index]) <= POINT_EPSILON:
 		current_point_index += 1
 	if current_point_index >= path_points.size():
+		despawn_reason = &"natural"
 		queue_free()
 		return
 	var direction := (path_points[current_point_index] - global_position).normalized()
@@ -91,9 +122,11 @@ func _physics_process(delta: float) -> void:
 	var yaw := (-global_basis.z).normalized().signed_angle_to(direction, Vector3.UP)
 	global_rotate(Vector3.UP, clampf(yaw, -steering_speed * delta, steering_speed * delta))
 	_move_along_route(delta)
+	recovery.update(delta, desired_speed)
 
 func _following_speed(direction: Vector3) -> float:
 	traffic_queue_stop = false
+	obstruction_reason = &"clear"
 	var reach := maxf(detection_distance, following_distance + current_speed * time_headway + current_speed * current_speed / (2.0 * braking_force))
 	# Explicit world transform keeps sensing independent of root/visual scale.
 	var heading := Basis.looking_at(direction, Vector3.UP)
@@ -103,11 +136,16 @@ func _following_speed(direction: Vector3) -> float:
 	if not shape_cast.is_colliding():
 		return max_speed
 	var gap := shape_cast.get_closest_collision_safe_fraction() * reach
+	obstruction_reason = &"static"
 	var leader_speed := max_speed
 	for i in range(shape_cast.get_collision_count()):
 		var body = shape_cast.get_collider(i)
 		var speed := 0.0
 		if body is CharacterBody3D:
+			if body.is_in_group("Player") or body.is_in_group("player"):
+				obstruction_reason = &"player"
+			elif obstruction_reason != &"player":
+				obstruction_reason = &"vehicle"
 			speed = maxf(0.0, body.velocity.dot(direction))
 			if body.is_in_group("npc_vehicles"):
 				speed = minf(speed, body.current_speed)
@@ -134,6 +172,12 @@ func _move_along_route(delta: float) -> void:
 		var before := global_position
 		velocity = direction * step / delta
 		move_and_slide()
+		for collision_index in get_slide_collision_count():
+			var body = get_slide_collision(collision_index).get_collider()
+			if body is CharacterBody3D:
+				obstruction_reason = &"player" if body.is_in_group("Player") or body.is_in_group("player") else &"vehicle"
+			elif obstruction_reason == &"clear":
+				obstruction_reason = &"static"
 		global_position.y = locked_y
 		var actual := maxf(0.0, (global_position - before).dot(direction))
 		travelled += actual
@@ -146,6 +190,7 @@ func _move_along_route(delta: float) -> void:
 	# Expose measured speed to other vehicles even when the last substep was short.
 	velocity = (-global_basis.z).normalized() * current_speed
 	if current_point_index >= path_points.size():
+		despawn_reason = &"natural"
 		queue_free()
 
 func set_traffic_light_stop(should_stop: bool) -> void:

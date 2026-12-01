@@ -124,4 +124,5 @@ Limitations: box-shaped conflicts, cardinal auto-inference, exclusive reservatio
 local downstream clearance, and priority aging rather than full road-sign rules.
 A reservation does not guarantee a later player obstruction cannot block its exit.
 Genuine network gridlock can still occur; no dynamic routing, queue deletion, pooling,
-lane changing or adaptive signals is introduced. Phase 4 is not implemented.
+lane changing or adaptive signals is introduced. For subsequent recovery safeguards,
+diagnostics and profiling, see [Phase 4](traffic-recovery-phase4.md).

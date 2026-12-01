@@ -1,0 +1,1219 @@
+{
+  "baseline_commit": "d579a50",
+  "engine": "Godot 4.7.2 / Jolt",
+  "environment": "Linux shared Cloud; headless fixed-step; not target hardware",
+  "date": "2026-12-01",
+  "source_sha256": {
+    "3D/Scripts/NPC/npc_vehicle_1.gd": "5556e68341d0271a8919bbc2d0718e0ccfba0c2e67b396126081bd5f562fe37c",
+    "3D/Scripts/NPC/traffic_recovery.gd": "f26ef5ff68b286dd9efb2be4595a810fae9c3927f7be33bca5d958e34d558530",
+    "3D/Scripts/Environment/TrafficPopulation.gd": "321624a2488b0236481e97fc38494bf8cca2bad18cf958f29f1f4c433c0d5eb5",
+    "3D/Scripts/Environment/junction_coordinator.gd": "fb7b3a2e9a30490bb6bad351337de33951ed52ddd7c3c19f80cbb88eecd33389",
+    "tests/profile_traffic.gd": "63db4486f1c4c0e21435b4cf0e543d10e7ca82bb6d4cefe8ed83fa8d77a79b79"
+  },
+  "tests": {
+    "recovery": 26,
+    "movement": 18,
+    "population": 38,
+    "junction": 27,
+    "barriers": 4,
+    "economy": 36,
+    "appearance": 18,
+    "replay": 56,
+    "minimap": 1208,
+    "total": 1431,
+    "failures": 0
+  },
+  "limitations": [
+    "No rendered FPS or GPU timings.",
+    "Monitor sample percentiles are not instrumented per-frame CPU percentiles.",
+    "Static memory excludes untracked allocations and GPU memory.",
+    "Jolt aggregate active body monitor unavailable (null); registered NPC body/sensor counts are recorded.",
+    "Snapshot spawn/cache/rejection totals include warmup; events are measurement-window deltas.",
+    "Waiting time covers current live vehicles only.",
+    "8x soak uses 7.5 physics steps per simulated second.",
+    "Normal-rate interactive and target-hardware testing remain manual."
+  ],
+  "profiles": [
+    {
+      "active_max": 0,
+      "active_mean": 0.0,
+      "active_min": 0,
+      "active_physics_objects_peak": null,
+      "cap": 0,
+      "events": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 0,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "loop_interval_ms_p95": 0.402,
+      "mode": "headless-fixed-step",
+      "npc_bodies_peak": 0,
+      "npc_sensors_peak": 0,
+      "physics_ms_p50": 3.438,
+      "physics_ms_p95": 6.356,
+      "process_ms_p95": 0.69,
+      "seed": 314159,
+      "simulated_seconds": 120.0,
+      "snapshot": {
+        "active": 0,
+        "cache_builds": 0,
+        "cache_hits": 0,
+        "despawned": 0,
+        "granted": 0,
+        "junctions": [
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          }
+        ],
+        "level": {
+          "attempts": 0,
+          "external": 0,
+          "natural": 0,
+          "recovery": 0,
+          "target_repairs": 0
+        },
+        "maximum": 1,
+        "potentially_stuck": [],
+        "rejected": {
+          "disabled": 460
+        },
+        "reservations": 0,
+        "routes": 0,
+        "spawned": 0,
+        "states": {},
+        "waiting_seconds_live": 0.0
+      },
+      "static_memory_peak_mib": 233.110953330994,
+      "time_scale": 1.0,
+      "wall_seconds": 2.06281,
+      "warmup_seconds": 60.0
+    },
+    {
+      "active_max": 20,
+      "active_mean": 19.9327777777778,
+      "active_min": 19,
+      "active_physics_objects_peak": null,
+      "cap": 20,
+      "events": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 21,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "loop_interval_ms_p95": 0.858,
+      "mode": "headless-fixed-step",
+      "npc_bodies_peak": 20,
+      "npc_sensors_peak": 20,
+      "physics_ms_p50": 2.89,
+      "physics_ms_p95": 6.247,
+      "process_ms_p95": 2.585,
+      "seed": 314159,
+      "simulated_seconds": 120.0,
+      "snapshot": {
+        "active": 19,
+        "cache_builds": 26,
+        "cache_hits": 67,
+        "despawned": 26,
+        "granted": 45,
+        "junctions": [
+          {
+            "denied": {},
+            "departures": 1,
+            "grants": 1,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 0,
+            "grants": 0,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 3,
+            "grants": 3,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 3,
+            "grants": 3,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 6,
+            "grants": 6,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 6,
+            "grants": 6,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 7,
+            "grants": 7,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 6,
+            "grants": 6,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 2,
+            "grants": 2,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "251003933608": "signal_or_stop"
+            },
+            "departures": 7,
+            "grants": 7,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 3,
+            "grants": 3,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "267831481170": "signal_or_stop"
+            },
+            "departures": 6,
+            "grants": 6,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 2,
+            "grants": 2,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 5,
+            "grants": 5,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 2,
+            "grants": 2,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 8,
+            "grants": 8,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 12,
+            "grants": 12,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          }
+        ],
+        "level": {
+          "attempts": 0,
+          "external": 0,
+          "natural": 26,
+          "recovery": 0,
+          "target_repairs": 0
+        },
+        "maximum": 20,
+        "potentially_stuck": [],
+        "rejected": {
+          "capacity": 412,
+          "reserved": 3
+        },
+        "reservations": 0,
+        "routes": 26,
+        "spawned": 45,
+        "states": {
+          "driving": 15,
+          "junction_wait": 2,
+          "vehicle_queue": 2
+        },
+        "waiting_seconds_live": 453.116666666668
+      },
+      "static_memory_peak_mib": 237.805430412292,
+      "time_scale": 1.0,
+      "wall_seconds": 5.015853,
+      "warmup_seconds": 60.0
+    },
+    {
+      "active_max": 40,
+      "active_mean": 39.8388888888889,
+      "active_min": 37,
+      "active_physics_objects_peak": null,
+      "cap": 40,
+      "events": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 38,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "loop_interval_ms_p95": 1.353,
+      "mode": "headless-fixed-step",
+      "npc_bodies_peak": 40,
+      "npc_sensors_peak": 40,
+      "physics_ms_p50": 4.704,
+      "physics_ms_p95": 33.535,
+      "process_ms_p95": 2.193,
+      "seed": 314159,
+      "simulated_seconds": 120.0,
+      "snapshot": {
+        "active": 39,
+        "cache_builds": 39,
+        "cache_hits": 136,
+        "despawned": 46,
+        "granted": 85,
+        "junctions": [
+          {
+            "denied": {},
+            "departures": 4,
+            "grants": 4,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 1,
+            "grants": 1,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 5,
+            "grants": 5,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "345493214336": "clearing"
+            },
+            "departures": 6,
+            "grants": 7,
+            "occupants": [
+              345493214336
+            ],
+            "phase": 0,
+            "reservation": 345493214336,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 17,
+            "grants": 17,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 14,
+            "grants": 14,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 11,
+            "grants": 11,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 10,
+            "grants": 10,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 7,
+            "grants": 7,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "298533786537": "signal_or_stop"
+            },
+            "departures": 13,
+            "grants": 13,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 6,
+            "grants": 6,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "316837729155": "signal_or_stop"
+            },
+            "departures": 10,
+            "grants": 10,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 2,
+            "grants": 2,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 9,
+            "grants": 9,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 3,
+            "grants": 3,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "144133067729": "signal_or_stop",
+              "147589174269": "signal_or_stop",
+              "374165476154": "signal_or_stop"
+            },
+            "departures": 16,
+            "grants": 17,
+            "occupants": [
+              374165476154
+            ],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 3
+          },
+          {
+            "denied": {},
+            "departures": 23,
+            "grants": 23,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          }
+        ],
+        "level": {
+          "attempts": 0,
+          "external": 0,
+          "natural": 46,
+          "recovery": 0,
+          "target_repairs": 0
+        },
+        "maximum": 40,
+        "potentially_stuck": [],
+        "rejected": {
+          "capacity": 370,
+          "reserved": 5
+        },
+        "reservations": 1,
+        "routes": 39,
+        "spawned": 85,
+        "states": {
+          "driving": 30,
+          "junction_wait": 5,
+          "vehicle_queue": 4
+        },
+        "waiting_seconds_live": 871.616666666668
+      },
+      "static_memory_peak_mib": 240.151930809021,
+      "time_scale": 1.0,
+      "wall_seconds": 7.871277,
+      "warmup_seconds": 60.0
+    },
+    {
+      "active_max": 60,
+      "active_mean": 59.7140277777778,
+      "active_min": 57,
+      "active_physics_objects_peak": null,
+      "cap": 60,
+      "events": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 60,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "loop_interval_ms_p95": 1.806,
+      "mode": "headless-fixed-step",
+      "npc_bodies_peak": 60,
+      "npc_sensors_peak": 60,
+      "physics_ms_p50": 5.177,
+      "physics_ms_p95": 33.741,
+      "process_ms_p95": 2.811,
+      "seed": 314159,
+      "simulated_seconds": 120.0,
+      "snapshot": {
+        "active": 59,
+        "cache_builds": 42,
+        "cache_hits": 226,
+        "despawned": 68,
+        "granted": 127,
+        "junctions": [
+          {
+            "denied": {},
+            "departures": 8,
+            "grants": 8,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 3,
+            "grants": 3,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 6,
+            "grants": 6,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 9,
+            "grants": 9,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "144133067729": "signal_or_stop",
+              "145961784270": "signal_or_stop"
+            },
+            "departures": 20,
+            "grants": 20,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 2
+          },
+          {
+            "denied": {
+              "339621188792": "signal_or_stop"
+            },
+            "departures": 17,
+            "grants": 18,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 12,
+            "grants": 12,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 11,
+            "grants": 11,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 11,
+            "grants": 11,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 15,
+            "grants": 15,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {},
+            "departures": 9,
+            "grants": 9,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "346080416582": "signal_or_stop"
+            },
+            "departures": 13,
+            "grants": 13,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {
+              "299355870312": "signal_or_stop"
+            },
+            "departures": 4,
+            "grants": 4,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {
+              "384953226368": "clearing"
+            },
+            "departures": 14,
+            "grants": 15,
+            "occupants": [
+              384953226368
+            ],
+            "phase": 0,
+            "reservation": 384953226368,
+            "stale_repairs": 0,
+            "waiting": 1
+          },
+          {
+            "denied": {},
+            "departures": 5,
+            "grants": 5,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 0
+          },
+          {
+            "denied": {
+              "149887652900": "signal_or_stop",
+              "233740178577": "signal_or_stop",
+              "407736685429": "signal_or_stop"
+            },
+            "departures": 18,
+            "grants": 18,
+            "occupants": [
+              407736685429
+            ],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 3
+          },
+          {
+            "denied": {
+              "411478004816": "signal_or_stop"
+            },
+            "departures": 34,
+            "grants": 34,
+            "occupants": [],
+            "phase": 0,
+            "reservation": 0,
+            "stale_repairs": 0,
+            "waiting": 1
+          }
+        ],
+        "level": {
+          "attempts": 0,
+          "external": 0,
+          "natural": 68,
+          "recovery": 0,
+          "target_repairs": 0
+        },
+        "maximum": 60,
+        "potentially_stuck": [],
+        "rejected": {
+          "capacity": 319,
+          "reserved": 14
+        },
+        "reservations": 1,
+        "routes": 42,
+        "spawned": 127,
+        "states": {
+          "driving": 44,
+          "following": 1,
+          "junction_wait": 9,
+          "vehicle_queue": 5
+        },
+        "waiting_seconds_live": 1374.85
+      },
+      "static_memory_peak_mib": 241.099482536316,
+      "time_scale": 1.0,
+      "wall_seconds": 10.511546,
+      "warmup_seconds": 60.0
+    }
+  ],
+  "soak": {
+    "active_max": 40,
+    "active_mean": 39.9520740740741,
+    "active_min": 37,
+    "active_physics_objects_peak": null,
+    "cap": 40,
+    "events": {
+      "attempts": 0,
+      "external": 0,
+      "natural": 232,
+      "recovery": 0,
+      "target_repairs": 0
+    },
+    "loop_interval_ms_p95": 2.815,
+    "mode": "headless-fixed-step",
+    "npc_bodies_peak": 40,
+    "npc_sensors_peak": 40,
+    "physics_ms_p50": 5.156,
+    "physics_ms_p95": 8.278,
+    "process_ms_p95": 3.993,
+    "seed": 314159,
+    "simulated_seconds": 1800.0,
+    "snapshot": {
+      "active": 40,
+      "cache_builds": 43,
+      "cache_hits": 523,
+      "despawned": 232,
+      "granted": 272,
+      "junctions": [
+        {
+          "denied": {},
+          "departures": 17,
+          "grants": 17,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 7,
+          "grants": 7,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 21,
+          "grants": 21,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 24,
+          "grants": 24,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 62,
+          "grants": 62,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 49,
+          "grants": 49,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 37,
+          "grants": 37,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 26,
+          "grants": 26,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 34,
+          "grants": 34,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 52,
+          "grants": 52,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 25,
+          "grants": 25,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 48,
+          "grants": 49,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 14,
+          "grants": 14,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 45,
+          "grants": 45,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {},
+          "departures": 25,
+          "grants": 25,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        },
+        {
+          "denied": {
+            "250601280589": "conflict_or_priority",
+            "251691799383": "conflict_or_priority",
+            "305479553876": "conflict_or_priority",
+            "324874015627": "conflict_or_priority"
+          },
+          "departures": 46,
+          "grants": 49,
+          "occupants": [
+            305479553876
+          ],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 4
+        },
+        {
+          "denied": {},
+          "departures": 74,
+          "grants": 74,
+          "occupants": [],
+          "phase": 3,
+          "reservation": 0,
+          "stale_repairs": 0,
+          "waiting": 0
+        }
+      ],
+      "level": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 232,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "maximum": 40,
+      "potentially_stuck": [],
+      "rejected": {
+        "capacity": 4542,
+        "reserved": 22
+      },
+      "reservations": 1,
+      "routes": 43,
+      "spawned": 272,
+      "states": {
+        "junction_wait": 4,
+        "vehicle_queue": 36
+      },
+      "waiting_seconds_live": 48434.6666666655
+    },
+    "static_memory_peak_mib": 241.780051231384,
+    "time_scale": 8.0,
+    "wall_seconds": 29.368746,
+    "warmup_seconds": 30.0
+  }
+}
