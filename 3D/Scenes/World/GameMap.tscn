@@ -896,13 +896,13 @@ size = Vector3(2.2318726, 3.398468, 6.0805664)
 [node name="GameMap" type="Node3D" unique_id=20335399]
 
 [node name="Player" parent="." unique_id=233478642 node_paths=PackedStringArray("arrow_container") instance=ExtResource("1_lxtvu")]
-transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 260.52475, 2.3, -424.31705)
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -335.36255, 2.3, -374.46997)
 passenger_scene = ExtResource("7_0mkmq")
 arrow_scene = ExtResource("3_spb7i")
 arrow_container = NodePath("../HUD/ArrowContainer")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=507281936 node_paths=PackedStringArray("target")]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 260.47906, 0, -424.23022)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -335.40823, 0, -374.38315)
 script = ExtResource("6_lxtvu")
 target = NodePath("../Player")
 height = 12.0
@@ -4510,22 +4510,36 @@ grow_vertical = 2
 [node name="MissionFailed" parent="HUD" unique_id=94073719 instance=ExtResource("24_2f5bb")]
 visible = false
 
-[node name="Destination" parent="." unique_id=1224230168 instance=ExtResource("8_duwqk")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 295.6354, 2.0690918, -158.74184)
-destination_id = &"North Terminal"
+[node name="Passengers" type="Node3D" parent="." unique_id=2004114980]
 
-[node name="Destination2" parent="." unique_id=667024040 instance=ExtResource("8_duwqk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 267.11572, 2.0690918, -212.46773)
-destination_id = &"School"
+[node name="Passenger" parent="Passengers" unique_id=2097775546 instance=ExtResource("7_0mkmq")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.63864, 2.2354736, -366.53757)
+destination_id = &"Novela St."
+
+[node name="Passenger2" parent="Passengers" unique_id=2042538772 instance=ExtResource("7_0mkmq")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.66122, 2.2354736, -365.43408)
+destination_id = &"Plaza Avenue"
+
+[node name="Destinations" type="Node3D" parent="." unique_id=1619755015]
+
+[node name="Destination" parent="Destinations" unique_id=1224230168 instance=ExtResource("8_duwqk")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -90.77675, 2.0690918, -307.2241)
+destination_id = &"Novela St."
+
+[node name="Destination2" parent="Destinations" unique_id=667024040 instance=ExtResource("8_duwqk")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59.228813, 2.0690918, -246.81192)
+destination_id = &"Plaza Avenue"
 legal_dropoff = false
 
-[node name="Passenger" parent="." unique_id=2097775546 instance=ExtResource("7_0mkmq")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 258.17322, 2.2354736, -419.22617)
-destination_id = &"North Terminal"
+[node name="TrafficEnforcers" type="Node3D" parent="." unique_id=571170414]
 
-[node name="Passenger2" parent="." unique_id=2042538772 instance=ExtResource("7_0mkmq")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 258.17322, 2.2354736, -418.04633)
-destination_id = &"School"
+[node name="PickupEnforcer" parent="TrafficEnforcers" unique_id=1422393982 instance=ExtResource("40_enforcer")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -329.1339, 2.2354736, -332.20773)
+ticket_dialogue = "Akala mo lusot ka? ₱300 'yan!"
+
+[node name="DropoffEnforcer" parent="TrafficEnforcers" unique_id=722726996 instance=ExtResource("40_enforcer")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -63.680565, 2.2354736, -241.79639)
+whistle_sound = ExtResource("37_6n616")
 
 [node name="Terminal" parent="." unique_id=1107831571 instance=ExtResource("17_kdkc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.79172, 2.1, -161.12367)
@@ -4552,14 +4566,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.002, 1.95, -439.986)
 
 [node name="MarginBottomRight" type="Marker3D" parent="MinimapBorders" unique_id=782523846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 440, 1.95, 440)
-
-[node name="TrafficEnforcers" type="Node3D" parent="." unique_id=571170414]
-
-[node name="PickupEnforcer" parent="TrafficEnforcers" unique_id=1422393982 instance=ExtResource("40_enforcer")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 258.13242, 2.2354736, -416.2747)
-
-[node name="SchoolEnforcer" parent="TrafficEnforcers" unique_id=722726996 instance=ExtResource("40_enforcer")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 258.02026, 2.2354736, -211.28484)
-whistle_sound = ExtResource("37_6n616")
 
 [editable path="HUD/Minimap"]
