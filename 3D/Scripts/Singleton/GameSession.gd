@@ -7,6 +7,9 @@ const STARTING_CASH := 10000 # All money is stored as integer centavos.
 const FARE := 1500
 const TICKET_FINE := 30000
 
+# Process-lifetime guard; retries and menu/new-run resets deliberately retain it.
+var tutorial_video_seen := false
+
 var cash: int = STARTING_CASH
 var violation_points: int = 0
 var pending_fuel_penalty: bool = false

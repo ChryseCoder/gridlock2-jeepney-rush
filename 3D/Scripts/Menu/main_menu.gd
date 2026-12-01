@@ -1,6 +1,12 @@
 extends Control
 
 @export_file("*.tscn") var game_scene: String
+## Assign an Ogg Theora (.ogv) video in the Inspector. Empty skips the intro.
+@export var tutorial_video: VideoStream
+const VIDEO_TUTORIAL := preload("res://3D/Scenes/Menu/VideoTutorial.tscn")
+var _starting_game := false
+var _tutorial_screen: Control
+var _menu_visibility: Dictionary = {}
 
 @onready var settings_panel = $SettingsPanel
 
@@ -10,9 +16,36 @@ func _ready():
 
 
 func _on_play_button_pressed():
+	if _starting_game:
+		return
+	_starting_game = true
 	DialogueManager.cancel_dialogue()
 	GameSession.reset_campaign()
-	get_tree().change_scene_to_file(game_scene)
+	if tutorial_video != null and not GameSession.tutorial_video_seen:
+		# Mark on entry so skipping or interrupting cannot cause a replay.
+		GameSession.tutorial_video_seen = true
+		for child in get_children():
+			if child is CanvasItem:
+				_menu_visibility[child] = child.visible
+				child.hide()
+		_tutorial_screen = VIDEO_TUTORIAL.instantiate()
+		_tutorial_screen.video_stream = tutorial_video
+		_tutorial_screen.completed.connect(_enter_game)
+		add_child(_tutorial_screen)
+	else:
+		_enter_game()
+
+
+func _enter_game() -> void:
+	var error := get_tree().change_scene_to_file(game_scene)
+	if error != OK:
+		push_error("Could not open game scene: %s" % game_scene)
+		if is_instance_valid(_tutorial_screen):
+			_tutorial_screen.queue_free()
+		for child in _menu_visibility:
+			if is_instance_valid(child): child.visible = _menu_visibility[child]
+		_menu_visibility.clear()
+		_starting_game = false
 
 
 func _on_settings_button_pressed():

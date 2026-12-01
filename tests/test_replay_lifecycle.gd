@@ -32,6 +32,8 @@ func start_ticket(level: Node) -> void:
 	var player = level.get_node("Player")
 	var officer = level.get_node("TrafficEnforcers/PickupEnforcer")
 	officer.global_position = player.boarding_point.global_position + Vector3(1, 0, 0)
+	# Keep the fixture pursuit radius centered here after the prologue moved the authored post.
+	officer.home_position = officer.global_position
 	await frames(2)
 	check(session.report_illegal_stop(player, player), "enforcer claims the stop in this run")
 	officer._physics_process(0.7)
