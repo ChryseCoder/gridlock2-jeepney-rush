@@ -11,6 +11,11 @@ extends Node3D
 @export_file("*.tscn") var next_chapter_scene := ""
 @export var objectives_scene: PackedScene = preload("res://3D/Scenes/Campaign/Chapter1Objectives.tscn")
 
+@export_group("Audio")
+@export var background_music: AudioStream
+@export_range(-40.0, 6.0, 1.0) var music_volume_db := -12.0
+const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
+
 func _enter_tree() -> void:
 	# Root enters before actor ready/group registration, mission counting and spawners.
 	TrafficPopulation.max_vehicles = clampi(maximum_npc_vehicles, 1, 20)
@@ -36,6 +41,10 @@ func _enter_tree() -> void:
 		content.free()
 
 func _ready() -> void:
+	var music = FeatureSound.create_for(self, background_music, &"Music", true)
+	if music != null:
+		music.volume_db = music_volume_db
+		music.play_feature()
 	var ids := {}
 	for destination in get_tree().get_nodes_in_group("PassengerDestination"):
 		if ids.has(destination.destination_id): push_error("Duplicate destination ID in chapter: %s" % destination.destination_id)

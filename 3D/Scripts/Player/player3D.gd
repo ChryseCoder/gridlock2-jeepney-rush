@@ -1,5 +1,19 @@
 extends CharacterBody3D
 
+const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
+@export_group("Audio")
+@export var engine_sound: AudioStream
+@export var gear_shift_sound: AudioStream
+@export var collision_sound: AudioStream
+@export var passenger_board_sound: AudioStream
+@export var passenger_dropoff_sound: AudioStream
+@export_range(-40.0, 6.0, 1.0) var engine_volume_db := -18.0
+var _engine_audio: AudioStreamPlayer
+var _gear_audio: AudioStreamPlayer
+var _collision_audio: AudioStreamPlayer
+var _board_audio: AudioStreamPlayer
+var _dropoff_audio: AudioStreamPlayer
+
 @export_group("Movement Stats")
 @export var acceleration: float = 15.0
 @export var friction: float = 10.0
@@ -54,6 +68,13 @@ var turn_velocity: float = 0.0
 var locked_y: float
 
 func _ready() -> void:
+	_engine_audio = FeatureSound.create_for(self, engine_sound, &"SFX", true)
+	if _engine_audio != null: _engine_audio.volume_db = engine_volume_db
+	_gear_audio = FeatureSound.create_for(self, gear_shift_sound)
+	_collision_audio = FeatureSound.create_for(self, collision_sound)
+	if _collision_audio != null: _collision_audio.trigger_cooldown = 0.4
+	_board_audio = FeatureSound.create_for(self, passenger_board_sound)
+	_dropoff_audio = FeatureSound.create_for(self, passenger_dropoff_sound)
 	add_to_group("player")
 	for kmh in gear_top_speeds_kmh:
 		gear_speed_caps.append(kmh / 3.6)
@@ -61,12 +82,20 @@ func _ready() -> void:
 	locked_y = global_position.y
 	
 func _unhandled_input(event: InputEvent) -> void:
+	var old_gear := current_gear
 	if event.is_action_pressed("gear_up"):
 		current_gear = min(current_gear + 1, gear_speed_caps.size())
 	elif event.is_action_pressed("gear_down"):
 		current_gear = max(current_gear - 1, 1)
 
+	if old_gear != current_gear and _gear_audio != null: _gear_audio.play_feature()
+
 func _physics_process(delta: float) -> void:
+	if _engine_audio != null:
+		if fuel > 0.0:
+			_engine_audio.pitch_scale = lerpf(0.8, 1.4, clampf(absf(speed) / maxf(max_speed, 0.1), 0.0, 1.0))
+			_engine_audio.play_feature()
+		else: _engine_audio.stop_feature()
 	var input_forward = Input.get_action_strength("accelerate")
 	var input_brake = Input.get_action_strength("brake")
 	var input_turn = Input.get_action_strength("steer_right") - Input.get_action_strength("steer_left")
@@ -176,6 +205,7 @@ func _physics_process(delta: float) -> void:
 
 	# Apply one penalty when a new obstacle contact begins.
 	if strongest_impact > 0.1 and touching_obstacle and not _was_touching_obstacle:
+		if _collision_audio != null: _collision_audio.play_feature()
 		var mission_timer = get_tree().get_first_node_in_group(
 			"MissionTimer"
 		)
@@ -246,6 +276,7 @@ func add_passenger(destination_id: StringName, appearance: Dictionary, is_missio
 	})
 
 	passenger_count = passengers.size()
+	if _board_audio != null: _board_audio.play_feature()
 	update_destination_activation()
 
 	print("Passenger boarded for: ", destination_id)
@@ -299,6 +330,7 @@ func release_passengers(destination: Node3D):
 			passengers.remove_at(index)
 			passenger_count = passengers.size()
 			GameSession.award_fare()
+			if _dropoff_audio != null: _dropoff_audio.play_feature()
 # Award once, after this passenger leaves the onboard manifest.
 			var mission_timer = get_tree().get_first_node_in_group("MissionTimer")
 

@@ -8,11 +8,21 @@ var _starting_game := false
 var _tutorial_screen: Control
 var _menu_visibility: Dictionary = {}
 
+@export_group("Audio")
+@export var menu_music: AudioStream
+@export_range(-40.0, 6.0, 1.0) var music_volume_db := -12.0
+const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
+var _menu_music: AudioStreamPlayer
+
 @onready var settings_panel = $SettingsPanel
 
 
 func _ready():
 	settings_panel.hide()
+	_menu_music = FeatureSound.create_for(self, menu_music, &"Music", true)
+	if _menu_music != null:
+		_menu_music.volume_db = music_volume_db
+		_menu_music.play_feature()
 
 
 func _on_play_button_pressed():
@@ -21,6 +31,7 @@ func _on_play_button_pressed():
 	_starting_game = true
 	DialogueManager.cancel_dialogue()
 	GameSession.reset_campaign()
+	if _menu_music != null: _menu_music.stop_feature()
 	if tutorial_video != null and not GameSession.tutorial_video_seen:
 		# Mark on entry so skipping or interrupting cannot cause a replay.
 		GameSession.tutorial_video_seen = true

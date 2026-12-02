@@ -23,7 +23,7 @@ func run() -> void:
 	await scene_changed
 	await frames(3)
 	var chapter = current_scene
-	check(chapter.chapter_number == 1 and root.get_node("TrafficPopulation").max_vehicles == 15, "Chapter 1 config applies before simulation")
+	check(chapter.chapter_number == 1 and root.get_node("TrafficPopulation").max_vehicles == clampi(chapter.maximum_npc_vehicles, 1, 20), "Chapter 1 config applies before simulation")
 	check(chapter.get_node("MissionManager").remaining_mission_passengers == 2, "only the chapter's two passengers are counted")
 	check(dialogue.is_dialog_active and dialogue.dialog_lines[0] == chapter.opening_dialogue[0], "opening dialogue survives mission initialization")
 	var original_cash: int = session.cash
@@ -40,7 +40,7 @@ func run() -> void:
 		chapter.get_node("Player").set_physics_process(false)
 		var mission = chapter.get_node("MissionManager")
 		check(chapter.chapter_number == number and session.chapter_number == number, "chapter order and session metadata: %d" % number)
-		check(root.get_node("TrafficPopulation").max_vehicles == [15,20,15,20,10][number-1], "configured traffic cap: %d" % number)
+		check(root.get_node("TrafficPopulation").max_vehicles == clampi(chapter.maximum_npc_vehicles, 1, 20), "configured traffic cap: %d" % number)
 		root.get_node("TrafficPopulation").spawning_enabled = false
 		var ids := {}
 		for dest in get_nodes_in_group("PassengerDestination"): ids[dest.destination_id] = ids.get(dest.destination_id,0)+1

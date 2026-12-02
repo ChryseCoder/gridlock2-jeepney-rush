@@ -1,0 +1,6 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://3D/Scripts/Audio/feature_audio.gd" id="1"]
+[node name="FeatureAudio" type="AudioStreamPlayer"]
+max_polyphony = 1
+bus = &"SFX"
+script = ExtResource("1")

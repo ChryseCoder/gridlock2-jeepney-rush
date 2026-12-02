@@ -1,5 +1,12 @@
 extends Node
 
+const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
+@export_group("Audio")
+@export var completion_sound: AudioStream
+@export var failure_sound: AudioStream
+@export_group("")
+var _completion_audio: AudioStreamPlayer
+var _failure_audio: AudioStreamPlayer
 @export var mission_failed_window: Control
 @export var results_window: Control
 @export_group("Economy")
@@ -18,6 +25,10 @@ var remaining_mission_passengers: int = 0
 var _initialized := false
 
 func _ready() -> void:
+	_completion_audio = FeatureSound.create_for(self, completion_sound)
+	_failure_audio = FeatureSound.create_for(self, failure_sound)
+	for sound in [_completion_audio, _failure_audio]:
+		if sound != null: sound.process_mode = Node.PROCESS_MODE_ALWAYS
 	DialogueManager.cancel_dialogue()
 	GameSession.begin_level(chapter_number, chapter_title)
 	call_deferred("_initialize_level")
@@ -50,6 +61,7 @@ func complete_mission() -> void:
 	if mission_failed or mission_completed or GameSession.has_active_encounters():
 		return
 	mission_completed = true
+	if _completion_audio != null: _completion_audio.play_feature()
 	DialogueManager.cancel_dialogue()
 	var results := GameSession.finish_level()
 	if results_window:
@@ -60,6 +72,7 @@ func fail_mission() -> void:
 	if mission_failed or mission_completed:
 		return
 	mission_failed = true
+	if _failure_audio != null: _failure_audio.play_feature()
 	DialogueManager.cancel_dialogue()
 	if mission_failed_window:
 		mission_failed_window.show()
