@@ -1,16 +1,29 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter4Objectives.tscn" id="2"]
+[gd_scene format=3 uid="uid://b0mc8dbpskngq"]
 
-[node name="Chapter4" instance=ExtResource("1")]
+[ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://d1046q7lmao84" path="res://3D/Scenes/Campaign/Chapter4Objectives.tscn" id="2"]
+
+[node name="Chapter4" unique_id=1283531125 instance=ExtResource("1")]
 chapter_number = 4
-chapter_title = "One Violation Away"
-opening_dialogue = Array[String](["An accident has made the roadside tense. The regular fare has a legal stop. A separate optional fare requests a restricted drop-off near an enforcer. You need only complete the legal trip."])
-closing_dialogue = Array[String](["Every stop has consequences. Carry the lesson into the final trip."])
-countdown_duration = 240.0
-maximum_npc_vehicles = 20
-objectives_scene = ExtResource("2")
+chapter_title = "K.A.M.O.T.E."
+opening_dialogue = Array[String](["An accident has made the road tense.", "You might need to endure your passengers' whining, Nestor."])
+closing_dialogue = Array[String](["You're close to reaching your last trip. Keep it up!"])
+countdown_duration = 140.0
+maximum_npc_vehicles = 50
+spawn_interval_multiplier = 0.7
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter5.tscn"
+objectives_scene = ExtResource("2")
 
-[node name="Player" parent="."]
-position = Vector3(-330, 2.3, -380)
+[node name="Player" parent="." index="0" unique_id=233478642]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -207.62027, 2.3, -229.01286)
+
+[node name="Camera3D" parent="." index="1" unique_id=507281936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -207.41049, 0, -230.48631)
+
+[node name="DropoffEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="0" unique_id=1422393982]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -331.64008, 2.2354736, -332.69595)
+
+[node name="PickupEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="1" unique_id=722726996]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -351.3569, 2.2354736, -332.17804)
+
+[editable path="HUD/Minimap"]

@@ -1,16 +1,21 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter3Objectives.tscn" id="2"]
+[gd_scene format=3 uid="uid://8dmc50lfgyu5"]
 
-[node name="Chapter3" instance=ExtResource("1")]
+[ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://dx6swqhtbbc84" path="res://3D/Scenes/Campaign/Chapter3Objectives.tscn" id="2"]
+
+[node name="Chapter3" unique_id=1847086385 instance=ExtResource("1")]
 chapter_number = 3
-chapter_title = "The Never-Ending Construction"
-opening_dialogue = Array[String](["The roadworks never seem to end. Plan your longer trip and keep an eye on fuel. Stations charge only for fuel added."])
+chapter_title = "Perfectly Legal Blockade"
+opening_dialogue = Array[String](["The roadworks never seem to end.", "Plan your longer trip and keep an eye on fuel.", "Stations charge only for fuel added."])
 closing_dialogue = Array[String](["You made it through another long route."])
-countdown_duration = 300.0
-maximum_npc_vehicles = 15
-objectives_scene = ExtResource("2")
+spawn_interval_multiplier = 0.6
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter4.tscn"
+objectives_scene = ExtResource("2")
 
-[node name="Player" parent="."]
-position = Vector3(-330, 2.3, -380)
+[node name="Player" parent="." index="0" unique_id=233478642]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 113.95086, 2.3, -391.15393)
+
+[node name="Camera3D" parent="." index="1" unique_id=507281936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 114.23052, 0, -391.7652)
+
+[editable path="HUD/Minimap"]

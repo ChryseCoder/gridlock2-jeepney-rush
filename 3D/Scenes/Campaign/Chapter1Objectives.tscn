@@ -27,6 +27,7 @@ outfit_tint = Color(0.4892195, 0.6282333, 1, 1)
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.66122, 2.2354736, -365.43408)
 destination_id = &"Plaza Avenue"
 boarding_dialogue = Array[String](["\"Ako po sa may {destination}. Salamaton.\""])
+arrival_dialogue = Array[String]([""])
 randomize_appearance = false
 body_sprite_frames = ExtResource("2_7j36w")
 outfit_sprite_frames = ExtResource("5_3vtut")
