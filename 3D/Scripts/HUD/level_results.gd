@@ -5,12 +5,17 @@ extends Control
 @onready var penalty: Label = $Center/Panel/Margin/Column/Penalty
 @onready var next_button: Button = $Center/Panel/Margin/Column/Actions/Next
 var _next_level: String
+var _campaign_final := false
 
 func _ready() -> void:
 	hide()
 
 func show_results(results: Dictionary, next_level: String) -> void:
 	_next_level = next_level
+	_campaign_final = results.get("chapter_number", 0) == 5
+	if _campaign_final: results = GameSession.campaign_summary()
+	get_node("Center/Panel/Margin/Column/Title").text = "CAMPAIGN COMPLETE" if _campaign_final else "ROUTE COMPLETE"
+	get_node("Center/Panel/Margin/Column/Subtitle").text = ("%d chapters | %d passengers delivered" % [results.chapters, results.delivered]) if _campaign_final else ("Chapter %d - %s" % [results.get("chapter_number", 0), results.get("chapter_title", "Map test")])
 	stats.get_node("StartingValue").text = GameSession.money(results.starting_cash)
 	stats.get_node("EarningsValue").text = GameSession.money(results.earnings)
 	stats.get_node("FuelValue").text = GameSession.money(results.fuel_spending)
@@ -24,10 +29,16 @@ func show_results(results: Dictionary, next_level: String) -> void:
 	else:
 		penalty.text = "All fines settled. Violation points carry into the next level."
 	next_button.text = "Next level" if not _next_level.is_empty() else "Drive again"
+	if _campaign_final:
+		next_button.text = "Main menu"
+		penalty.text = "Fines paid: %s | Fuel-penalty shortfalls: %s\nRemaining cash: %s. Thank you for driving." % [GameSession.money(results.paid_fines), GameSession.money(results.unpaid_fines), GameSession.money(results.cash)]
 	show()
 	next_button.grab_focus()
 
 func _on_next_pressed() -> void:
+	if _campaign_final:
+		_on_menu_pressed()
+		return
 	DialogueManager.cancel_dialogue()
 	get_tree().paused = false
 	if _next_level.is_empty():

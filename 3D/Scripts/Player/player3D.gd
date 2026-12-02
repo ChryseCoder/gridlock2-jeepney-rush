@@ -225,7 +225,7 @@ func _update_collision_dialogue(
 	DialogueManager.start_dialog(dialog_position, lines)
 
 
-func add_passenger(destination_id: StringName, appearance: Dictionary, is_mission_passenger: bool = false):
+func add_passenger(destination_id: StringName, appearance: Dictionary, is_mission_passenger: bool = false, arrival_dialogue: Array[String] = []):
 	var arrow = null
 
 	if destination_arrows.has(destination_id):
@@ -242,6 +242,7 @@ func add_passenger(destination_id: StringName, appearance: Dictionary, is_missio
 		"destination_id": destination_id,
 		"appearance": appearance,
 		"is_mission_passenger": is_mission_passenger,
+		"arrival_dialogue": arrival_dialogue.duplicate(),
 	})
 
 	passenger_count = passengers.size()
@@ -275,6 +276,7 @@ func release_passengers(destination: Node3D):
 		if passenger_data["destination_id"] == destination.destination_id:
 			var passenger = passenger_scene.instantiate()
 			passenger.is_mission_passenger = passenger_data.get("is_mission_passenger", false)
+			passenger.arrival_dialogue.assign(passenger_data.get("arrival_dialogue", []))
 
 			# Position and protect the passenger before entering the physics world.
 			var level := get_tree().current_scene as Node3D

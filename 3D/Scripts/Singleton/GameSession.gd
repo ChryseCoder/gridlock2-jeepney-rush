@@ -10,6 +10,10 @@ const TICKET_FINE := 30000
 # Process-lifetime guard; retries and menu/new-run resets deliberately retain it.
 var tutorial_video_seen := false
 
+var campaign_history: Array[Dictionary] = []
+var chapter_number := 0
+var chapter_title := ""
+
 var cash: int = STARTING_CASH
 var violation_points: int = 0
 var pending_fuel_penalty: bool = false
@@ -28,6 +32,7 @@ var _opening_penalty := false
 var _active_encounters: Dictionary = {}
 
 func reset_campaign() -> void:
+	campaign_history.clear()
 	cash = STARTING_CASH
 	violation_points = 0
 	pending_fuel_penalty = false
@@ -36,7 +41,9 @@ func reset_campaign() -> void:
 	# A new run has not entered a level yet.
 	level_active = false
 
-func begin_level() -> void:
+func begin_level(number: int = 0, title: String = "") -> void:
+	chapter_number = number
+	chapter_title = title
 	# Reloading an unfinished level restores its opening state, preventing farming.
 	if level_active:
 		cash = _opening_cash
@@ -134,6 +141,7 @@ func finish_level() -> Dictionary:
 	cash -= paid
 	pending_fuel_penalty = unpaid > 0
 	last_results = {
+		"chapter_number": chapter_number, "chapter_title": chapter_title,
 		"starting_cash": _opening_cash, "earnings": earnings,
 		"fuel_spending": fuel_spending, "fines": fines, "paid_fines": paid,
 		"unpaid_fines": unpaid, "net_income": earnings - fuel_spending - fines,
@@ -142,6 +150,11 @@ func finish_level() -> Dictionary:
 		"tickets": tickets, "evasions": evasions, "delivered": delivered,
 		"fuel_penalty": pending_fuel_penalty
 	}
+	if chapter_number > 0:
+		var recorded := false
+		for result in campaign_history:
+			if result.chapter_number == chapter_number: recorded = true
+		if not recorded: campaign_history.append(last_results.duplicate(true))
 	level_active = false
 	_active_encounters.clear()
 	changed.emit()
@@ -149,3 +162,15 @@ func finish_level() -> Dictionary:
 
 func money(centavos: int) -> String:
 	return "₱%s%.2f" % ["-" if centavos < 0 else "", absf(centavos) / 100.0]
+
+func campaign_summary() -> Dictionary:
+	var result := {"starting_cash": STARTING_CASH, "earnings": 0, "fuel_spending": 0, "fines": 0, "paid_fines": 0, "unpaid_fines": 0, "net_income": 0, "tickets": 0, "evasions": 0, "delivered": 0}
+	for chapter in campaign_history:
+		for key in ["earnings", "fuel_spending", "fines", "paid_fines", "unpaid_fines", "net_income", "tickets", "evasions", "delivered"]:
+			result[key] += chapter.get(key, 0)
+	result["cash"] = cash
+	result["violation_points"] = violation_points
+	result["level_points"] = 0
+	result["fuel_penalty"] = pending_fuel_penalty
+	result["chapters"] = campaign_history.size()
+	return result

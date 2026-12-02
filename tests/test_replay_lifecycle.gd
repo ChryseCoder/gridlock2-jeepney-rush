@@ -31,6 +31,8 @@ func load_level() -> Node:
 func start_ticket(level: Node) -> void:
 	var player = level.get_node("Player")
 	var officer = level.get_node("TrafficEnforcers/PickupEnforcer")
+	# Use clear road space; chapter spawn points may be next to scene geometry.
+	player.global_position = Vector3(261, 2.3, -427)
 	officer.global_position = player.boarding_point.global_position + Vector3(1, 0, 0)
 	# Keep the fixture pursuit radius centered here after the prologue moved the authored post.
 	officer.home_position = officer.global_position

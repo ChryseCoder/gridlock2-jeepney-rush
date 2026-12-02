@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter1Objectives.tscn" id="2"]
+
+[node name="Chapter1" instance=ExtResource("1")]
+chapter_number = 1
+chapter_title = "Just Another Day"
+opening_dialogue = Array[String](["Another day, another trip. Pick up the two regular fares and take them to their legal stops."])
+closing_dialogue = Array[String](["A steady start. The next fare is waiting."])
+countdown_duration = 240.0
+maximum_npc_vehicles = 15
+objectives_scene = ExtResource("2")
+next_chapter_scene = "res://3D/Scenes/Campaign/Chapter2.tscn"
+
+[node name="Player" parent="."]
+position = Vector3(-330, 2.3, -380)

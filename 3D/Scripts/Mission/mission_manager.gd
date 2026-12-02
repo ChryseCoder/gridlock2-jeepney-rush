@@ -6,6 +6,12 @@ extends Node
 ## Optional next level. Leave empty for the single-level prototype.
 @export_file("*.tscn") var next_level_scene: String
 
+var chapter_number := 0
+var chapter_title := ""
+var opening_dialogue: Array[String] = []
+var closing_dialogue: Array[String] = []
+var _closing_started := false
+
 var mission_failed: bool = false
 var mission_completed: bool = false
 var remaining_mission_passengers: int = 0
@@ -13,7 +19,7 @@ var _initialized := false
 
 func _ready() -> void:
 	DialogueManager.cancel_dialogue()
-	GameSession.begin_level()
+	GameSession.begin_level(chapter_number, chapter_title)
 	call_deferred("_initialize_level")
 
 func _initialize_level() -> void:
@@ -22,6 +28,7 @@ func _initialize_level() -> void:
 		player.fuel = player.max_fuel * GameSession.starting_fuel_multiplier()
 	remaining_mission_passengers = get_tree().get_nodes_in_group("MissionPassengers").size()
 	_initialized = remaining_mission_passengers > 0
+	if not opening_dialogue.is_empty(): DialogueManager.start_dialog(Vector2(24, 24), opening_dialogue)
 
 func passenger_arrived() -> void:
 	if mission_failed or mission_completed or not _initialized:
@@ -33,6 +40,10 @@ func _process(_delta: float) -> void:
 		return
 	# Let the final passenger finish walking and any ticket/pursuit resolve.
 	if remaining_mission_passengers == 0 and not GameSession.has_active_encounters() and not DialogueManager.is_dialog_active:
+		if not _closing_started and not closing_dialogue.is_empty():
+			_closing_started = true
+			DialogueManager.start_dialog(Vector2(24, 24), closing_dialogue)
+			return
 		complete_mission()
 
 func complete_mission() -> void:

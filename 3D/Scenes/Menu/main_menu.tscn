@@ -25,7 +25,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_clxbm")
-game_scene = "uid://dwf13sw0fbave"
+game_scene = "res://3D/Scenes/Campaign/Chapter1.tscn"
 tutorial_video = ExtResource("2_8e85i")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1588339145]

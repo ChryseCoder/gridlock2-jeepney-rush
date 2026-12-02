@@ -153,6 +153,8 @@ func run() -> void:
 	# Exercise real level wiring and both legal/illegal pickup and drop-off paths.
 	reset_session()
 	var level = load("res://3D/Scenes/World/GameMap.tscn").instantiate()
+	# Keep the test driver outside the new west-side pickup areas until arranged.
+	level.get_node("Player").position = Vector3(261, 2.3, -427)
 	root.add_child(level)
 	current_scene = level
 	await frames(3)
@@ -161,13 +163,15 @@ func run() -> void:
 	game_player.set_physics_process(false)
 	check(manager.remaining_mission_passengers == 2, "level discovers both designated mission passengers")
 	check(game_player.fuel == 100.0, "current level starts with a full tank without a penalty")
-	var passenger = level.get_node("Passenger")
-	var legal_passenger = level.get_node("Passenger2")
+	var passenger = level.get_node("Passengers/Passenger")
+	var legal_passenger = level.get_node("Passengers/Passenger2")
 	legal_passenger.walk_to_jeepney(game_player)
 	check(not session.has_active_encounters(), "legal pickup does not summon an enforcer")
 	legal_passenger.cancel_boarding()
 	# Move the player close to the illegal pickup; physics syncs visibility queries.
 	game_player.global_position = passenger.global_position + Vector3(1, 0, 0)
+	level.get_node("TrafficEnforcers/PickupEnforcer").global_position = passenger.global_position + Vector3(0, 0, 2)
+	level.get_node("TrafficEnforcers/PickupEnforcer").home_position = passenger.global_position
 	await frames(2)
 	passenger.legal_pickup = false
 	passenger.walk_to_jeepney(game_player)
@@ -179,14 +183,17 @@ func run() -> void:
 	# Actual drop-off removes the manifest entry and pays exactly once.
 	passenger.set_physics_process(false)
 	legal_passenger.set_physics_process(false)
-	game_player.global_position = level.get_node("Destination2").global_position
+	level.get_node("Destinations/Destination2").legal_dropoff = false
+	game_player.global_position = level.get_node("Destinations/Destination2").global_position
+	level.get_node("TrafficEnforcers/DropoffEnforcer").global_position = game_player.global_position + Vector3(2, 0, 0)
+	level.get_node("TrafficEnforcers/DropoffEnforcer").home_position = game_player.global_position
 	await frames(2)
-	game_player.add_passenger(&"School", passenger.visual.get_appearance(), true)
+	game_player.add_passenger(level.get_node("Destinations/Destination2").destination_id, passenger.visual.get_appearance(), true)
 	var cash_before: int = session.cash
-	game_player.release_passengers(level.get_node("Destination2"))
-	check(session.has_active_encounters() and level.get_node("TrafficEnforcers/SchoolEnforcer").state == 1, "illegal destination inspector setting summons the school enforcer")
+	game_player.release_passengers(level.get_node("Destinations/Destination2"))
+	check(session.has_active_encounters() and level.get_node("TrafficEnforcers/DropoffEnforcer").state == 1, "illegal destination inspector setting summons the school enforcer")
 	check(session.cash == cash_before + 1500 and game_player.passenger_count == 0, "real drop-off pays once and removes passenger from manifest")
-	game_player.release_passengers(level.get_node("Destination2"))
+	game_player.release_passengers(level.get_node("Destinations/Destination2"))
 	check(session.cash == cash_before + 1500, "duplicate drop-off cannot award another fare")
 	# An outstanding encounter must block results, then completion settles once.
 	session._active_encounters[game_player.get_instance_id()] = level.get_node("TrafficEnforcers/PickupEnforcer")

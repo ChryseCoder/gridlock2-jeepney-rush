@@ -1,0 +1,36 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Passenger.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/PassengerDestination.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/StoryTrigger.tscn" id="3"]
+[node name="ChapterObjectives" type="Node3D"]
+[node name="Passengers" type="Node3D" parent="."]
+
+[node name="Passenger" parent="Passengers" instance=ExtResource("1")]
+position = Vector3(-332.63864, 2.2354736, -366.53757)
+destination_id = &"Plaza Avenue"
+is_mission_passenger = true
+boarding_dialogue = Array[String](["Sa {destination} lang po. Salamat!"])
+
+[node name="OptionalPassenger" parent="Passengers" instance=ExtResource("1")]
+position = Vector3(-332.63864, 2.2354736, -345)
+destination_id = &"Novela St."
+is_mission_passenger = false
+boarding_dialogue = Array[String](["Optional fare: sa restricted stop sa {destination} po sana. May enforcer doon."])
+
+[node name="Destinations" type="Node3D" parent="."]
+
+[node name="Destination1" parent="Destinations" instance=ExtResource("2")]
+position = Vector3(-59.228813, 2.0690918, -246.81192)
+destination_id = &"Plaza Avenue"
+legal_dropoff = true
+
+[node name="Destination2" parent="Destinations" instance=ExtResource("2")]
+position = Vector3(-87.13951, 2.0690918, -301.96927)
+destination_id = &"Novela St."
+legal_dropoff = false
+
+[node name="StoryEvents" type="Node3D" parent="."]
+
+[node name="EncounterTrigger" parent="StoryEvents" instance=ExtResource("3")]
+enabled = false
+dialogue_lines = Array[String](["The accident is over, but keep this road clear for everyone."])

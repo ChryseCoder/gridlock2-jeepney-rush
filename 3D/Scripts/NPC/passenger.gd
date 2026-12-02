@@ -16,6 +16,10 @@ var _last_target: Vector3
 @export var boarding_distance: float = 0.5
 @export var max_boarding_distance: float = 3.0
 @export var destination_id: StringName
+@export_group("Story Dialogue")
+## Empty uses the normal greeting. {destination} is replaced automatically.
+@export_multiline var boarding_dialogue: Array[String] = []
+@export_multiline var arrival_dialogue: Array[String] = []
 @export_group("Stop Rules")
 @export var legal_pickup: bool = true
 @export var is_mission_passenger: bool = true
@@ -219,12 +223,17 @@ func board_jeepney():
 	destination_id,
 	visual.get_appearance(),
 	is_mission_passenger,
+	arrival_dialogue,
 	)
 	
 	var lines: Array[String] = [
 		"Salamat po!",
 		"Sa %s lang po." % destination_id
 	]
+
+	if not boarding_dialogue.is_empty():
+		lines.clear()
+		for line in boarding_dialogue: lines.append(line.replace("{destination}", str(destination_id)))
 
 	var screen_size = get_viewport().get_visible_rect().size
 	var dialog_position = Vector2(
@@ -240,6 +249,7 @@ func reach_destination():
 	walking = false
 	velocity = Vector3.ZERO
 
+	if not arrival_dialogue.is_empty(): DialogueManager.start_dialog(Vector2(24, 24), arrival_dialogue)
 	if is_mission_passenger:
 		var manager = get_tree().get_first_node_in_group("MissionManager")
 		if manager:

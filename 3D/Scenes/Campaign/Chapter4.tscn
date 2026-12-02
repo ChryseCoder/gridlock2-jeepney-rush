@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter4Objectives.tscn" id="2"]
+
+[node name="Chapter4" instance=ExtResource("1")]
+chapter_number = 4
+chapter_title = "One Violation Away"
+opening_dialogue = Array[String](["An accident has made the roadside tense. The regular fare has a legal stop. A separate optional fare requests a restricted drop-off near an enforcer. You need only complete the legal trip."])
+closing_dialogue = Array[String](["Every stop has consequences. Carry the lesson into the final trip."])
+countdown_duration = 240.0
+maximum_npc_vehicles = 20
+objectives_scene = ExtResource("2")
+next_chapter_scene = "res://3D/Scenes/Campaign/Chapter5.tscn"
+
+[node name="Player" parent="."]
+position = Vector3(-330, 2.3, -380)

@@ -1,0 +1,15 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter5Objectives.tscn" id="2"]
+
+[node name="Chapter5" instance=ExtResource("1")]
+chapter_number = 5
+chapter_title = "The Last Trip Home"
+opening_dialogue = Array[String](["One last passenger, then home. Take a short, careful trip."])
+closing_dialogue = Array[String](["Salamat, manong. You got us home. Your day on the road is complete."])
+countdown_duration = 240.0
+maximum_npc_vehicles = 10
+objectives_scene = ExtResource("2")
+
+[node name="Player" parent="."]
+position = Vector3(-330, 2.3, -380)

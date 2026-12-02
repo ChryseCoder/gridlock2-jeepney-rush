@@ -1,0 +1,16 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter3Objectives.tscn" id="2"]
+
+[node name="Chapter3" instance=ExtResource("1")]
+chapter_number = 3
+chapter_title = "The Never-Ending Construction"
+opening_dialogue = Array[String](["The roadworks never seem to end. Plan your longer trip and keep an eye on fuel. Stations charge only for fuel added."])
+closing_dialogue = Array[String](["You made it through another long route."])
+countdown_duration = 300.0
+maximum_npc_vehicles = 15
+objectives_scene = ExtResource("2")
+next_chapter_scene = "res://3D/Scenes/Campaign/Chapter4.tscn"
+
+[node name="Player" parent="."]
+position = Vector3(-330, 2.3, -380)

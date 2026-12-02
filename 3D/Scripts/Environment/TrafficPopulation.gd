@@ -1,6 +1,6 @@
 extends Node
 ## Population/route services only; TrafficManager retains signal and violation policy.
-@export_range(1, 500, 1) var max_vehicles: int = 40
+@export_range(1, 500, 1) var max_vehicles: int = 20
 @export_range(0.1, 10.0, 0.1) var spawn_interval_multiplier: float = 1.0
 @export var spawning_enabled: bool = true
 @export var debug_enabled: bool = false
