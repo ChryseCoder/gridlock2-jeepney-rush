@@ -38,8 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://jcjgs5hooi5n" path="res://3D/Scenes/NPC/TrafficEnforcer.tscn" id="40_enforcer"]
 [ext_resource type="PackedScene" uid="uid://cr57ol4ip7dj5" path="res://3D/Scenes/HUD/EconomyHUD.tscn" id="41_economy"]
 [ext_resource type="PackedScene" path="res://3D/Scenes/Menu/LevelResults.tscn" id="42_results"]
-
-[ext_resource type="Script" path="res://3D/Scripts/NPC/sidewalk_population.gd" id="43_pedestrians"]
+[ext_resource type="Script" uid="uid://bpcdvltnihtuu" path="res://3D/Scripts/NPC/sidewalk_population.gd" id="43_pedestrians"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lxtvu"]
 sky_top_color = Color(0.31409365, 0.5585264, 0.9870283, 1)
@@ -4570,10 +4569,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440.002, 1.95, -439.986)
 [node name="MarginBottomRight" type="Marker3D" parent="MinimapBorders" unique_id=782523846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 440, 1.95, 440)
 
-[node name="SidewalkPopulation" type="Node3D" parent="." node_paths=PackedStringArray("camera", "road_grids")]
+[node name="SidewalkPopulation" type="Node3D" parent="." unique_id=365071677 node_paths=PackedStringArray("road_grids", "camera")]
 script = ExtResource("43_pedestrians")
-camera = NodePath("../Camera3D")
-maximum_population = 40
 road_grids = [NodePath("../LargeRoadGridMap"), NodePath("../MediumRoadGridMap")]
+camera = NodePath("../Camera3D")
+maximum_population = 30
 
 [editable path="HUD/Minimap"]
