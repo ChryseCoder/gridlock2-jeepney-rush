@@ -1,16 +1,38 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter1Objectives.tscn" id="2"]
+[gd_scene format=3 uid="uid://jt51y5upa73x"]
 
-[node name="Chapter1" instance=ExtResource("1")]
+[ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="SpriteFrames" uid="uid://gmmpa11mha2l" path="res://3D/Assets/Images/Sprites/Passengers/body_01.tres" id="2_3x1nu"]
+[ext_resource type="SpriteFrames" uid="uid://dgr1v4ls3326x" path="res://3D/Assets/Images/Sprites/Passengers/outfit_01.tres" id="3_7nj25"]
+[ext_resource type="SpriteFrames" uid="uid://bvqa57ookodmi" path="res://3D/Assets/Images/Sprites/Passengers/hair_01.tres" id="4_5lo0a"]
+
+[node name="Chapter1" unique_id=1818867448 instance=ExtResource("1")]
 chapter_number = 1
 chapter_title = "Just Another Day"
-opening_dialogue = Array[String](["Another day, another trip. Pick up the two regular fares and take them to their legal stops."])
-closing_dialogue = Array[String](["A steady start. The next fare is waiting."])
-countdown_duration = 240.0
-maximum_npc_vehicles = 15
-objectives_scene = ExtResource("2")
+opening_dialogue = Array[String](["Mang Nestor clocks in, checks his gas, and prays this day goes well.", "\"Another day, another trip. 'Mus!\"", "Pick up two fairs at the terminal."])
+closing_dialogue = Array[String](["A steady start. Nagsilabasan na kaya mga estudyante?"])
+countdown_duration = 180.0
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter2.tscn"
 
-[node name="Player" parent="."]
-position = Vector3(-330, 2.3, -380)
+[node name="Player" parent="." index="0" unique_id=233478642]
+transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -335.36066, 2.3, -375.37427)
+
+[node name="Camera3D" parent="." index="1" unique_id=507281936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -335.06238, 0, -375.5936)
+
+[node name="DropoffEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="0" unique_id=1422393982]
+randomize_appearance = false
+body_sprite_frames = ExtResource("2_3x1nu")
+outfit_sprite_frames = ExtResource("3_7nj25")
+hair_sprite_frames = ExtResource("4_5lo0a")
+
+[node name="PickupEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="1" unique_id=722726996]
+ticket_dialogue = "San ka pupunta? Mali yan!Bumayad ka, ₱300!  "
+randomize_appearance = false
+body_sprite_frames = ExtResource("2_3x1nu")
+outfit_sprite_frames = ExtResource("3_7nj25")
+hair_sprite_frames = ExtResource("4_5lo0a")
+
+[node name="SidewalkPopulation" parent="." index="33" unique_id=365071677]
+maximum_population = 15
+
+[editable path="HUD/Minimap"]

@@ -1,32 +1,47 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Passenger.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/PassengerDestination.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/StoryTrigger.tscn" id="3"]
-[node name="ChapterObjectives" type="Node3D"]
-[node name="Passengers" type="Node3D" parent="."]
+[gd_scene format=3 uid="uid://bch7x6ufmu366"]
 
-[node name="Passenger" parent="Passengers" instance=ExtResource("1")]
-position = Vector3(-332.63864, 2.2354736, -366.53757)
+[ext_resource type="PackedScene" uid="uid://c7ly43rwn4d3h" path="res://3D/Scenes/NPC/Passenger.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://f6f7jbs7ltdp" path="res://3D/Scenes/NPC/PassengerDestination.tscn" id="2"]
+[ext_resource type="SpriteFrames" uid="uid://h6rq5usr1cbh" path="res://3D/Assets/Images/Sprites/Passengers/body_02.tres" id="2_7j36w"]
+[ext_resource type="SpriteFrames" uid="uid://duarnn48145f1" path="res://3D/Assets/Images/Sprites/Passengers/hair_02.tres" id="4_5f2hp"]
+[ext_resource type="SpriteFrames" uid="uid://cnr438ppkc7x0" path="res://3D/Assets/Images/Sprites/Passengers/outfit_02.tres" id="5_3vtut"]
+[ext_resource type="SpriteFrames" uid="uid://dgr1v4ls3326x" path="res://3D/Assets/Images/Sprites/Passengers/outfit_01.tres" id="6_vftet"]
+[ext_resource type="SpriteFrames" uid="uid://bvqa57ookodmi" path="res://3D/Assets/Images/Sprites/Passengers/hair_01.tres" id="7_bmaqy"]
+
+[node name="ChapterObjectives" type="Node3D" unique_id=1308134729]
+
+[node name="Passengers" type="Node3D" parent="." unique_id=1857559091]
+
+[node name="Passenger" parent="Passengers" unique_id=1931960720 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.63864, 2.2354736, -366.53757)
 destination_id = &"Novela St."
-is_mission_passenger = true
 boarding_dialogue = Array[String](["Sa {destination} lang po. Salamat!"])
+arrival_dialogue = Array[String](["Salamat manong. Hala, may pulis!"])
+randomize_appearance = false
+body_sprite_frames = ExtResource("2_7j36w")
+outfit_sprite_frames = ExtResource("6_vftet")
+hair_sprite_frames = ExtResource("4_5f2hp")
+outfit_tint = Color(0.4892195, 0.6282333, 1, 1)
 
-[node name="Passenger2" parent="Passengers" instance=ExtResource("1")]
-position = Vector3(-332.66122, 2.2354736, -365.43408)
+[node name="Passenger2" parent="Passengers" unique_id=1485679681 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.66122, 2.2354736, -365.43408)
 destination_id = &"Plaza Avenue"
-is_mission_passenger = true
-boarding_dialogue = Array[String](["Sa {destination} lang po. Salamat!"])
+boarding_dialogue = Array[String](["Ako po sa may {destination}. Salamaton."])
+randomize_appearance = false
+body_sprite_frames = ExtResource("2_7j36w")
+outfit_sprite_frames = ExtResource("5_3vtut")
+hair_sprite_frames = ExtResource("7_bmaqy")
+outfit_tint = Color(1, 0.39607844, 1, 1)
 
-[node name="Destinations" type="Node3D" parent="."]
+[node name="Destinations" type="Node3D" parent="." unique_id=1888953044]
 
-[node name="Destination1" parent="Destinations" instance=ExtResource("2")]
-position = Vector3(-87.13951, 2.0690918, -301.96927)
+[node name="Destination1" parent="Destinations" unique_id=1984615416 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.13951, 2.0690918, -301.96927)
 destination_id = &"Novela St."
-legal_dropoff = true
+legal_dropoff = false
 
-[node name="Destination2" parent="Destinations" instance=ExtResource("2")]
-position = Vector3(-59.228813, 2.0690918, -246.81192)
+[node name="Destination2" parent="Destinations" unique_id=519720617 instance=ExtResource("2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59.228813, 2.0690918, -246.85208)
 destination_id = &"Plaza Avenue"
-legal_dropoff = true
 
-[node name="StoryEvents" type="Node3D" parent="."]
+[node name="StoryEvents" type="Node3D" parent="." unique_id=101175649]

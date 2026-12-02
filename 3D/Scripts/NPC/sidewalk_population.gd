@@ -3,14 +3,14 @@ extends "res://3D/Scripts/NPC/pedestrian_system.gd"
 ## The city_builder straight-road mesh uses outer local-X strips [0.93, 1.0].
 @export_group("Road Sidewalks")
 @export var road_grids: Array[GridMap] = []
-@export_range(0.94, 0.98, 0.005) var sidewalk_center: float = 0.965
+@export_range(0.80, 1.1, 0.005) var sidewalk_center: float = 1.1
 @export_range(0.2, 0.9, 0.05) var patrol_half_length: float = 0.8
 @export_range(0.1, 5.0, 0.1) var minimum_speed: float = 1.0
 @export_range(0.1, 5.0, 0.1) var maximum_speed: float = 1.8
 
 const BUCKET_SIZE := 24.0
 const ROAD_TOP := 0.1
-const SPRITE_CLEARANCE := 0.135
+const SPRITE_CLEARANCE := 0.2
 var sidewalk_segments: Array[Dictionary] = []
 var _segment_buckets: Dictionary = {}
 var _roads: Array[Dictionary] = []
