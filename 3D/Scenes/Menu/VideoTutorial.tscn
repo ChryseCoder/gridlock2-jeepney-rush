@@ -1,18 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4scxuaxaajdg"]
 
-[ext_resource type="Script" path="res://3D/Scripts/Menu/video_tutorial.gd" id="1_video"]
+[ext_resource type="Script" uid="uid://cefwfoti1ial0" path="res://3D/Scripts/Menu/video_tutorial.gd" id="1_video"]
+[ext_resource type="VideoStream" uid="uid://b1blmyqylsuve" path="res://3D/Assets/Video/TutorialVideos.ogv" id="2_6x7pk"]
 
-[node name="VideoTutorial" type="Control"]
+[node name="VideoTutorial" type="Control" unique_id=1086579722]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 script = ExtResource("1_video")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1463115428]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1857033084]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -35,20 +35,20 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Aspect" type="AspectRatioContainer" parent="Margin"]
+[node name="Aspect" type="AspectRatioContainer" parent="Margin" unique_id=364098723]
 layout_mode = 2
 mouse_filter = 2
 ratio = 1.7777778
-stretch_mode = 2
 
-[node name="Video" type="VideoStreamPlayer" parent="Margin/Aspect"]
+[node name="Video" type="VideoStreamPlayer" parent="Margin/Aspect" unique_id=1818602903]
 layout_mode = 2
 mouse_filter = 2
+stream = ExtResource("2_6x7pk")
 expand = true
-bus = &"Master"
 
-[node name="Status" type="Label" parent="."]
+[node name="Status" type="Label" parent="." unique_id=1640839260]
 layout_mode = 1
+anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -58,11 +58,10 @@ offset_right = -220.0
 offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 text = "Driving tutorial"
 vertical_alignment = 1
 
-[node name="Skip" type="Button" parent="."]
+[node name="Skip" type="Button" parent="." unique_id=1261257939]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

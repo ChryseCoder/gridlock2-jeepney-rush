@@ -4523,22 +4523,23 @@ destination_id = &"Plaza Avenue"
 [node name="Destinations" type="Node3D" parent="." unique_id=1619755015]
 
 [node name="Destination" parent="Destinations" unique_id=1224230168 instance=ExtResource("8_duwqk")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -90.77675, 2.0690918, -307.2241)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.13951, 2.0690918, -301.96927)
 destination_id = &"Novela St."
+legal_dropoff = false
 
 [node name="Destination2" parent="Destinations" unique_id=667024040 instance=ExtResource("8_duwqk")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -59.228813, 2.0690918, -246.81192)
 destination_id = &"Plaza Avenue"
-legal_dropoff = false
 
 [node name="TrafficEnforcers" type="Node3D" parent="." unique_id=571170414]
 
-[node name="PickupEnforcer" parent="TrafficEnforcers" unique_id=1422393982 instance=ExtResource("40_enforcer")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -329.1339, 2.2354736, -332.20773)
+[node name="DropoffEnforcer" parent="TrafficEnforcers" unique_id=1422393982 instance=ExtResource("40_enforcer")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -85.910675, 2.2354736, -299.6539)
 ticket_dialogue = "Akala mo lusot ka? ₱300 'yan!"
+whistle_sound = ExtResource("37_6n616")
 
-[node name="DropoffEnforcer" parent="TrafficEnforcers" unique_id=722726996 instance=ExtResource("40_enforcer")]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -63.680565, 2.2354736, -241.79639)
+[node name="PickupEnforcer" parent="TrafficEnforcers" unique_id=722726996 instance=ExtResource("40_enforcer")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -328.9246, 2.2354736, -332.40598)
 whistle_sound = ExtResource("37_6n616")
 
 [node name="Terminal" parent="." unique_id=1107831571 instance=ExtResource("17_kdkc1")]
