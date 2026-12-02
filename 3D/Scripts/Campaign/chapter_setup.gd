@@ -5,7 +5,7 @@ extends Node3D
 @export_multiline var opening_dialogue: Array[String] = []
 @export_multiline var closing_dialogue: Array[String] = []
 @export_range(30, 1800, 10) var countdown_duration := 120.0
-@export_range(1, 20) var maximum_npc_vehicles := 20
+@export_range(1, 60) var maximum_npc_vehicles := 40
 @export_range(0.1, 10, 0.1) var spawn_interval_multiplier := 1.0
 @export var spawning_enabled := true
 @export_file("*.tscn") var next_chapter_scene := ""

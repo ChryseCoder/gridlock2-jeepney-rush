@@ -15,8 +15,8 @@
 [node name="Passenger" parent="Passengers" unique_id=1931960720 instance=ExtResource("1")]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.63864, 2.2354736, -366.53757)
 destination_id = &"Novela St."
-boarding_dialogue = Array[String](["Sa {destination} lang po. Salamat!"])
-arrival_dialogue = Array[String](["Salamat manong. Hala, may pulis!"])
+boarding_dialogue = Array[String](["\"Sa {destination} lang po. Salamat!\""])
+arrival_dialogue = Array[String](["\"Salamat manong. Hala, may pulis!\""])
 randomize_appearance = false
 body_sprite_frames = ExtResource("2_7j36w")
 outfit_sprite_frames = ExtResource("6_vftet")
@@ -26,7 +26,7 @@ outfit_tint = Color(0.4892195, 0.6282333, 1, 1)
 [node name="Passenger2" parent="Passengers" unique_id=1485679681 instance=ExtResource("1")]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -332.66122, 2.2354736, -365.43408)
 destination_id = &"Plaza Avenue"
-boarding_dialogue = Array[String](["Ako po sa may {destination}. Salamaton."])
+boarding_dialogue = Array[String](["\"Ako po sa may {destination}. Salamaton.\""])
 randomize_appearance = false
 body_sprite_frames = ExtResource("2_7j36w")
 outfit_sprite_frames = ExtResource("5_3vtut")

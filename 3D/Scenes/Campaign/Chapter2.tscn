@@ -1,16 +1,28 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter2Objectives.tscn" id="2"]
+[gd_scene format=3 uid="uid://w5l4liursogp"]
 
-[node name="Chapter2" instance=ExtResource("1")]
+[ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://digp56ntsvwc2" path="res://3D/Scenes/Campaign/Chapter2Objectives.tscn" id="2"]
+
+[node name="Chapter2" unique_id=1955984653 instance=ExtResource("1")]
 chapter_number = 2
-chapter_title = "Competition on the Road"
-opening_dialogue = Array[String](["A rival is waiting at the usual bay. Find your regular passenger; keep the competition friendly."])
-closing_dialogue = Array[String](["There is room for an honest living on these roads."])
-countdown_duration = 240.0
-maximum_npc_vehicles = 20
-objectives_scene = ExtResource("2")
+chapter_title = "Rush Hour"
+opening_dialogue = Array[String](["Mang Nestor's not the only jeepney driver in town.", "Head to the cluster of passengers shown in the minimap."])
+closing_dialogue = Array[String](["\"Mainit init na yung panahon.\"", "\"Palagyan ko na kaya ng aircon 'tong jeep.\""])
+countdown_duration = 200.0
+spawn_interval_multiplier = 0.5
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter3.tscn"
+objectives_scene = ExtResource("2")
 
-[node name="Player" parent="."]
-position = Vector3(-330, 2.3, -380)
+[node name="Player" parent="." index="0" unique_id=233478642]
+transform = Transform3D(1.1924881e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.1924881e-08, -5.2125306e-16, -54.041046, 2.3, -243.68764)
+
+[node name="Camera3D" parent="." index="1" unique_id=507281936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -53.902588, 0, -243.99493)
+
+[node name="DropoffEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="0" unique_id=1422393982]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 268.44193, 2.2354736, -301.60938)
+
+[node name="PickupEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="1" unique_id=722726996]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -248.56114, 2.2354736, -179.03612)
+
+[editable path="HUD/Minimap"]

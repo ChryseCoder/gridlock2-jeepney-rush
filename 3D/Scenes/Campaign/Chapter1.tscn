@@ -9,8 +9,9 @@
 chapter_number = 1
 chapter_title = "Just Another Day"
 opening_dialogue = Array[String](["Mang Nestor clocks in, checks his gas, and prays this day goes well.", "\"Another day, another trip. 'Mus!\"", "Pick up two fairs at the terminal."])
-closing_dialogue = Array[String](["A steady start. Nagsilabasan na kaya mga estudyante?"])
+closing_dialogue = Array[String](["\"A steady start. Nagsilabasan na kaya mga estudyante?\""])
 countdown_duration = 180.0
+maximum_npc_vehicles = 20
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter2.tscn"
 
 [node name="Player" parent="." index="0" unique_id=233478642]
