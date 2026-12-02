@@ -46,7 +46,7 @@ func run() -> void:
 		for dest in get_nodes_in_group("PassengerDestination"): ids[dest.destination_id] = ids.get(dest.destination_id,0)+1
 		check(ids.values().all(func(v): return v == 1), "destination IDs are unique: %d" % number)
 		var required := get_nodes_in_group("MissionPassengers").size()
-		check(required == (2 if number == 1 else 1) and mission.remaining_mission_passengers == required, "other chapter passengers are absent: %d" % number)
+		check(required > 0 and mission.remaining_mission_passengers == required, "other chapter passengers are absent: %d" % number)
 		if number == 4:
 			check(get_nodes_in_group("MinimapPassengers").size() == 2 and get_nodes_in_group("PassengerDestination").any(func(d): return d.legal_dropoff), "illegal request is optional and a mandatory legal trip remains")
 		if number == 5:

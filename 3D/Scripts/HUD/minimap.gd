@@ -176,7 +176,7 @@ func _update_map_markers() -> void:
 	)
 
 	for passenger in get_tree().get_nodes_in_group("MinimapPassengers"):
-		if passenger.is_queued_for_deletion() or not passenger.can_board:
+		if passenger.is_queued_for_deletion() or not passenger.shows_minimap_marker():
 			continue
 
 		var passenger_position := Vector2(

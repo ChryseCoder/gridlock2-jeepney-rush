@@ -322,3 +322,6 @@ func _clear_disembark_collision() -> void:
 
 func _exit_tree() -> void:
 	_clear_disembark_collision()
+
+func shows_minimap_marker() -> bool:
+	return can_board
