@@ -10,6 +10,7 @@ var _menu_visibility: Dictionary = {}
 
 @export_group("Audio")
 @export var menu_music: AudioStream
+@export var button_click_sound: AudioStream
 @export_range(-40.0, 6.0, 1.0) var music_volume_db := -12.0
 const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
 var _menu_music: AudioStreamPlayer
@@ -19,6 +20,8 @@ var _menu_music: AudioStreamPlayer
 
 func _ready():
 	settings_panel.hide()
+	_sync_volume_sliders()
+	AudioSettings.configure_click(button_click_sound)
 	_menu_music = FeatureSound.create_for(self, menu_music, &"Music", true)
 	if _menu_music != null:
 		_menu_music.volume_db = music_volume_db
@@ -60,6 +63,7 @@ func _enter_game() -> void:
 
 
 func _on_settings_button_pressed():
+	_sync_volume_sliders()
 	settings_panel.show()
 
 
@@ -71,22 +75,16 @@ func _on_exit_button_pressed():
 	get_tree().quit()
 
 
-func _on_master_volume_value_changed(value):
-	AudioServer.set_bus_volume_db(
-		AudioServer.get_bus_index("Master"),
-		linear_to_db(value)
-	)
+func _sync_volume_sliders() -> void:
+	for bus in ["Master", "Music", "SFX"]:
+		var slider := settings_panel.get_node("VBoxContainer/" + bus + "Volume") as Range
+		slider.set_value_no_signal(AudioSettings.volume(bus))
 
+func _on_master_volume_value_changed(value):
+	AudioSettings.set_volume(&"Master", value)
 
 func _on_music_volume_value_changed(value):
-	AudioServer.set_bus_volume_db(
-		AudioServer.get_bus_index("Music"),
-		linear_to_db(value)
-	)
-
+	AudioSettings.set_volume(&"Music", value)
 
 func _on_sfx_volume_value_changed(value):
-	AudioServer.set_bus_volume_db(
-		AudioServer.get_bus_index("SFX"),
-		linear_to_db(value)
-	)
+	AudioSettings.set_volume(&"SFX", value)

@@ -1,4 +1,14 @@
 extends CharacterBody3D
+const VehicleAudio = preload("res://3D/Scripts/Audio/vehicle_audio.gd")
+@export_group("Audio")
+@export var engine_sound: AudioStream
+@export var horn_sound: AudioStream
+@export_range(-60, 6, 1) var engine_volume_db := -26.0
+@export_range(-60, 6, 1) var horn_volume_db := -18.0
+@export_range(10, 150, 1) var audio_range := 60.0
+@export_range(2, 120, 1) var honk_interval_min := 12.0
+@export_range(2, 120, 1) var honk_interval_max := 30.0
+@export var honk_only_when_blocked := true
 const Recovery = preload("res://3D/Scripts/NPC/traffic_recovery.gd")
 @export_group("Recovery")
 @export var recovery_enabled: bool = true
@@ -89,6 +99,18 @@ func _ready() -> void:
 
 	recovery = Recovery.new()
 	recovery.initialize(self)
+	if engine_sound != null or horn_sound != null:
+		var audio := VehicleAudio.new()
+		audio.name = "VehicleAudio"
+		audio.engine_sound = engine_sound
+		audio.horn_sound = horn_sound
+		audio.engine_volume_db = engine_volume_db
+		audio.horn_volume_db = horn_volume_db
+		audio.audible_distance = audio_range
+		audio.honk_interval_min = honk_interval_min
+		audio.honk_interval_max = honk_interval_max
+		audio.honk_only_when_blocked = honk_only_when_blocked
+		add_child(audio)
 	if not traffic_population.register_vehicle(self, spawn_reservation):
 		set_physics_process(false)
 		queue_free()

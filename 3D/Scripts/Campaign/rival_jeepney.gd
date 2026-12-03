@@ -1,6 +1,17 @@
 extends CharacterBody3D
 ## Chapter-only route motor; uses existing junction interfaces, not traffic spawning.
 signal parked
+const VehicleAudio = preload("res://3D/Scripts/Audio/vehicle_audio.gd")
+@export_group("Audio")
+@export var engine_sound: AudioStream
+@export var horn_sound: AudioStream
+@export_range(-60, 6, 1) var engine_volume_db := -26.0
+@export_range(-60, 6, 1) var horn_volume_db := -18.0
+@export_range(10, 150, 1) var audio_range := 60.0
+@export_range(2, 120, 1) var honk_interval_min := 12.0
+@export_range(2, 120, 1) var honk_interval_max := 30.0
+@export var honk_only_when_blocked := true
+@export_group("")
 @export var path_node: Path3D
 @export_node_path("Node3D") var passengers_path := NodePath("../../DummyPassengersPlaceholder")
 @export_range(0.5, 12.0, 0.5) var driving_speed := 4.0
@@ -45,6 +56,18 @@ func _ready() -> void:
 	if _points.size() > 1:
 		var direction := _points[1] - _points[0]
 		rotation.y = atan2(-direction.x, -direction.z)
+	if engine_sound != null or horn_sound != null:
+		var audio := VehicleAudio.new()
+		audio.name = "VehicleAudio"
+		audio.engine_sound = engine_sound
+		audio.horn_sound = horn_sound
+		audio.engine_volume_db = engine_volume_db
+		audio.horn_volume_db = horn_volume_db
+		audio.audible_distance = audio_range
+		audio.honk_interval_min = honk_interval_min
+		audio.honk_interval_max = honk_interval_max
+		audio.honk_only_when_blocked = honk_only_when_blocked
+		add_child(audio)
 	call_deferred("_start_encounter")
 
 func _start_encounter() -> void:

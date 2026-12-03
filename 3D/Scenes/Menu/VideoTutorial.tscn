@@ -41,6 +41,7 @@ mouse_filter = 2
 ratio = 1.7777778
 
 [node name="Video" type="VideoStreamPlayer" parent="Margin/Aspect" unique_id=1818602903]
+bus = &"Music"
 layout_mode = 2
 mouse_filter = 2
 stream = ExtResource("2_6x7pk")

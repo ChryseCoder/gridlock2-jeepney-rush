@@ -50,16 +50,19 @@ func _prepare() -> void:
 	stream = _prepared_stream
 
 func _playback_stream(clip: AudioStream) -> AudioStream:
+	return prepare_stream(clip, loop_audio)
+
+static func prepare_stream(clip: AudioStream, looping: bool) -> AudioStream:
 	if clip == null: return null
 	# Loop settings belong to this player, never the shared imported audio resource.
 	var copy := clip.duplicate()
 	if copy is AudioStreamWAV:
-		copy.loop_mode = AudioStreamWAV.LOOP_FORWARD if loop_audio else AudioStreamWAV.LOOP_DISABLED
-		if loop_audio:
+		copy.loop_mode = AudioStreamWAV.LOOP_FORWARD if looping else AudioStreamWAV.LOOP_DISABLED
+		if looping:
 			copy.loop_begin = 0
 			copy.loop_end = int(copy.get_length() * copy.mix_rate)
 	elif copy is AudioStreamOggVorbis or copy is AudioStreamMP3:
-		copy.loop = loop_audio
+		copy.loop = looping
 	return copy
 
 func _process(delta: float) -> void:

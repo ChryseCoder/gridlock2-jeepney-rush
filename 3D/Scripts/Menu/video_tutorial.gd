@@ -9,6 +9,7 @@ signal completed
 var _finished := false
 
 func _ready() -> void:
+	player.bus = &"Music"
 	player.finished.connect(_complete)
 	skip.pressed.connect(_complete)
 	skip.grab_focus()

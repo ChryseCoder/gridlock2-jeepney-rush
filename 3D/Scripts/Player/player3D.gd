@@ -3,13 +3,21 @@ extends CharacterBody3D
 const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
 @export_group("Audio")
 @export var engine_sound: AudioStream
+## Legacy clip is used when the directional clip is empty.
 @export var gear_shift_sound: AudioStream
+@export var gear_shift_up_sound: AudioStream
+@export var gear_shift_down_sound: AudioStream
+@export var horn_sound: AudioStream
+@export_range(0.1, 5, 0.1) var horn_cooldown := 0.5
 @export var collision_sound: AudioStream
 @export var passenger_board_sound: AudioStream
 @export var passenger_dropoff_sound: AudioStream
 @export_range(-40.0, 6.0, 1.0) var engine_volume_db := -18.0
 var _engine_audio: AudioStreamPlayer
 var _gear_audio: AudioStreamPlayer
+var _gear_up_audio: AudioStreamPlayer
+var _gear_down_audio: AudioStreamPlayer
+var _horn_audio: AudioStreamPlayer
 var _collision_audio: AudioStreamPlayer
 var _board_audio: AudioStreamPlayer
 var _dropoff_audio: AudioStreamPlayer
@@ -71,6 +79,10 @@ func _ready() -> void:
 	_engine_audio = FeatureSound.create_for(self, engine_sound, &"SFX", true)
 	if _engine_audio != null: _engine_audio.volume_db = engine_volume_db
 	_gear_audio = FeatureSound.create_for(self, gear_shift_sound)
+	_gear_up_audio = FeatureSound.create_for(self, gear_shift_up_sound)
+	_gear_down_audio = FeatureSound.create_for(self, gear_shift_down_sound)
+	_horn_audio = FeatureSound.create_for(self, horn_sound)
+	if _horn_audio != null: _horn_audio.trigger_cooldown = horn_cooldown
 	_collision_audio = FeatureSound.create_for(self, collision_sound)
 	if _collision_audio != null: _collision_audio.trigger_cooldown = 0.4
 	_board_audio = FeatureSound.create_for(self, passenger_board_sound)
@@ -81,14 +93,22 @@ func _ready() -> void:
 	max_speed = gear_speed_caps[gear_speed_caps.size() - 1]
 	locked_y = global_position.y
 	
+func honk() -> bool:
+	return _horn_audio != null and _horn_audio.play_feature()
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.echo: return
+	if event.is_action_pressed("horn"): honk()
 	var old_gear := current_gear
 	if event.is_action_pressed("gear_up"):
 		current_gear = min(current_gear + 1, gear_speed_caps.size())
 	elif event.is_action_pressed("gear_down"):
 		current_gear = max(current_gear - 1, 1)
 
-	if old_gear != current_gear and _gear_audio != null: _gear_audio.play_feature()
+	if old_gear != current_gear:
+		var sound := _gear_up_audio if current_gear > old_gear else _gear_down_audio
+		if sound == null: sound = _gear_audio
+		if sound != null: sound.play_feature()
 
 func _physics_process(delta: float) -> void:
 	if _engine_audio != null:
