@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://dx6swqhtbbc84" path="res://3D/Scenes/Campaign/Chapter3Objectives.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://seflre1xnlsa" path="res://3D/Assets/Audio/Music/massobeats - lavender (royalty free lofi music).mp3" id="3_s32n5"]
 
 [node name="Chapter3" unique_id=1847086385 instance=ExtResource("1")]
 chapter_number = 3
@@ -10,7 +11,6 @@ opening_dialogue = Array[String](["The roadworks never seem to end.", "Plan your
 closing_dialogue = Array[String](["You made it through another long route."])
 countdown_duration = 180.0
 spawn_interval_multiplier = 0.5
-disabled_traffic_routes = PackedStringArray("North3", "North5", "North6", "North7", "South4", "South5", "South9", "wf2", "ew1", "ce1")
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter4.tscn"
 objectives_scene = ExtResource("2")
 local_traffic_windows = {
@@ -20,6 +20,8 @@ local_traffic_windows = {
 "ce1": Vector2(105, -1)
 }
 localized_traffic_enabled = true
+background_music = ExtResource("3_s32n5")
+music_volume_db = -26.0
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 113.95086, 2.3, -391.15393)

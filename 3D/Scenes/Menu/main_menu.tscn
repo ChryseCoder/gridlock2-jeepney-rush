@@ -5,6 +5,8 @@
 [ext_resource type="VideoStream" uid="uid://b1blmyqylsuve" path="res://3D/Assets/Video/TutorialVideos.ogv" id="2_8e85i"]
 [ext_resource type="Texture2D" uid="uid://dcf76ybtsqj0t" path="res://3D/Assets/Images/Icons/UI/GeneratedUI/PlayButton.png" id="2_yo7yy"]
 [ext_resource type="Texture2D" uid="uid://xkusjwf4s01j" path="res://3D/Assets/Images/Icons/UI/GeneratedUI/SettingsButton.png" id="3_5qkik"]
+[ext_resource type="AudioStream" uid="uid://o3g7biymubib" path="res://3D/Assets/Audio/Music/a chipped reed ~ Gentle Groove.mp3" id="3_7ssph"]
+[ext_resource type="AudioStream" uid="uid://cicrl8c7obv7q" path="res://3D/Assets/Audio/button_click.mp3" id="3_e152e"]
 [ext_resource type="Texture2D" uid="uid://dab1gdg6a2lss" path="res://3D/Assets/Images/Portraits/TitleArt.png" id="3_t35b6"]
 [ext_resource type="Texture2D" uid="uid://b68f2bjv7bocs" path="res://3D/Assets/Images/Icons/UI/GeneratedUI/QuitButton.png" id="4_t35b6"]
 [ext_resource type="Texture2D" uid="uid://byvpimyhfwyyf" path="res://3D/Assets/Images/Icons/UI/GeneratedUI/SettingsWindow.png" id="7_qfvg7"]
@@ -27,6 +29,9 @@ grow_vertical = 2
 script = ExtResource("1_clxbm")
 game_scene = "res://3D/Scenes/Campaign/Chapter1.tscn"
 tutorial_video = ExtResource("2_8e85i")
+menu_music = ExtResource("3_7ssph")
+button_click_sound = ExtResource("3_e152e")
+music_volume_db = -24.0
 
 [node name="Background" type="TextureRect" parent="." unique_id=1588339145]
 layout_mode = 1

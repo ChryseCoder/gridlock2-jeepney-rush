@@ -4,7 +4,7 @@ const FeatureSound = preload("res://3D/Scripts/Audio/feature_audio.gd")
 @export var engine_sound: AudioStream
 @export var horn_sound: AudioStream
 @export_range(-60, 6, 1) var engine_volume_db := -26.0
-@export_range(-60, 6, 1) var horn_volume_db := -18.0
+@export_range(-60, 20, 1) var horn_volume_db := 15.0
 @export_range(10, 150, 1) var audible_distance := 60.0
 @export_range(2, 120, 1) var honk_interval_min := 12.0
 @export_range(2, 120, 1) var honk_interval_max := 30.0

@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://digp56ntsvwc2" path="res://3D/Scenes/Campaign/Chapter2Objectives.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://cfaya17oh0lxx" path="res://3D/Assets/Audio/Music/massobeats - floral (royalty free lofi music).mp3" id="3_yh08h"]
 
 [node name="Chapter2" unique_id=1955984653 instance=ExtResource("1")]
 chapter_number = 2
@@ -12,8 +13,10 @@ countdown_duration = 220.0
 spawn_interval_multiplier = 0.5
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter3.tscn"
 objectives_scene = ExtResource("2")
-local_traffic_interval = 5.0
+local_traffic_interval = 3.0
 localized_traffic_enabled = true
+background_music = ExtResource("3_yh08h")
+music_volume_db = -24.0
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(1.1924881e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.1924881e-08, -5.2125306e-16, -54.041046, 2.3, -243.68764)

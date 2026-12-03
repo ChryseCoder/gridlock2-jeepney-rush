@@ -4,14 +4,16 @@
 [ext_resource type="AudioStream" uid="uid://dkmuoqgg8swlq" path="res://3D/Assets/Audio/jeepney_engine.mp3" id="3_0sj7o"]
 [ext_resource type="PackedScene" uid="uid://dunjbjyfbqtqg" path="res://3D/Scenes/NPC/Direction.tscn" id="3_spb7i"]
 [ext_resource type="MeshLibrary" uid="uid://c8r3gs25typ3g" path="res://3D/Assets/Models/meshlibrary/city_builder.meshlib" id="4_3fjsm"]
+[ext_resource type="AudioStream" uid="uid://m7oasdg5o4qj" path="res://3D/Assets/Audio/gear_shift_up.mp3" id="4_5g6g1"]
 [ext_resource type="AudioStream" uid="uid://bdnnxx1iw0u1b" path="res://3D/Assets/Audio/jeepney_crash.mp3" id="4_ks30d"]
-[ext_resource type="Texture2D" uid="uid://cbjlwpjtncgkw" path="res://3D/Assets/Images/Portraits/NagaMap.png" id="4_uefny"]
 [ext_resource type="PackedScene" uid="uid://cv6csuccvu0mu" path="res://3D/Scenes/NPC/TrafficSpawner.tscn" id="5_ib65l"]
+[ext_resource type="AudioStream" uid="uid://bjt83f03v056q" path="res://3D/Assets/Audio/gear_shift_down.mp3" id="5_kqcjb"]
 [ext_resource type="AudioStream" uid="uid://csnr8hkbo4dqn" path="res://3D/Assets/Audio/passenger_board.mp3" id="5_re8j5"]
 [ext_resource type="MeshLibrary" uid="uid://cwpb8ejgtakob" path="res://3D/Assets/Models/meshlibrary/city_builder2.meshlib" id="5_uefny"]
 [ext_resource type="PackedScene" uid="uid://bumqygbpdgqq0" path="res://3D/Scenes/Environment/intersection_controller.tscn" id="5_w3tim"]
 [ext_resource type="PackedScene" uid="uid://bptwoph4tgtkc" path="res://3D/Scenes/HUD/HUD.tscn" id="6_0mkmq"]
 [ext_resource type="AudioStream" uid="uid://cahgdavcljvku" path="res://3D/Assets/Audio/passenger_drop.mp3" id="6_0wcib"]
+[ext_resource type="AudioStream" uid="uid://cqw3bkig5xqv5" path="res://3D/Assets/Audio/jeepney_horn.mp3" id="6_kqcjb"]
 [ext_resource type="Script" uid="uid://osqikd1khdw5" path="res://3D/Scripts/Player/camera_3d.gd" id="6_lxtvu"]
 [ext_resource type="Script" uid="uid://d1cndyboy05hj" path="res://3D/Scripts/Environment/TrafficLight.gd" id="6_wo0vt"]
 [ext_resource type="Texture2D" uid="uid://dc2epvs60fech" path="res://3D/Assets/Models/construction_pack_1k/construction_pack_1k.png" id="6_y4seq"]
@@ -968,6 +970,9 @@ script = ExtResource("44_campaign")
 [node name="Player" parent="." unique_id=233478642 node_paths=PackedStringArray("arrow_container") instance=ExtResource("1_lxtvu")]
 transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -335.36255, 2.3, -374.46997)
 engine_sound = ExtResource("3_0sj7o")
+gear_shift_up_sound = ExtResource("4_5g6g1")
+gear_shift_down_sound = ExtResource("5_kqcjb")
+horn_sound = ExtResource("6_kqcjb")
 collision_sound = ExtResource("4_ks30d")
 passenger_board_sound = ExtResource("5_re8j5")
 passenger_dropoff_sound = ExtResource("6_0wcib")
@@ -988,7 +993,7 @@ environment = SubResource("Environment_duwqk")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1333669233]
 transform = Transform3D(1, 0, 0, 0, -0.7193397, 0.69465846, 0, -0.69465846, -0.7193397, 0, 30, 0)
 shadow_enabled = true
-directional_shadow_mode = 0
+directional_shadow_mode = 1
 sky_mode = 1
 metadata/_edit_lock_ = true
 
@@ -996,6 +1001,7 @@ metadata/_edit_lock_ = true
 metadata/_edit_lock_ = true
 
 [node name="Ground" type="Node3D" parent="GroundRiver" unique_id=301461671]
+metadata/_edit_lock_ = true
 
 [node name="CSGCombiner3D2" type="MeshInstance3D" parent="GroundRiver/Ground" unique_id=1597978446]
 mesh = SubResource("ArrayMesh_7qnu0")
@@ -1013,6 +1019,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11468506, 0, 6.2168274)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11468506, 0, 6.2168274)
 
 [node name="River" type="Node3D" parent="GroundRiver" unique_id=454689632]
+metadata/_edit_lock_ = true
 
 [node name="Walls" type="Node3D" parent="GroundRiver/River" unique_id=118280137]
 
@@ -1034,6 +1041,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, 0)
 mesh = SubResource("ArrayMesh_6n616")
 
 [node name="Countryside" type="Node3D" parent="GroundRiver" unique_id=77568366]
+metadata/_edit_lock_ = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="GroundRiver/Countryside" unique_id=1484732099]
 transform = Transform3D(80, 0, 0, 0, 1, 0, 0, 0, 440, -513.585, 1.955, -0.182)
@@ -1054,13 +1062,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_aqk8r")
 transform = Transform3D(595.5, 0, 0, 0, 1, 0, 0, 0, 80, 1.9938354, 1.955, -517.9568)
 mesh = SubResource("PlaneMesh_glk7u")
 surface_material_override/0 = SubResource("StandardMaterial3D_aqk8r")
-
-[node name="MapReference" type="Sprite3D" parent="." unique_id=1193681163]
-transform = Transform3D(0.9917476, 5.6040337e-09, 0.12820534, -5.6040337e-09, 1, -3.607231e-10, -0.12820534, -3.607231e-10, 0.9917476, 0, 0, 0)
-visible = false
-pixel_size = 1.25
-axis = 1
-texture = ExtResource("4_uefny")
 
 [node name="Construction" type="Node3D" parent="." unique_id=1077716908]
 metadata/_edit_lock_ = true
@@ -2198,7 +2199,7 @@ billboard = 1
 texture = ExtResource("9_3q6c2")
 
 [node name="north_stop_zone5" type="Area3D" parent="TrafficLights/IntersectionController5" unique_id=1020550186]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.598, 2, -154.53204)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.598, 2, -151.36795)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrafficLights/IntersectionController5/north_stop_zone5" unique_id=182027560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9613037, 0.54999995, -4.101532)
@@ -2241,7 +2242,7 @@ billboard = 1
 texture = ExtResource("9_3q6c2")
 
 [node name="west_stop_zone5" type="Area3D" parent="TrafficLights/IntersectionController5" unique_id=1728023366]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 247.76065, 2, -144.15895)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 249.58606, 2, -144.15895)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrafficLights/IntersectionController5/west_stop_zone5" unique_id=1514180324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8313293, 0.54999995, 2.5350037)
@@ -2284,7 +2285,7 @@ billboard = 1
 texture = ExtResource("9_3q6c2")
 
 [node name="east_stop_zone5" type="Area3D" parent="TrafficLights/IntersectionController5" unique_id=776499520]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 274.81573, 2, -151.50024)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 269.6664, 2, -151.50024)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TrafficLights/IntersectionController5/east_stop_zone5" unique_id=532718583]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8313293, 0.54999995, 2.5350037)
@@ -4423,6 +4424,7 @@ mesh = SubResource("BoxMesh_5av3g")
 shape = SubResource("BoxShape3D_y4seq")
 
 [node name="GasStations" type="Node3D" parent="." unique_id=1846160712]
+metadata/_edit_lock_ = true
 
 [node name="gas_stationSMALL1" parent="GasStations" unique_id=1121171395 instance=ExtResource("11_1xe7k")]
 transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, 276.3608, 2, -135.50337)
@@ -4617,15 +4619,19 @@ whistle_sound = ExtResource("37_6n616")
 
 [node name="Terminal" parent="." unique_id=1107831571 instance=ExtResource("17_kdkc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 292.79172, 2.1, -161.12367)
+metadata/_edit_lock_ = true
 
 [node name="Terminal2" parent="." unique_id=33842329 instance=ExtResource("17_kdkc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 304.6047, 2.1, -161.12367)
+metadata/_edit_lock_ = true
 
 [node name="Terminal3" parent="." unique_id=1508109567 instance=ExtResource("17_kdkc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 316.41394, 2.1, -161.12367)
+metadata/_edit_lock_ = true
 
 [node name="Terminal4" parent="." unique_id=1018838133 instance=ExtResource("17_kdkc1")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -331.04327, 2.1, -373.2844)
+metadata/_edit_lock_ = true
 
 [node name="MissionManager" type="Node3D" parent="." unique_id=1830415221 node_paths=PackedStringArray("mission_failed_window", "results_window") groups=["MissionManager"]]
 process_mode = 3
@@ -4651,11 +4657,13 @@ maximum_population = 30
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -282.192)
 visible = false
 script = ExtResource("101_area_display")
+metadata/_edit_lock_ = true
 
 [node name="M Voltra Street" type="Area3D" parent="AreaNames" unique_id=402424589]
 collision_layer = 0
 monitorable = false
 script = ExtResource("102_area_zone")
+display_name = "M. Voltra Street"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/M Voltra Street" unique_id=2046768647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.7302, 0.37008667, -31.573883)
@@ -4775,6 +4783,7 @@ shape = SubResource("BoxShape3D_rl3ns")
 collision_layer = 0
 monitorable = false
 script = ExtResource("102_area_zone")
+display_name = "Tikbalang Zone"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Tikbalang Area" unique_id=549180209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -417.48346, 0.37008667, -68.19638)

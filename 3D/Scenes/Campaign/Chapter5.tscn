@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
 [ext_resource type="PackedScene" uid="uid://bp63yophi347o" path="res://3D/Scenes/Campaign/Chapter5Objectives.tscn" id="2"]
+[ext_resource type="AudioStream" uid="uid://bkl3tbdkftf2o" path="res://3D/Assets/Audio/Music/Pablo Picante ~ Soft Sound.mp3" id="3_4gsxr"]
 
 [node name="Chapter5" unique_id=127175689 instance=ExtResource("1")]
 chapter_number = 5
@@ -9,10 +10,13 @@ chapter_title = "The Last Trip Home"
 opening_dialogue = Array[String](["A straight trip back to the terminal.", "Expect a lot of passengers, Mang Nestor."])
 closing_dialogue = Array[String](["\"Maraming pasahero yun. Kakasya ba to para kay misis?\""])
 countdown_duration = 200.0
-maximum_npc_vehicles = 50
+maximum_npc_vehicles = 60
+spawn_interval_multiplier = 0.5
 objectives_scene = ExtResource("2")
-local_traffic_interval = 2.0
+local_traffic_interval = 5.0
 localized_traffic_enabled = true
+background_music = ExtResource("3_4gsxr")
+music_volume_db = -24.0
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 295.65067, 2.3, -159.09615)
