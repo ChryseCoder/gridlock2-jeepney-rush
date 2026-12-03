@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cfaya17oh0lxx"
+path="res://.godot/imported/massobeats - floral (royalty free lofi music).mp3-e90ad84fbd9b3c44c6e5fbdfc4910726.mp3str"
+
+[deps]
+
+source_file="res://3D/Assets/Audio/Music/massobeats - floral (royalty free lofi music).mp3"
+dest_files=["res://.godot/imported/massobeats - floral (royalty free lofi music).mp3-e90ad84fbd9b3c44c6e5fbdfc4910726.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

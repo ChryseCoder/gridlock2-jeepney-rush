@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://seflre1xnlsa"
+path="res://.godot/imported/massobeats - lavender (royalty free lofi music).mp3-635d98ac20376904ecb29e3383ed7109.mp3str"
+
+[deps]
+
+source_file="res://3D/Assets/Audio/Music/massobeats - lavender (royalty free lofi music).mp3"
+dest_files=["res://.godot/imported/massobeats - lavender (royalty free lofi music).mp3-635d98ac20376904ecb29e3383ed7109.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

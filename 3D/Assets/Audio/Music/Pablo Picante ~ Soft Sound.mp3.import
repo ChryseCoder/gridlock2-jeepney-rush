@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bkl3tbdkftf2o"
+path="res://.godot/imported/Pablo Picante ~ Soft Sound.mp3-6372449fc61a08563e0194a6d217a67b.mp3str"
+
+[deps]
+
+source_file="res://3D/Assets/Audio/Music/Pablo Picante ~ Soft Sound.mp3"
+dest_files=["res://.godot/imported/Pablo Picante ~ Soft Sound.mp3-6372449fc61a08563e0194a6d217a67b.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
