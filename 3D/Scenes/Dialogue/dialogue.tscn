@@ -4,8 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://cdyv222jdjqjx" path="res://3D/Assets/HUD/Dialogue.png" id="2_gmov8"]
 
 [node name="Dialogue" type="MarginContainer" unique_id=1443571499]
-offset_right = 500.0
-offset_bottom = 80.0
+custom_minimum_size = Vector2(560, 100)
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -124.0
+offset_right = 280.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
 script = ExtResource("1_otsy6")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1620095532]
@@ -26,6 +37,8 @@ theme_override_constants/margin_bottom = 8
 [node name="Label" type="Label" parent="MarginContainer" unique_id=626971129]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+autowrap_mode = 2
 horizontal_alignment = 1
 
 [node name="Letter Display Timer" type="Timer" parent="." unique_id=190363563]

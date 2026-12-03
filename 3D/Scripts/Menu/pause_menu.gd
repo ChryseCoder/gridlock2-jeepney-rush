@@ -6,12 +6,18 @@ extends Control
 @export var results_window: Control
 
 func _ready():
+	visibility_changed.connect(_sync_pause_layer)
 	hide()
+	_sync_pause_layer()
+
+func _sync_pause_layer() -> void:
+	$PauseLayer.visible = is_visible_in_tree()
 
 
 func pause_game():
 	show()
 	get_tree().paused = true
+	$PauseLayer/PanelContainer/VBoxContainer/ResumeButton.grab_focus()
 
 
 func resume_game():

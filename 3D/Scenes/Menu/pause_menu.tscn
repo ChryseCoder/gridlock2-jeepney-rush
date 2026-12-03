@@ -6,79 +6,77 @@
 [ext_resource type="Texture2D" uid="uid://dqporyq3idpd3" path="res://3D/Assets/Images/Icons/UI/GeneratedUI/MainMenuButton.png" id="4_mjn80"]
 [ext_resource type="Texture2D" uid="uid://6ds18qipa42l" path="res://3D/Assets/Images/Icons/UI/GeneratedUI/Retry.png" id="4_pnjqq"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8e85i"]
-texture = ExtResource("2_2imr3")
-texture_margin_top = 135.0
-expand_margin_left = 300.0
-expand_margin_top = 300.0
-expand_margin_right = 300.0
-expand_margin_bottom = 300.0
-
 [node name="PauseMenu" type="Control" unique_id=104890076]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_pwo1c")
 main_menu_scene = "uid://dgmb8tg0ivy5u"
 
-[node name="Overlay" type="ColorRect" parent="." unique_id=839427669]
-layout_mode = 1
+[node name="PauseLayer" type="CanvasLayer" parent="."]
+layer = 200
+visible = false
+
+[node name="Overlay" type="ColorRect" parent="PauseLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.38431373)
+color = Color(0, 0, 0, 0.6)
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=642473888]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.42361113
-anchor_top = 0.30864197
-anchor_right = 0.6105903
-anchor_bottom = 0.961574
-offset_right = 502.59998
-offset_bottom = 466.90002
-scale = Vector2(0.3, 0.3)
-theme_override_styles/panel = SubResource("StyleBoxTexture_8e85i")
-metadata/_edit_use_anchors_ = true
+[node name="PanelContainer" type="Control" parent="PauseLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -175.0
+offset_right = 220.0
+offset_bottom = 175.0
 
-[node name="VBoxContainer" type="Control" parent="PanelContainer" unique_id=1748145220]
+[node name="Background" type="TextureRect" parent="PauseLayer/PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("2_2imr3")
+expand_mode = 1
+stretch_mode = 0
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseLayer/PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = 96.0
+offset_right = -64.0
+offset_bottom = -36.0
+theme_override_constants/separation = 12
+
+[node name="ResumeButton" type="TextureButton" parent="PauseLayer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 58)
 layout_mode = 2
+texture_normal = ExtResource("3_pnjqq")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="ResumeButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=608696365]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 0.34701988
-icon = ExtResource("3_pnjqq")
-flat = true
-metadata/_edit_use_anchors_ = true
+[node name="RetryButton" type="TextureButton" parent="PauseLayer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+texture_normal = ExtResource("4_pnjqq")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="RetryButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1232618170]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.09285065
-anchor_top = 0.2891833
-anchor_right = 2.943361
-anchor_bottom = 1.2587198
-scale = Vector2(0.39, 0.46)
-icon = ExtResource("4_pnjqq")
-flat = true
-metadata/_edit_use_anchors_ = true
+[node name="MainMenuButton" type="TextureButton" parent="PauseLayer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 58)
+layout_mode = 2
+texture_normal = ExtResource("4_mjn80")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="MainMenuButton" type="Button" parent="PanelContainer/VBoxContainer" unique_id=186301314]
-layout_mode = 0
-anchor_top = 0.70993376
-anchor_right = 1.0
-anchor_bottom = 1.0622517
-icon = ExtResource("4_mjn80")
-flat = true
-metadata/_edit_use_anchors_ = true
-
-[connection signal="pressed" from="PanelContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
-[connection signal="pressed" from="PanelContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="PauseLayer/PanelContainer/VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseLayer/PanelContainer/VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="PauseLayer/PanelContainer/VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

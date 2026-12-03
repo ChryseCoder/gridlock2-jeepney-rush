@@ -24,7 +24,7 @@ func _show_notice(message: String) -> void:
 func _process(delta: float) -> void:
 	var manager = get_tree().get_first_node_in_group("MissionManager")
 	if manager:
-		objectives.text = "Mission passengers remaining: %d" % manager.remaining_mission_passengers
+		objectives.text = "Passengers left: %d" % manager.remaining_mission_passengers
 	_update_fuel_status()
 	_notice_time = maxf(0.0, _notice_time - delta)
 	if _notice_time <= 0.0:

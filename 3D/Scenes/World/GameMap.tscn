@@ -4581,16 +4581,6 @@ mission_failed_window = NodePath("../MissionFailed")
 results_window = NodePath("../LevelResults")
 
 [node name="EconomyHUD" parent="HUD" unique_id=1375781560 instance=ExtResource("41_economy")]
-anchors_preset = -1
-anchor_left = 0.3871528
-anchor_top = 0.010802469
-anchor_right = 0.6449653
-anchor_bottom = 0.2037037
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 0.0
-offset_bottom = 0.0
-metadata/_edit_use_anchors_ = true
 
 [node name="LevelResults" parent="HUD" unique_id=997478232 instance=ExtResource("42_results")]
 visible = false

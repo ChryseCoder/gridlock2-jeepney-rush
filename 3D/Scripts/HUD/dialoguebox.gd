@@ -4,7 +4,6 @@ extends MarginContainer
 @onready var label = $MarginContainer/Label
 @onready var timer = $"Letter Display Timer"
 
-const MAX_WIDTH = 256
 
 var text = ""
 var letter_index = 0
@@ -19,19 +18,10 @@ func display_text(text_to_display: String):
 	text = text_to_display
 	letter_index = 0
 
-	label.text = text_to_display
-
-	# Give Godot one frame to calculate the label size.
-	await get_tree().process_frame
-
-	custom_minimum_size.x = min(size.x, MAX_WIDTH)
-
-	if size.x > MAX_WIDTH:
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD
-		await get_tree().process_frame
-		custom_minimum_size.y = size.y
-
 	label.text = ""
+	if text.is_empty():
+		finished_displaying.emit()
+		return
 	_display_letter()
 
 func _display_letter():

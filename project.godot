@@ -23,6 +23,13 @@ GameSession="*res://3D/Scripts/Singleton/GameSession.gd"
 TrafficManager="*uid://4h0060gvww73"
 DialogueManager="*uid://bnahdtyscn8t"
 
+[display]
+
+window/size/viewport_width=1152
+window/size/viewport_height=648
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
 [file_customization]
 
 folder_colors={

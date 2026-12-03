@@ -46,7 +46,6 @@ func _show_text_box() -> void:
 	_discard_text_box()
 	text_box = TEXT_BOX_SCENE.instantiate()
 	add_child(text_box)
-	text_box.global_position = Vector2(24, 24)
 	text_box.finished_displaying.connect(_on_text_box_finished_displaying.bind(_generation))
 	can_advance_line = false
 	text_box.display_text(dialog_lines[current_line_index])
