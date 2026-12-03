@@ -13,6 +13,7 @@ closing_dialogue = Array[String](["\"A steady start. Nagsilabasan na kaya mga es
 countdown_duration = 180.0
 maximum_npc_vehicles = 20
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter2.tscn"
+localized_traffic_enabled = true
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, -335.36066, 2.3, -375.37427)

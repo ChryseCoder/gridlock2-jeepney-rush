@@ -8,16 +8,16 @@ chapter_number = 3
 chapter_title = "Perfectly Legal Blockade"
 opening_dialogue = Array[String](["The roadworks never seem to end.", "Plan your longer trip and keep an eye on fuel.", "Stations charge only for fuel added."])
 closing_dialogue = Array[String](["You made it through another long route."])
-spawn_interval_multiplier = 0.6
-disabled_traffic_routes = PackedStringArray("North3", "North5", "North6", "North7", "South4", "South5", "South9", "wf2", "ew1", "ce1")
+countdown_duration = 180.0
+spawn_interval_multiplier = 0.5
+next_chapter_scene = "res://3D/Scenes/Campaign/Chapter4.tscn"
+objectives_scene = ExtResource("2")
 local_traffic_windows = {
 "North3": Vector2(80, 335),
 "North5": Vector2(45, -1),
 "South9": Vector2(400, -1),
 "ce1": Vector2(105, -1)
 }
-next_chapter_scene = "res://3D/Scenes/Campaign/Chapter4.tscn"
-objectives_scene = ExtResource("2")
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 113.95086, 2.3, -391.15393)

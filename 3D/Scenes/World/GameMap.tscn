@@ -1,7 +1,5 @@
 [gd_scene format=4 uid="uid://dwf13sw0fbave"]
 
-[ext_resource type="PackedScene" path="res://3D/Scenes/Environment/RiverBarriers.tscn" id="100_river_barriers"]
-
 [ext_resource type="PackedScene" uid="uid://dx27u6v8848ng" path="res://3D/Scenes/Player/Player.tscn" id="1_lxtvu"]
 [ext_resource type="PackedScene" uid="uid://dunjbjyfbqtqg" path="res://3D/Scenes/NPC/Direction.tscn" id="3_spb7i"]
 [ext_resource type="MeshLibrary" uid="uid://c8r3gs25typ3g" path="res://3D/Assets/Models/meshlibrary/city_builder.meshlib" id="4_3fjsm"]
@@ -41,6 +39,7 @@
 [ext_resource type="PackedScene" path="res://3D/Scenes/Menu/LevelResults.tscn" id="42_results"]
 [ext_resource type="Script" uid="uid://bpcdvltnihtuu" path="res://3D/Scripts/NPC/sidewalk_population.gd" id="43_pedestrians"]
 [ext_resource type="Script" uid="uid://dvqjo21guetpo" path="res://3D/Scripts/Campaign/chapter_setup.gd" id="44_campaign"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/Environment/RiverBarriers.tscn" id="100_river_barriers"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lxtvu"]
 sky_top_color = Color(0.31409365, 0.5585264, 0.9870283, 1)
@@ -4300,7 +4299,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.05309, 0, 100.11018)
 
 [node name="WorldBoundaries" type="Node3D" parent="." unique_id=1969791282]
 
-[node name="RiverBarriers" parent="WorldBoundaries" instance=ExtResource("100_river_barriers")]
+[node name="RiverBarriers" parent="WorldBoundaries" unique_id=198228799 instance=ExtResource("100_river_barriers")]
 
 [node name="TrafficConesPermanent" type="GridMap" parent="WorldBoundaries" unique_id=736843044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
@@ -4361,6 +4360,7 @@ transform = Transform3D(-2.6226832e-07, 0, -6, 0, 6, 0, 6, 0, -2.6226832e-07, 0.
 collision_layer = 0
 monitorable = false
 script = ExtResource("22_cdyh3")
+refuel_rate = 30.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GasStations/gas_stationSMALL1/RefuelingAreaSmall" unique_id=1014800312]
 transform = Transform3D(0.99999976, 0, -5.6666504e-19, 0, 0.99999976, 0, 5.6666504e-19, 0, 0.99999976, 0.00045013428, 0.044453025, 0.005279541)
@@ -4396,6 +4396,7 @@ transform = Transform3D(-2.6226832e-07, 0, -6, 0, 6, 0, 6, 0, -2.6226832e-07, 0.
 collision_layer = 0
 monitorable = false
 script = ExtResource("22_cdyh3")
+refuel_rate = 30.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GasStations/gas_stationSMALL2/RefuelingAreaSmall" unique_id=2127644100]
 transform = Transform3D(0.99999976, 0, -5.6666504e-19, 0, 0.99999976, 0, 5.6666504e-19, 0, 0.99999976, 0.00045013428, 0.044453025, 0.005279541)
@@ -4445,6 +4446,7 @@ transform = Transform3D(-2.6226832e-07, 0, -6, 0, 6, 0, 6, 0, -2.6226832e-07, 0.
 collision_layer = 0
 monitorable = false
 script = ExtResource("22_cdyh3")
+refuel_rate = 30.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GasStations/gas_stationBIG/RefuelingAreaSmall" unique_id=417587666]
 transform = Transform3D(0.99999976, 0, -5.6666504e-19, 0, 0.99999976, 0, 5.6666504e-19, 0, 0.99999976, 0.00045013428, 0.044453025, 0.005279541)

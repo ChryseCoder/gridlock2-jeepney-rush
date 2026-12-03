@@ -8,10 +8,12 @@ chapter_number = 2
 chapter_title = "Rush Hour"
 opening_dialogue = Array[String](["Mang Nestor's not the only jeepney driver in town.", "Head to the cluster of passengers shown in the minimap."])
 closing_dialogue = Array[String](["\"Mainit init na yung panahon.\"", "\"Palagyan ko na kaya ng aircon 'tong jeep.\""])
-countdown_duration = 200.0
+countdown_duration = 220.0
 spawn_interval_multiplier = 0.5
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter3.tscn"
 objectives_scene = ExtResource("2")
+local_traffic_interval = 5.0
+localized_traffic_enabled = true
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(1.1924881e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, -1.1924881e-08, -5.2125306e-16, -54.041046, 2.3, -243.68764)

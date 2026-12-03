@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dit0opd6ynb4x"]
 
-[ext_resource type="Script" path="res://3D/Scripts/Campaign/temporary_traffic_jam.gd" id="1"]
+[ext_resource type="Script" uid="uid://cjl2f0s21clv" path="res://3D/Scripts/Campaign/temporary_traffic_jam.gd" id="1"]
 
-[node name="TemporaryTrafficJam" type="Node3D"]
-position = Vector3(-348, 2.3, -337)
+[node name="TemporaryTrafficJam" type="Node3D" unique_id=1468314273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -348, 2.3, -337)
 script = ExtResource("1")
 source_route_path = NodePath("Traffic&Paths/North12/North12")
