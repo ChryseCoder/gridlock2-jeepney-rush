@@ -1,5 +1,8 @@
 [gd_scene format=4 uid="uid://dwf13sw0fbave"]
 
+[ext_resource type="Script" path="res://3D/Scripts/HUD/area_name_display.gd" id="101_area_display"]
+[ext_resource type="Script" path="res://3D/Scripts/HUD/area_name_zone.gd" id="102_area_zone"]
+
 [ext_resource type="PackedScene" uid="uid://dx27u6v8848ng" path="res://3D/Scenes/Player/Player.tscn" id="1_lxtvu"]
 [ext_resource type="PackedScene" uid="uid://dunjbjyfbqtqg" path="res://3D/Scenes/NPC/Direction.tscn" id="3_spb7i"]
 [ext_resource type="MeshLibrary" uid="uid://c8r3gs25typ3g" path="res://3D/Assets/Models/meshlibrary/city_builder.meshlib" id="4_3fjsm"]
@@ -4631,8 +4634,12 @@ maximum_population = 30
 
 [node name="AreaNames" type="Node3D" parent="." unique_id=1948834023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -282.192)
+script = ExtResource("101_area_display")
 
 [node name="M Voltra Street" type="Area3D" parent="AreaNames" unique_id=402424589]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/M Voltra Street" unique_id=2046768647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.7302, 0.37008667, -31.573883)
@@ -4643,18 +4650,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.36502, 0.37008667, 125.76
 shape = SubResource("BoxShape3D_qabja")
 
 [node name="Orchid Homes" type="Area3D" parent="AreaNames" unique_id=679712779]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Orchid Homes" unique_id=703532607]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.02765, 0.37008667, 13.7343445)
 shape = SubResource("BoxShape3D_tim3m")
 
 [node name="East Terminal" type="Area3D" parent="AreaNames" unique_id=2025889613]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/East Terminal" unique_id=325843127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.8234, 0.37008667, 113.58859)
 shape = SubResource("BoxShape3D_glk7u")
 
 [node name="Gracia Avenue" type="Area3D" parent="AreaNames" unique_id=1157286449]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Gracia Avenue" unique_id=1692238035]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.92807, 0.37008667, 125.94751)
@@ -4669,12 +4685,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 315.83002, 0.37008667, 144.65
 shape = SubResource("BoxShape3D_hwwyg")
 
 [node name="University" type="Area3D" parent="AreaNames" unique_id=1241494118]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/University" unique_id=1976634444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.06564, 0.37008667, 38.28833)
 shape = SubResource("BoxShape3D_0wcib")
 
 [node name="Quincenas Road" type="Area3D" parent="AreaNames" unique_id=1315836620]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Quincenas Road" unique_id=354286465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.3782, 0.37008667, -88.07089)
@@ -4685,6 +4707,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.387379, 0.37008667, -118.
 shape = SubResource("BoxShape3D_5g6g1")
 
 [node name="Corazon" type="Area3D" parent="AreaNames" unique_id=1480140600]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Corazon" unique_id=1128953594]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1269455, 0.37008667, -24.831116)
@@ -4695,30 +4720,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.034668, 0.37008667, 5.0239
 shape = SubResource("BoxShape3D_x6gf7")
 
 [node name="Franko" type="Area3D" parent="AreaNames" unique_id=1845558104]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Franko" unique_id=388007820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.607426, 0.37008667, 92.339615)
 shape = SubResource("BoxShape3D_iha16")
 
 [node name="Plaza Otso" type="Area3D" parent="AreaNames" unique_id=847532874]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Plaza Otso" unique_id=351345117]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.786991, 0.37008667, 92.72969)
 shape = SubResource("BoxShape3D_ftg16")
 
 [node name="Plaza Keso" type="Area3D" parent="AreaNames" unique_id=713133932]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Plaza Keso" unique_id=2032935250]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.380394, 0.37008667, 95.37776)
 shape = SubResource("BoxShape3D_35ss4")
 
 [node name="Buwaya Avenue" type="Area3D" parent="AreaNames" unique_id=2129673505]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Buwaya Avenue" unique_id=1138945977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -297.26025, 0.37008667, 89.8613)
 shape = SubResource("BoxShape3D_rl3ns")
 
 [node name="Tikbalang Area" type="Area3D" parent="AreaNames" unique_id=239988879]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Tikbalang Area" unique_id=549180209]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -417.48346, 0.37008667, -68.19638)
@@ -4729,12 +4769,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -219.07825, 0.37008667, -68.1
 shape = SubResource("BoxShape3D_61d1g")
 
 [node name="West Terminal" type="Area3D" parent="AreaNames" unique_id=231431263]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/West Terminal" unique_id=2096197397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331.1538, 0.37008667, -104.125275)
 shape = SubResource("BoxShape3D_uuy4e")
 
 [node name="Cabana Street" type="Area3D" parent="AreaNames" unique_id=1336597127]
+collision_layer = 0
+monitorable = false
+script = ExtResource("102_area_zone")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Cabana Street" unique_id=1168115269]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.118416, 0.37008667, -62.152374)
