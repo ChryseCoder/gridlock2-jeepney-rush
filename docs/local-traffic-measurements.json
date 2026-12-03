@@ -1,0 +1,565 @@
+{
+  "conditions": {
+    "mode": "headless fixed-step; not rendered FPS",
+    "chapter": 3,
+    "duration_seconds_per_run": 600,
+    "seed": 314159,
+    "physics_step": 0.016666666666666666,
+    "cap": 20,
+    "camera_and_player": "fixed at Chapter 3 starting position",
+    "warmup_seconds": 0,
+    "baseline": "current controller with chapter route filters/windows disabled",
+    "execution": "sequential; Godot 4.7.2",
+    "monitor_caveat": "Single Cloud trial; cached engine monitor samples are not independent per-tick timings or target-hardware FPS."
+  },
+  "runs": [
+    {
+      "mode": "baseline",
+      "peak": 20,
+      "mean_near50": 0.121869782971619,
+      "mean_near110": 0.328881469115191,
+      "first30_mean_near50": 0.266666666666667,
+      "physics_monitor_p95_ms": 12.67,
+      "wall_seconds": 49.664833,
+      "events": {
+        "attempts": 15,
+        "external": 0,
+        "natural": 30,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "final_sample": {
+        "active": 20,
+        "moving": 0,
+        "natural": 30,
+        "near110": 0,
+        "near50": 0,
+        "seconds": 599
+      },
+      "final_driving_states": {
+        "unrecoverable": 5,
+        "vehicle_queue": 15
+      },
+      "longest_no_completion_sampled_seconds": 270,
+      "timeline_every_30_seconds": [
+        {
+          "active": 20,
+          "moving": 16,
+          "natural": 0,
+          "near110": 1,
+          "near50": 1,
+          "seconds": 30
+        },
+        {
+          "active": 20,
+          "moving": 15,
+          "natural": 5,
+          "near110": 1,
+          "near50": 1,
+          "seconds": 60
+        },
+        {
+          "active": 20,
+          "moving": 14,
+          "natural": 8,
+          "near110": 1,
+          "near50": 1,
+          "seconds": 90
+        },
+        {
+          "active": 20,
+          "moving": 11,
+          "natural": 13,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 120
+        },
+        {
+          "active": 20,
+          "moving": 8,
+          "natural": 16,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 150
+        },
+        {
+          "active": 20,
+          "moving": 7,
+          "natural": 21,
+          "near110": 1,
+          "near50": 1,
+          "seconds": 180
+        },
+        {
+          "active": 20,
+          "moving": 8,
+          "natural": 23,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 210
+        },
+        {
+          "active": 20,
+          "moving": 7,
+          "natural": 25,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 240
+        },
+        {
+          "active": 20,
+          "moving": 7,
+          "natural": 25,
+          "near110": 1,
+          "near50": 0,
+          "seconds": 270
+        },
+        {
+          "active": 20,
+          "moving": 4,
+          "natural": 27,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 300
+        },
+        {
+          "active": 20,
+          "moving": 2,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 330
+        },
+        {
+          "active": 20,
+          "moving": 2,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 360
+        },
+        {
+          "active": 20,
+          "moving": 2,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 390
+        },
+        {
+          "active": 20,
+          "moving": 2,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 420
+        },
+        {
+          "active": 20,
+          "moving": 1,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 450
+        },
+        {
+          "active": 20,
+          "moving": 0,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 480
+        },
+        {
+          "active": 20,
+          "moving": 0,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 510
+        },
+        {
+          "active": 20,
+          "moving": 0,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 540
+        },
+        {
+          "active": 20,
+          "moving": 0,
+          "natural": 30,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 570
+        }
+      ]
+    },
+    {
+      "mode": "chapter",
+      "peak": 20,
+      "mean_near50": 0.287145242070116,
+      "mean_near110": 0.843071786310515,
+      "first30_mean_near50": 0.633333333333333,
+      "physics_monitor_p95_ms": 16.739,
+      "wall_seconds": 26.550266,
+      "events": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 140,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "final_sample": {
+        "active": 20,
+        "moving": 19,
+        "natural": 140,
+        "near110": 0,
+        "near50": 0,
+        "seconds": 599
+      },
+      "final_driving_states": {
+        "driving": 20
+      },
+      "longest_no_completion_sampled_seconds": 37,
+      "timeline_every_30_seconds": [
+        {
+          "active": 20,
+          "moving": 16,
+          "natural": 0,
+          "near110": 2,
+          "near50": 1,
+          "seconds": 30
+        },
+        {
+          "active": 20,
+          "moving": 16,
+          "natural": 7,
+          "near110": 1,
+          "near50": 0,
+          "seconds": 60
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 12,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 90
+        },
+        {
+          "active": 20,
+          "moving": 16,
+          "natural": 19,
+          "near110": 1,
+          "near50": 0,
+          "seconds": 120
+        },
+        {
+          "active": 19,
+          "moving": 17,
+          "natural": 26,
+          "near110": 1,
+          "near50": 0,
+          "seconds": 150
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 35,
+          "near110": 2,
+          "near50": 0,
+          "seconds": 180
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 42,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 210
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 48,
+          "near110": 2,
+          "near50": 0,
+          "seconds": 240
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 56,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 270
+        },
+        {
+          "active": 20,
+          "moving": 16,
+          "natural": 63,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 300
+        },
+        {
+          "active": 19,
+          "moving": 15,
+          "natural": 73,
+          "near110": 3,
+          "near50": 0,
+          "seconds": 330
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 83,
+          "near110": 2,
+          "near50": 1,
+          "seconds": 360
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 90,
+          "near110": 1,
+          "near50": 1,
+          "seconds": 390
+        },
+        {
+          "active": 20,
+          "moving": 20,
+          "natural": 99,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 420
+        },
+        {
+          "active": 20,
+          "moving": 16,
+          "natural": 110,
+          "near110": 1,
+          "near50": 1,
+          "seconds": 450
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 117,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 480
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 124,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 510
+        },
+        {
+          "active": 20,
+          "moving": 13,
+          "natural": 131,
+          "near110": 2,
+          "near50": 0,
+          "seconds": 540
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 134,
+          "near110": 0,
+          "near50": 0,
+          "seconds": 570
+        }
+      ]
+    },
+    {
+      "mode": "prototype",
+      "peak": 20,
+      "mean_near50": 2.11853088480801,
+      "mean_near110": 5.73789649415695,
+      "first30_mean_near50": 2.5,
+      "physics_monitor_p95_ms": 9.532,
+      "wall_seconds": 28.784704,
+      "events": {
+        "attempts": 0,
+        "external": 0,
+        "natural": 290,
+        "recovery": 0,
+        "target_repairs": 0
+      },
+      "final_sample": {
+        "active": 19,
+        "moving": 16,
+        "natural": 290,
+        "near110": 7,
+        "near50": 2,
+        "seconds": 599
+      },
+      "final_driving_states": {
+        "driving": 17,
+        "junction_wait": 3
+      },
+      "longest_no_completion_sampled_seconds": 23,
+      "timeline_every_30_seconds": [
+        {
+          "active": 19,
+          "moving": 18,
+          "natural": 3,
+          "near110": 10,
+          "near50": 5,
+          "seconds": 30
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 15,
+          "near110": 5,
+          "near50": 2,
+          "seconds": 60
+        },
+        {
+          "active": 19,
+          "moving": 16,
+          "natural": 29,
+          "near110": 2,
+          "near50": 2,
+          "seconds": 90
+        },
+        {
+          "active": 19,
+          "moving": 15,
+          "natural": 42,
+          "near110": 5,
+          "near50": 2,
+          "seconds": 120
+        },
+        {
+          "active": 19,
+          "moving": 18,
+          "natural": 60,
+          "near110": 3,
+          "near50": 1,
+          "seconds": 150
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 74,
+          "near110": 6,
+          "near50": 2,
+          "seconds": 180
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 92,
+          "near110": 7,
+          "near50": 2,
+          "seconds": 210
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 106,
+          "near110": 6,
+          "near50": 1,
+          "seconds": 240
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 118,
+          "near110": 6,
+          "near50": 3,
+          "seconds": 270
+        },
+        {
+          "active": 20,
+          "moving": 18,
+          "natural": 137,
+          "near110": 4,
+          "near50": 2,
+          "seconds": 300
+        },
+        {
+          "active": 18,
+          "moving": 14,
+          "natural": 152,
+          "near110": 4,
+          "near50": 3,
+          "seconds": 330
+        },
+        {
+          "active": 19,
+          "moving": 15,
+          "natural": 166,
+          "near110": 5,
+          "near50": 2,
+          "seconds": 360
+        },
+        {
+          "active": 19,
+          "moving": 18,
+          "natural": 180,
+          "near110": 7,
+          "near50": 1,
+          "seconds": 390
+        },
+        {
+          "active": 17,
+          "moving": 17,
+          "natural": 197,
+          "near110": 8,
+          "near50": 3,
+          "seconds": 420
+        },
+        {
+          "active": 19,
+          "moving": 16,
+          "natural": 216,
+          "near110": 5,
+          "near50": 1,
+          "seconds": 450
+        },
+        {
+          "active": 18,
+          "moving": 17,
+          "natural": 233,
+          "near110": 5,
+          "near50": 3,
+          "seconds": 480
+        },
+        {
+          "active": 20,
+          "moving": 19,
+          "natural": 248,
+          "near110": 7,
+          "near50": 3,
+          "seconds": 510
+        },
+        {
+          "active": 19,
+          "moving": 17,
+          "natural": 263,
+          "near110": 4,
+          "near50": 1,
+          "seconds": 540
+        },
+        {
+          "active": 20,
+          "moving": 17,
+          "natural": 273,
+          "near110": 4,
+          "near50": 2,
+          "seconds": 570
+        }
+      ]
+    }
+  ]
+}

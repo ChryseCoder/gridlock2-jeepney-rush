@@ -19,6 +19,8 @@ var despawn_reason: StringName = &"external"
 @export_group("")
 @export var path_node: Path3D
 var spawn_reservation: int = 0
+## Local chapter routes may finish near the camera. Wait for a safe hidden exit.
+var require_hidden_exit := false
 @onready var traffic_population: Node = get_node("/root/TrafficPopulation")
 @onready var shape_cast: ShapeCast3D = $ShapeCast3D
 
@@ -60,10 +62,16 @@ func _ready() -> void:
 		return
 	# Planarity is enforced below; a native Y lock can retain the spawn height.
 	axis_lock_linear_y = false
-	global_position = path_points[0]
+	var start: int = 0 if spawn_reservation == 0 else traffic_population.reserved_start_index(spawn_reservation, path_node)
+	if start < 0 or start >= path_points.size()-1:
+		traffic_population.cancel_spawn(spawn_reservation)
+		set_physics_process(false)
+		queue_free()
+		return
+	global_position = path_points[start]
 	locked_y = global_position.y
-	current_point_index = 1
-	var direction := path_points[1] - global_position
+	current_point_index = start+1
+	var direction := path_points[current_point_index] - global_position
 	if direction.length_squared() > POINT_EPSILON:
 		look_at(global_position + direction, Vector3.UP)
 	PhysicsServer3D.body_set_state(get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, global_transform)
@@ -102,8 +110,7 @@ func _physics_process(delta: float) -> void:
 	while current_point_index < path_points.size() and global_position.distance_to(path_points[current_point_index]) <= POINT_EPSILON:
 		current_point_index += 1
 	if current_point_index >= path_points.size():
-		despawn_reason = &"natural"
-		queue_free()
+		_finish_route()
 		return
 	var direction := (path_points[current_point_index] - global_position).normalized()
 	var desired_speed := _following_speed(direction)
@@ -190,8 +197,7 @@ func _move_along_route(delta: float) -> void:
 	# Expose measured speed to other vehicles even when the last substep was short.
 	velocity = (-global_basis.z).normalized() * current_speed
 	if current_point_index >= path_points.size():
-		despawn_reason = &"natural"
-		queue_free()
+		_finish_route()
 
 func set_traffic_light_stop(should_stop: bool) -> void:
 	traffic_light_stop = should_stop
@@ -204,3 +210,17 @@ func add_intersection(coordinator: Node) -> void:
 
 func remove_intersection(coordinator: Node) -> void:
 	_intersections.erase(coordinator.get_instance_id())
+
+func _finish_route() -> void:
+	current_speed = 0.0
+	velocity = Vector3.ZERO
+	if require_hidden_exit:
+		# Endpoint waiters no longer run the normal following update. Refresh
+		# it so a departed leader cannot leave a stale queue flag forever.
+		if path_points.size() > 1:
+			_following_speed((path_points[-1]-path_points[-2]).normalized())
+		if recovery == null or not recovery.safe_to_remove():
+			if recovery != null: recovery.state = &"exit_wait"
+			return
+	despawn_reason = &"natural"
+	queue_free()

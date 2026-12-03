@@ -3,6 +3,16 @@ extends Node
 @export_range(1, 500, 1) var max_vehicles: int = 20
 @export_range(0.1, 10.0, 0.1) var spawn_interval_multiplier: float = 1.0
 @export var spawning_enabled: bool = true
+@export_group("Localized Spawning Prototype")
+## Opt-in: existing spawner timers sample nearby points on their assigned routes.
+@export var localized_spawning_enabled: bool = false
+@export_range(10, 100, 1) var local_min_distance := 25.0
+@export_range(30, 250, 1) var local_max_distance := 110.0
+@export_range(2, 30, 1) var local_sample_spacing := 8.0
+@export_range(1, 12, 1) var local_attempt_limit := 6
+@export_range(2, 15, 1) var local_clearance := 6.0
+@export_range(10, 100, 1) var local_min_remaining := 40.0
+@export_group("Diagnostics")
 @export var debug_enabled: bool = false
 @export_range(1.0, 60.0, 1.0) var debug_interval: float = 10.0
 
@@ -137,7 +147,18 @@ func _footprint(scene: PackedScene) -> Dictionary:
 				elif name == &"transform":
 					shape_transform = value
 	if shape == null:
-		return {}
+		# Inherited scenes store only their overrides in SceneState. Resolve
+		# their physical shape once without entering the gameplay tree.
+		var instance := scene.instantiate() as Node3D
+		if instance == null: return {}
+		var collision := instance.get_node_or_null("CollisionShape3D") as CollisionShape3D
+		if collision == null or not collision.shape is BoxShape3D:
+			instance.free()
+			return {}
+		root_transform = instance.transform
+		shape_transform = collision.transform
+		shape = collision.shape
+		instance.free()
 	var basis := Basis.from_scale(root_transform.basis.get_scale())
 	var result := {"size": shape.size * (basis * shape_transform.basis).get_scale(), "offset": basis * shape_transform.origin}
 	_footprints[scene] = result
@@ -157,7 +178,7 @@ func _vehicle_bounds(vehicle: Node3D, size: Vector3, offset: Vector3) -> AABB:
 	var heading := vehicle.global_basis.orthonormalized()
 	return Transform3D(heading, vehicle.global_position + heading * offset) * AABB(-size / 2.0, size)
 
-func request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance: float = 2.0) -> Dictionary:
+func request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance: float = 2.0, start_index: int = 0, longitudinal_buffer: float = 0.0, check_junction: bool = false) -> Dictionary:
 	_prune_reservations()
 	if not spawning_enabled:
 		return _reject(&"disabled")
@@ -170,20 +191,24 @@ func request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance
 	if not is_instance_valid(camera) or not camera.is_inside_tree() or scene == null:
 		return _reject(&"configuration")
 	var points := route_points(path)
-	if points.is_empty():
+	if start_index < 0 or start_index >= points.size()-1:
 		return _reject(&"route")
-	if camera.is_position_in_frustum(points[0]):
-		return _reject(&"visible")
 	var footprint := _footprint(scene)
 	if footprint.is_empty():
 		return _reject(&"footprint")
-	var direction := points[1] - points[0]
+	var direction := points[start_index+1] - points[start_index]
 	if direction.length_squared() < 0.000001:
 		return _reject(&"route")
 	var heading := Basis.looking_at(direction, Vector3.UP)
 	var size: Vector3 = footprint.size + Vector3(clearance * 0.2, 0, clearance * 0.2)
-	var pose := Transform3D(heading, points[0] + heading * footprint.offset)
+	size.z += maxf(0.0, longitudinal_buffer) * 2.0
+	var pose := Transform3D(heading, points[start_index] + heading * footprint.offset)
 	var bounds := pose * AABB(-size / 2.0, size)
+	# Include a visual margin, not just the route point, to prevent edge pop-in.
+	if bounds_visible(camera, bounds.grow(2.0)):
+		return _reject(&"visible")
+	if (start_index > 0 or check_junction) and not junction_spawn_clear(bounds):
+		return _reject(&"junction")
 	for item in _reservations.values():
 		if bounds.intersects(item.bounds):
 			return _reject(&"reserved")
@@ -201,9 +226,9 @@ func request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance
 	if not path.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty():
 		return _reject(&"occupied")
 	_serial += 1
-	_reservations[_serial] = {"bounds": bounds, "size": size, "offset": footprint.offset, "frame": Engine.get_physics_frames(), "path_id": path.get_instance_id()}
+	_reservations[_serial] = {"bounds": bounds, "size": size, "offset": footprint.offset, "frame": Engine.get_physics_frames(), "path_id": path.get_instance_id(), "start_index": start_index}
 	stats.granted += 1
-	return {"token": _serial}
+	return {"token": _serial, "start_index": start_index}
 
 func cancel_spawn(token: int) -> void:
 	_reservations.erase(token)
@@ -213,6 +238,9 @@ func register_vehicle(vehicle: Node3D, token: int = 0) -> bool:
 	if vehicles.has(id):
 		return true
 	if token != 0 and (not _reservations.has(token) or _reservations[token].has("vehicle")):
+		return false
+	if token != 0 and _reservations[token].path_id != vehicle.path_node.get_instance_id():
+		cancel_spawn(token)
 		return false
 	if vehicles.size() >= max_vehicles:
 		cancel_spawn(token)
@@ -248,3 +276,55 @@ func _unregister(id: int) -> void:
 		_footprints.clear()
 
 	_reset_level_diagnostics_if_empty()
+
+func reserved_start_index(token: int, path: Path3D) -> int:
+	if not _reservations.has(token) or _reservations[token].path_id != path.get_instance_id():
+		return -1
+	return _reservations[token].start_index
+
+func bounds_visible(camera: Camera3D, bounds: AABB) -> bool:
+	for plane in camera.get_frustum():
+		var outside := true
+		for corner in 8:
+			if plane.distance_to(bounds.get_endpoint(corner)) <= 0:
+				outside = false
+				break
+		if outside: return false
+	return true
+
+func junction_spawn_clear(bounds: AABB) -> bool:
+	var area := Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z))
+	for controller in get_tree().get_nodes_in_group("intersection_controllers"):
+		if controller.junction != null and controller.junction.core().grow(3.0).intersects(area):
+			return false
+		for zone in [controller.north_stop_zone, controller.south_stop_zone, controller.east_stop_zone, controller.west_stop_zone]:
+			if zone == null: continue
+			for child in zone.get_children():
+				if child is CollisionShape3D and child.shape is BoxShape3D:
+					var box: AABB = child.global_transform * AABB(-child.shape.size/2, child.shape.size)
+					if box.grow(1.0).intersects(bounds): return false
+	return true
+
+func request_local_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance: float = 2.0) -> Dictionary:
+	if not spawning_enabled: return _reject(&"disabled")
+	if vehicles.size() >= max_vehicles: return _reject(&"capacity")
+	var player := get_tree().get_first_node_in_group("Player") as Node3D
+	if player == null: return _reject(&"no_player")
+	var points := route_points(path)
+	var candidates: Array[int] = []
+	var remaining := 0.0
+	var sampled := local_sample_spacing
+	for index in range(points.size()-2, -1, -1):
+		var step := points[index].distance_to(points[index+1])
+		remaining += step
+		sampled += step
+		if sampled < local_sample_spacing or remaining < local_min_remaining: continue
+		sampled = 0.0
+		var distance := points[index].distance_to(player.global_position)
+		if distance >= local_min_distance and distance <= maxf(local_min_distance, local_max_distance):
+			candidates.append(index)
+	candidates.shuffle()
+	for attempt in mini(local_attempt_limit, candidates.size()):
+		var result := request_spawn(path, camera, scene, clearance, candidates[attempt], local_clearance, true)
+		if not result.is_empty(): return result
+	return _reject(&"no_local_candidate")

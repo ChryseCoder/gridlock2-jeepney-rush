@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3D/Scripts/Campaign/temporary_traffic_jam.gd" id="1"]
+
+[node name="TemporaryTrafficJam" type="Node3D"]
+position = Vector3(-348, 2.3, -337)
+script = ExtResource("1")
+source_route_path = NodePath("Traffic&Paths/North12/North12")

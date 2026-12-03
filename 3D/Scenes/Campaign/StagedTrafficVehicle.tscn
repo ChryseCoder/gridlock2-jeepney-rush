@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/npc_vehicle_1.tscn" id="1"]
+[ext_resource type="Script" path="res://3D/Scripts/Campaign/staged_traffic_vehicle.gd" id="2"]
+
+[node name="StagedTrafficVehicle" instance=ExtResource("1")]
+script = ExtResource("2")

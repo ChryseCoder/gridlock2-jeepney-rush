@@ -35,7 +35,9 @@ func update(delta: float, requested: float) -> void:
 	if not invalid:
 		_index = vehicle.current_point_index
 	_distance = target_distance
-	if vehicle.traffic_light_stop:
+	if vehicle.obstruction_reason == &"story_hold":
+		state = &"story_wait"
+	elif vehicle.traffic_light_stop:
 		state = &"signal_wait"
 	elif vehicle.intersection_waiting:
 		state = &"junction_wait"
@@ -49,7 +51,7 @@ func update(delta: float, requested: float) -> void:
 		state = &"no_route_progress" if moved < vehicle.recovery_progress_threshold else &"route_divergence"
 	else:
 		state = &"driving"
-	if state in [&"signal_wait", &"junction_wait", &"vehicle_queue", &"following"]:
+	if state in [&"story_wait", &"signal_wait", &"junction_wait", &"vehicle_queue", &"following"]:
 		waiting_seconds += elapsed if vehicle.current_speed < 0.1 else 0.0
 		inactivity = 0.0
 		return

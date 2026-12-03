@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://f6f7jbs7ltdp" path="res://3D/Scenes/NPC/PassengerDestination.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/StoryTrigger.tscn" id="3"]
 
+[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/TemporaryTrafficJam.tscn" id="4_jam"]
+
 [node name="ChapterObjectives" type="Node3D" unique_id=321423066]
 
 [node name="Passengers" type="Node3D" parent="." unique_id=52144957]
@@ -75,3 +77,5 @@ destination_id = &"East Terminal"
 [node name="EncounterTrigger" parent="StoryEvents" unique_id=715812873 instance=ExtResource("3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -347.09885, 2.3, -328.92596)
 dialogue_lines = Array[String](["\"Sa may gilid nalang ako ng gas station. Teka lang...\""])
+
+[node name="TemporaryTrafficJam" parent="StoryEvents" instance=ExtResource("4_jam")]
