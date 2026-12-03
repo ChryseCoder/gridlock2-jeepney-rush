@@ -94,7 +94,17 @@ func run():
  var chapter=packed.instantiate();chapter.spawning_enabled=false;root.add_child(chapter);current_scene=chapter
  chapter.get_node("Player").set_physics_process(false);chapter.get_node("HUD/Hud").running=false
  var live_manager=chapter.get_node("AreaNames")
- check(live_manager._zones.size()==14 and live_manager._label==chapter.get_node("HUD/Hud/AreaNameLabel"),"all fourteen authored GameMap areas connect to the shared HUD label")
+ check(live_manager._zones.size()==14 and live_manager._label==chapter.get_node("HUD/Minimap/AreaNameLabel"),"all fourteen authored GameMap areas connect to the shared HUD label")
+ # The title follows the minimap rather than proportional screen anchors.
+ for window_size in [Vector2i(1152,648),Vector2i(1920,1080),Vector2i(1280,960)]:
+  root.size=window_size
+  await frames(2)
+  var title:Label=live_manager._label
+  title.text="M Voltra Street";title.show()
+  var title_rect:=title.get_global_rect()
+  var map_rect:Rect2=chapter.get_node("HUD/Minimap/MapClip").get_global_rect()
+  check(absf(title_rect.get_center().x-map_rect.get_center().x)<.1 and absf(title_rect.end.y-(map_rect.position.y-8))<.1 and title.horizontal_alignment==HORIZONTAL_ALIGNMENT_CENTER,"area title remains centered eight pixels above minimap at %s"%window_size)
+ live_manager._clear_label()
  var stopped:=0
  for entrance in chapter.get_node("Traffic&Paths").find_children("*","Node3D",true,false):
   if "enabled" in entrance and not entrance.enabled and entrance.spawn_timer.is_stopped():stopped+=1

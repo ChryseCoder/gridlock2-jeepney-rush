@@ -1,7 +1,7 @@
 extends Node3D
 ## One announcement channel for all named zones; never queues labels or tweens.
 signal area_announced(area_name: String)
-@export_node_path("Label") var label_path := NodePath("../HUD/Hud/AreaNameLabel")
+@export_node_path("Label") var label_path := NodePath("../HUD/Minimap/AreaNameLabel")
 ## Total lifetime includes both fades: 0.5 in + 4 held + 0.5 out.
 @export_range(1, 15, 0.5) var display_seconds := 5.0
 @export_range(0.05, 2, 0.05) var fade_seconds := 0.5

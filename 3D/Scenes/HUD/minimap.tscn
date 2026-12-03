@@ -5,6 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://d3m5me073v0f4" path="res://3D/Assets/HUD/Minimap2.png" id="2_utonb"]
 [ext_resource type="Texture2D" uid="uid://nfpkow42fcl4" path="res://3D/Assets/HUD/MapFrame.png" id="3_utonb"]
 
+[ext_resource type="FontFile" uid="uid://ch7wvufhip8tc" path="res://3D/Assets/HUD/TechnoRaceItalic-eZRWe.otf" id="9_kspxe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5btav"]
+font = ExtResource("9_kspxe")
+font_size = 20
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Minimap" type="Control" unique_id=955092539]
 layout_mode = 3
 anchors_preset = 0
@@ -61,3 +69,16 @@ expand_mode = 1
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="AreaNameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_top = -40.0
+offset_right = 220.0
+offset_bottom = -8.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+label_settings = SubResource("LabelSettings_5btav")
+horizontal_alignment = 1
+vertical_alignment = 1
