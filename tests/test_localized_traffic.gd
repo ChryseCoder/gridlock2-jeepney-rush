@@ -51,7 +51,16 @@ func run():
  var junction=load("res://3D/Scenes/Environment/UnsignalizedJunction.tscn").instantiate();junction.position=chosen;level.add_child(junction)
  await frames(2)
  check(population.request_spawn(path,camera,scene,2,request.start_index).is_empty() and population.stats.rejected.get(&"junction",0)>0,"junction cores and approach zones reject mid-route spawning")
- junction.free();await frames(2)
+ junction.junction.holder=12345
+ check(population.request_staged_spawn(path,camera,scene,request.start_index).is_empty(),"authored staging cannot replace an existing junction reservation")
+ junction.junction.holder=0
+ var staged_request:Dictionary=population.request_staged_spawn(path,camera,scene,request.start_index)
+ check(not staged_request.is_empty(),"authored setup may reserve an otherwise empty junction core")
+ check(population.request_staged_spawn(path,camera,scene,request.start_index).is_empty(),"a pending staged entrance protects its core from another setup request")
+ var occupant=scene.instantiate();occupant.path_node=path;occupant.spawn_reservation=staged_request.token;level.add_child(occupant);occupant.set_physics_process(false)
+ await frames(2)
+ check(population.request_staged_spawn(path,camera,scene,request.start_index).is_empty(),"physical junction occupancy rejects further authored staging")
+ occupant.free();junction.free();await frames(2)
  var spawner=load("res://3D/Scenes/NPC/TrafficSpawner.tscn").instantiate();spawner.traffic_path=path;spawner.camera=camera;spawner.enabled=false;level.add_child(spawner)
  spawner._on_timer_timeout()
  check(spawner.spawn_timer.is_stopped() and population.vehicles.is_empty(),"disabled spawners cannot fire even if a timeout is invoked")

@@ -6,3 +6,5 @@
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -348, 2.3, -337)
 script = ExtResource("1")
 source_route_path = NodePath("Traffic&Paths/North12/North12")
+allow_junction_staging = true
+queue_distances = PackedFloat32Array(110, 105, 100)

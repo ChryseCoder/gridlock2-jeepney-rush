@@ -10,6 +10,7 @@ opening_dialogue = Array[String](["The roadworks never seem to end.", "Plan your
 closing_dialogue = Array[String](["You made it through another long route."])
 countdown_duration = 180.0
 spawn_interval_multiplier = 0.5
+disabled_traffic_routes = PackedStringArray("North3", "North5", "North6", "North7", "South4", "South5", "South9", "wf2", "ew1", "ce1")
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter4.tscn"
 objectives_scene = ExtResource("2")
 local_traffic_windows = {

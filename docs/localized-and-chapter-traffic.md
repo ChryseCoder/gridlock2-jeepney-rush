@@ -28,20 +28,26 @@ The 20-vehicle chapter cap remains in force.
 ## Chapter 4 temporary congestion
 
 `Chapter4Objectives/StoryEvents/TemporaryTrafficJam` instances
-`TemporaryTrafficJam.tscn`. Three cars stage on the north approach to
-IntersectionController17, just above Mabolo Bridge. They are outside the core,
-on the existing North12 lane, approximately z=-339, -343 and -347 at x=-348.
+`TemporaryTrafficJam.tscn`. Three cars stage on the existing North12 lane at IntersectionController17,
+just above Mabolo Bridge. The lead car is at the point nearest the core center,
+approximately (x=-348, z=-329); the other two queue behind at z=-334 and -339.
 
 - `source_route_path` resolves relative to the level root.
-- `queue_distances` selects initial positions along that route (100, 96, 92).
+- `queue_distances` selects initial positions along that route (110, 105, 100).
 - `trigger_radius` defaults to 35 world units around the encounter node.
 - `hold_seconds` defaults to 10 seconds after the player approaches.
 - Staged cars count against TrafficPopulation's cap: initially 3 story cars and
   at most 17 additional cars. Setup uses ordinary admission/reservations; a
   blocked/visible/over-cap slot is skipped with a warning, never forced.
+  The preset opts into `allow_junction_staging` for its one-time authored setup.
+  This permits an empty core but rejects existing holders, occupants and pending
+  core reservations. Ordinary mid-route spawning still rejects junctions.
 - Held cars report `story_wait`; they are exempt from stuck recovery. At release
   they use the normal following, collision, signal and reservation controller.
-  A red light or player obstruction can extend the wait beyond the story hold.
+  The car already inside the core can clear when released; trailing cars still
+  obey their approach signals. A red light or player obstruction can extend
+  the trailing queue's wait beyond the story hold. Physical core occupancy
+  blocks conflicting green approaches throughout the hold.
 - Cars drive the original route; there is no timer-driven deletion. At the route
   endpoint they wait if visible, nearby, blocked or still attached to a junction.
   They exit only when the existing conservative recovery visibility/range checks
@@ -111,6 +117,10 @@ player/camera position, a 1/60-second physics step and cap 20. `baseline` disabl
 the new chapter controls; `chapter` enables the fixed windows; `prototype` also
 enables local selection. Gameplay countdown/failure are disabled for profiling.
 
+The shared jam scene sets the center queue; Chapter 4's existing encounter-node
+position still controls only the player proximity trigger. Changing it does not
+move the queue.
+
 Manual validation: drive both Chapter 3 mission trips and observe entrances for
 pop-in; approach the Chapter 4 jam from both directions; block and unblock its
 lead car; pause during the hold; restart both chapters; follow cars to local
@@ -164,3 +174,16 @@ suite covers this case, and the recorded runs use the fix. Engine monitor
 percentiles are rough single-trial observations from an accelerated headless run;
 they are not independent per-tick samples or a reliable rendered-performance
 comparison. No optimization or target-hardware speedup is claimed.
+
+## Center-placement follow-up
+
+Restored Chapter 3's ten disabled source routes after the latest scene update
+removed the list. Other recent timer, localized-mode, trigger-position and
+refueling edits are retained. Added setup-only junction admission for the center
+queue, guarded against occupied/reserved cores and repeat staging. Targeted
+checks cover front-car placement on North12, trailing positions, conflicting
+green traffic held outside the occupied core, departure and retry cleanup.
+The earlier benchmark table used Chapter 3's previous 0.6 spawn multiplier;
+the current 0.5 scene setting has not been rebenchmarked here.
+Follow-up checks passed: chapter traffic 41/41, localized/staging admission
+25/25, junction coordination 27/27 and population management 38/38.

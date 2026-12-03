@@ -1,6 +1,8 @@
 extends Node3D
 ## Authored queue setup, followed by ordinary traffic. No forced deletion or grants.
 @export var source_route_path: NodePath
+## Allow this authored setup to occupy a junction; ambient spawning stays excluded.
+@export var allow_junction_staging := false
 @export var queue_distances := PackedFloat32Array([100.0, 96.0, 92.0])
 @export_range(5, 80, 1) var trigger_radius := 35.0
 @export_range(0, 60, 1) var hold_seconds := 10.0
@@ -8,12 +10,15 @@ extends Node3D
 var triggered := false
 var released := false
 var remaining := 0.0
+var _setup_done := false
 var staged_vehicles: Array[CharacterBody3D] = []
 
 func _ready() -> void:
 	call_deferred("_stage_queue")
 
 func _stage_queue() -> void:
+	if _setup_done: return
+	_setup_done = true
 	var level := get_tree().current_scene
 	if level == null: return
 	var path := level.get_node_or_null(source_route_path) as Path3D
@@ -28,7 +33,11 @@ func _stage_queue() -> void:
 		while index+1 < points.size() and along < distance:
 			along += points[index].distance_to(points[index+1])
 			index += 1
-		var request := TrafficPopulation.request_spawn(path, camera, vehicle_scene, 2.0, index)
+		var request: Dictionary
+		if allow_junction_staging:
+			request = TrafficPopulation.request_staged_spawn(path, camera, vehicle_scene, index)
+		else:
+			request = TrafficPopulation.request_spawn(path, camera, vehicle_scene, 2.0, index)
 		if request.is_empty():
 			push_warning("Staged queue slot unavailable; no vehicle was forced into place.")
 			continue

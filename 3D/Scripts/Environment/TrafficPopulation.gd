@@ -179,6 +179,14 @@ func _vehicle_bounds(vehicle: Node3D, size: Vector3, offset: Vector3) -> AABB:
 	return Transform3D(heading, vehicle.global_position + heading * offset) * AABB(-size / 2.0, size)
 
 func request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance: float = 2.0, start_index: int = 0, longitudinal_buffer: float = 0.0, check_junction: bool = false) -> Dictionary:
+	return _request_spawn(path, camera, scene, clearance, start_index, longitudinal_buffer, check_junction, false)
+
+## Only for authored, one-time level setup. All ordinary admission checks remain;
+## an occupied junction is then protected by the physical NPC occupancy query.
+func request_staged_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, start_index: int) -> Dictionary:
+	return _request_spawn(path, camera, scene, 2.0, start_index, 0.0, false, true)
+
+func _request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance: float, start_index: int, longitudinal_buffer: float, check_junction: bool, authored_stage: bool) -> Dictionary:
 	_prune_reservations()
 	if not spawning_enabled:
 		return _reject(&"disabled")
@@ -207,7 +215,9 @@ func request_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, clearance
 	# Include a visual margin, not just the route point, to prevent edge pop-in.
 	if bounds_visible(camera, bounds.grow(2.0)):
 		return _reject(&"visible")
-	if (start_index > 0 or check_junction) and not junction_spawn_clear(bounds):
+	if authored_stage and not staged_junction_clear(bounds):
+		return _reject(&"junction_occupied")
+	if not authored_stage and (start_index > 0 or check_junction) and not junction_spawn_clear(bounds):
 		return _reject(&"junction")
 	for item in _reservations.values():
 		if bounds.intersects(item.bounds):
@@ -328,3 +338,15 @@ func request_local_spawn(path: Path3D, camera: Camera3D, scene: PackedScene, cle
 		var result := request_spawn(path, camera, scene, clearance, candidates[attempt], local_clearance, true)
 		if not result.is_empty(): return result
 	return _reject(&"no_local_candidate")
+
+func staged_junction_clear(bounds: AABB) -> bool:
+	var area := Rect2(Vector2(bounds.position.x, bounds.position.z), Vector2(bounds.size.x, bounds.size.z))
+	for controller in get_tree().get_nodes_in_group("intersection_controllers"):
+		if controller.junction == null or not controller.junction.core().intersects(area): continue
+		# Authored setup may occupy an empty core, never an existing vehicle's
+		# reservation or physical conflict area (including pending spawns).
+		if controller.junction.holder != 0 or not controller.junction._observed_occupants().is_empty(): return false
+		for item in _reservations.values():
+			var reserved: AABB = item.bounds
+			if controller.junction.core().intersects(Rect2(Vector2(reserved.position.x, reserved.position.z), Vector2(reserved.size.x, reserved.size.z))): return false
+	return true
