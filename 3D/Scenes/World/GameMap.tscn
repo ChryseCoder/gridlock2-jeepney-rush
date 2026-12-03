@@ -895,6 +895,66 @@ size = Vector3(2.2318726, 3.398468, 5.635254)
 [sub_resource type="BoxShape3D" id="BoxShape3D_tvvkp"]
 size = Vector3(2.2318726, 3.398468, 6.0805664)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_j856k"]
+size = Vector3(55.585922, 1.7401733, 252.46046)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qabja"]
+size = Vector3(30.608763, 1.7401733, 60.964794)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tim3m"]
+size = Vector3(149.74524, 1.7401733, 161.57103)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_glk7u"]
+size = Vector3(119.867355, 1.7401733, 38.07519)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0sj7o"]
+size = Vector3(147.97269, 1.7401733, 60.789017)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ks30d"]
+size = Vector3(78.67874, 1.7401733, 85.06535)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hwwyg"]
+size = Vector3(95.8673, 1.7401733, 23.384027)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0wcib"]
+size = Vector3(136.6047, 1.7401733, 112.53693)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_re8j5"]
+size = Vector3(195.6012, 1.7401733, 139.86612)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5g6g1"]
+size = Vector3(99.738014, 1.7401733, 79.164955)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqcjb"]
+size = Vector3(100.83418, 1.7401733, 105.17222)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x6gf7"]
+size = Vector3(42.229248, 1.7401733, 45.46206)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iha16"]
+size = Vector3(72.672615, 1.7401733, 127.19394)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ftg16"]
+size = Vector3(46.07788, 1.7401733, 126.41377)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_35ss4"]
+size = Vector3(116.14867, 1.7401733, 121.11764)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rl3ns"]
+size = Vector3(285.93884, 1.7401733, 132.15057)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nc780"]
+size = Vector3(146.3273, 1.7401733, 180.57733)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_61d1g"]
+size = Vector3(197.88829, 1.7401733, 180.57733)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uuy4e"]
+size = Vector3(25.128494, 1.7401733, 108.71959)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m7b6y"]
+size = Vector3(57.563313, 1.7401733, 192.66537)
+
 [node name="GameMap" type="Node3D" unique_id=20335399]
 script = ExtResource("44_campaign")
 
@@ -4472,9 +4532,10 @@ anchor_left = 0.0390625
 anchor_top = 0.6018519
 anchor_right = 0.23003472
 anchor_bottom = 0.9413571
-offset_top = -3.0517578e-05
-offset_right = 0.0
-offset_bottom = 0.0
+offset_left = -28.0
+offset_top = 19.99997
+offset_right = -28.0
+offset_bottom = 20.0
 player = NodePath("../../Player")
 map_top_left = NodePath("../../MinimapBorders/MarginTopLeft")
 map_bottom_right = NodePath("../../MinimapBorders/MarginBottomRight")
@@ -4512,6 +4573,7 @@ offset_bottom = 0.0
 metadata/_edit_use_anchors_ = true
 
 [node name="LevelResults" parent="HUD" unique_id=997478232 instance=ExtResource("42_results")]
+visible = false
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -4566,5 +4628,116 @@ script = ExtResource("43_pedestrians")
 road_grids = [NodePath("../LargeRoadGridMap"), NodePath("../MediumRoadGridMap")]
 camera = NodePath("../Camera3D")
 maximum_population = 30
+
+[node name="AreaNames" type="Node3D" parent="." unique_id=1948834023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, -282.192)
+
+[node name="M Voltra Street" type="Area3D" parent="AreaNames" unique_id=402424589]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/M Voltra Street" unique_id=2046768647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 264.7302, 0.37008667, -31.573883)
+shape = SubResource("BoxShape3D_j856k")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AreaNames/M Voltra Street" unique_id=903791101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252.36502, 0.37008667, 125.76643)
+shape = SubResource("BoxShape3D_qabja")
+
+[node name="Orchid Homes" type="Area3D" parent="AreaNames" unique_id=679712779]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Orchid Homes" unique_id=703532607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 368.02765, 0.37008667, 13.7343445)
+shape = SubResource("BoxShape3D_tim3m")
+
+[node name="East Terminal" type="Area3D" parent="AreaNames" unique_id=2025889613]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/East Terminal" unique_id=325843127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 327.8234, 0.37008667, 113.58859)
+shape = SubResource("BoxShape3D_glk7u")
+
+[node name="Gracia Avenue" type="Area3D" parent="AreaNames" unique_id=1157286449]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Gracia Avenue" unique_id=1692238035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 161.92807, 0.37008667, 125.94751)
+shape = SubResource("BoxShape3D_0sj7o")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AreaNames/Gracia Avenue" unique_id=1248700573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 403.2187, 0.37008667, 138.08568)
+shape = SubResource("BoxShape3D_ks30d")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="AreaNames/Gracia Avenue" unique_id=1789425159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 315.83002, 0.37008667, 144.65001)
+shape = SubResource("BoxShape3D_hwwyg")
+
+[node name="University" type="Area3D" parent="AreaNames" unique_id=1241494118]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/University" unique_id=1976634444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 152.06564, 0.37008667, 38.28833)
+shape = SubResource("BoxShape3D_0wcib")
+
+[node name="Quincenas Road" type="Area3D" parent="AreaNames" unique_id=1315836620]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Quincenas Road" unique_id=354286465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 138.3782, 0.37008667, -88.07089)
+shape = SubResource("BoxShape3D_re8j5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AreaNames/Quincenas Road" unique_id=154337404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.387379, 0.37008667, -118.42148)
+shape = SubResource("BoxShape3D_5g6g1")
+
+[node name="Corazon" type="Area3D" parent="AreaNames" unique_id=1480140600]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Corazon" unique_id=1128953594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1269455, 0.37008667, -24.831116)
+shape = SubResource("BoxShape3D_kqcjb")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AreaNames/Corazon" unique_id=66722161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.034668, 0.37008667, 5.0239563)
+shape = SubResource("BoxShape3D_x6gf7")
+
+[node name="Franko" type="Area3D" parent="AreaNames" unique_id=1845558104]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Franko" unique_id=388007820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.607426, 0.37008667, 92.339615)
+shape = SubResource("BoxShape3D_iha16")
+
+[node name="Plaza Otso" type="Area3D" parent="AreaNames" unique_id=847532874]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Plaza Otso" unique_id=351345117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.786991, 0.37008667, 92.72969)
+shape = SubResource("BoxShape3D_ftg16")
+
+[node name="Plaza Keso" type="Area3D" parent="AreaNames" unique_id=713133932]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Plaza Keso" unique_id=2032935250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -95.380394, 0.37008667, 95.37776)
+shape = SubResource("BoxShape3D_35ss4")
+
+[node name="Buwaya Avenue" type="Area3D" parent="AreaNames" unique_id=2129673505]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Buwaya Avenue" unique_id=1138945977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -297.26025, 0.37008667, 89.8613)
+shape = SubResource("BoxShape3D_rl3ns")
+
+[node name="Tikbalang Area" type="Area3D" parent="AreaNames" unique_id=239988879]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Tikbalang Area" unique_id=549180209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -417.48346, 0.37008667, -68.19638)
+shape = SubResource("BoxShape3D_nc780")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="AreaNames/Tikbalang Area" unique_id=1041169499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -219.07825, 0.37008667, -68.19638)
+shape = SubResource("BoxShape3D_61d1g")
+
+[node name="West Terminal" type="Area3D" parent="AreaNames" unique_id=231431263]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/West Terminal" unique_id=2096197397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -331.1538, 0.37008667, -104.125275)
+shape = SubResource("BoxShape3D_uuy4e")
+
+[node name="Cabana Street" type="Area3D" parent="AreaNames" unique_id=1336597127]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaNames/Cabana Street" unique_id=1168115269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.118416, 0.37008667, -62.152374)
+shape = SubResource("BoxShape3D_m7b6y")
 
 [editable path="HUD/Minimap"]

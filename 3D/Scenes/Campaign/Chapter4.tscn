@@ -8,11 +8,12 @@ chapter_number = 4
 chapter_title = "K.A.M.O.T.E."
 opening_dialogue = Array[String](["An accident has made the road tense.", "You might need to endure your passengers' whining, Nestor."])
 closing_dialogue = Array[String](["You're close to reaching your last trip. Keep it up!"])
-countdown_duration = 140.0
+countdown_duration = 170.0
 maximum_npc_vehicles = 50
 spawn_interval_multiplier = 0.7
 next_chapter_scene = "res://3D/Scenes/Campaign/Chapter5.tscn"
 objectives_scene = ExtResource("2")
+localized_traffic_enabled = true
 
 [node name="Player" parent="." index="0" unique_id=233478642]
 transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, -207.62027, 2.3, -229.01286)

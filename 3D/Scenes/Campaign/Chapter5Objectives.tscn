@@ -1,22 +1,121 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Passenger.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/PassengerDestination.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/StoryTrigger.tscn" id="3"]
-[node name="ChapterObjectives" type="Node3D"]
-[node name="Passengers" type="Node3D" parent="."]
+[gd_scene format=3 uid="uid://bp63yophi347o"]
 
-[node name="Passenger" parent="Passengers" instance=ExtResource("1")]
-position = Vector3(-332.63864, 2.2354736, -366.53757)
-destination_id = &"Home"
-is_mission_passenger = true
-boarding_dialogue = Array[String](["Sa {destination} lang po. Salamat!"])
-arrival_dialogue = Array[String](["Salamat sa ligtas na biyahe, manong. Ingat pauwi!"])
+[ext_resource type="PackedScene" uid="uid://c7ly43rwn4d3h" path="res://3D/Scenes/NPC/Passenger.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://f6f7jbs7ltdp" path="res://3D/Scenes/NPC/PassengerDestination.tscn" id="2"]
 
-[node name="Destinations" type="Node3D" parent="."]
+[node name="ChapterObjectives" type="Node3D" unique_id=1119732307]
 
-[node name="Destination1" parent="Destinations" instance=ExtResource("2")]
-position = Vector3(-332.63864, 2.0690918, -350)
-destination_id = &"Home"
-legal_dropoff = true
+[node name="Passengers" type="Node3D" parent="." unique_id=1672072545]
 
-[node name="StoryEvents" type="Node3D" parent="."]
+[node name="Passenger" parent="Passengers" unique_id=438765678 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 291.49677, 2.2354736, -159.40979)
+destination_id = &"University Third Gate"
+boarding_dialogue = Array[String](["\"Apat po sa {destination}. Pakibilisan po, ma le-late na kami.\""])
+arrival_dialogue = Array[String](["\"Ingat sa pasada!\""])
+
+[node name="Passenger2" parent="Passengers" unique_id=2097775546 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 290.70496, 2.2354736, -159.40979)
+destination_id = &"University Third Gate"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger3" parent="Passengers" unique_id=1066742950 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 289.98352, 2.2354736, -159.40979)
+destination_id = &"University Third Gate"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger4" parent="Passengers" unique_id=1700622792 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 289.27966, 2.2354736, -159.40979)
+destination_id = &"University Third Gate"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger5" parent="Passengers" unique_id=1137142964 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 207.56264, 2.2354736, -281.49066)
+destination_id = &"G-Mall"
+boarding_dialogue = Array[String](["\"{destination}, tatlo, Manong Nestor.\""])
+arrival_dialogue = Array[String](["\"Thanks, manong. Labyu!\""])
+
+[node name="Passenger6" parent="Passengers" unique_id=564693609 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 207.56264, 2.2354736, -282.2702)
+destination_id = &"G-Mall"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger7" parent="Passengers" unique_id=671765994 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 207.56264, 2.2354736, -283.01172)
+destination_id = &"G-Mall"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger8" parent="Passengers" unique_id=1750848776 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 25.724165, 2.2354736, -224.2373)
+destination_id = &"Quincenas Construction"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger9" parent="Passengers" unique_id=114939654 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 26.53898, 2.2354736, -224.2373)
+destination_id = &"Quincenas Construction"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger10" parent="Passengers" unique_id=927789264 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 24.870552, 2.2354736, -224.2373)
+destination_id = &"Quincenas Construction"
+boarding_dialogue = Array[String](["\"Tatlo kami sa {destination}.\"", "\"Bilisan mo, mukhang rush hour na.\""])
+arrival_dialogue = Array[String](["\"Dito nalang, salamat.\""])
+
+[node name="Passenger11" parent="Passengers" unique_id=1146170582 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -34.93911, 2.2354736, -422.7372)
+destination_id = &"Plaza Keso"
+boarding_dialogue = Array[String]([""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Passenger12" parent="Passengers" unique_id=1778829593 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -36.012466, 2.2354736, -422.7372)
+destination_id = &"Plaza Keso"
+boarding_dialogue = Array[String](["\"Dadaan po ba itong {destination}?\"", "\"May bagong daw paresan doon.\""])
+arrival_dialogue = Array[String](["\"Chibugan na!\""])
+
+[node name="Passenger13" parent="Passengers" unique_id=967385811 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -123.40041, 2.2354736, -242.31677)
+destination_id = &"Buwaya Avenue"
+boarding_dialogue = Array[String](["\"{destination} lang tabi.\""])
+arrival_dialogue = Array[String](["\"Dulag na, may paabot na pulis!\""])
+
+[node name="Passenger14" parent="Passengers" unique_id=1825972164 instance=ExtResource("1")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -361.85364, 2.2354736, -253.77953)
+destination_id = &"West Terminal"
+boarding_dialogue = Array[String](["\"{destination} po. Salamat.\""])
+arrival_dialogue = Array[String]([""])
+
+[node name="Destinations" type="Node3D" parent="." unique_id=1839178184]
+
+[node name="Destination1" parent="Destinations" unique_id=251475233 instance=ExtResource("2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 208.70935, 2.0690918, -279.76746)
+destination_id = &"University Third Gate"
+
+[node name="Destination2" parent="Destinations" unique_id=1224230168 instance=ExtResource("2")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 21.058933, 2.0690918, -225.25066)
+destination_id = &"G-Mall"
+
+[node name="Destination3" parent="Destinations" unique_id=1525954852 instance=ExtResource("2")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -30.746243, 2.0690918, -410.54224)
+destination_id = &"Quincenas Construction"
+
+[node name="Destination4" parent="Destinations" unique_id=402571187 instance=ExtResource("2")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -118.29493, 2.0690918, -243.32535)
+destination_id = &"Plaza Keso"
+
+[node name="Destination5" parent="Destinations" unique_id=842748504 instance=ExtResource("2")]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -349.27377, 2.0690918, -243.08096)
+destination_id = &"Buwaya Avenue"
+legal_dropoff = false
+
+[node name="Destination6" parent="Destinations" unique_id=92743176 instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -333.70212, 2.0690918, -364.06995)
+destination_id = &"West Terminal"
+
+[node name="StoryEvents" type="Node3D" parent="." unique_id=1369066766]

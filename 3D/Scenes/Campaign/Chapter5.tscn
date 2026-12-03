@@ -1,15 +1,26 @@
-[gd_scene format=3]
-[ext_resource type="PackedScene" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://3D/Scenes/Campaign/Chapter5Objectives.tscn" id="2"]
+[gd_scene format=3 uid="uid://b0epnh8f8ua1i"]
 
-[node name="Chapter5" instance=ExtResource("1")]
+[ext_resource type="PackedScene" uid="uid://dwf13sw0fbave" path="res://3D/Scenes/World/GameMap.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bp63yophi347o" path="res://3D/Scenes/Campaign/Chapter5Objectives.tscn" id="2"]
+
+[node name="Chapter5" unique_id=127175689 instance=ExtResource("1")]
 chapter_number = 5
 chapter_title = "The Last Trip Home"
-opening_dialogue = Array[String](["One last passenger, then home. Take a short, careful trip."])
-closing_dialogue = Array[String](["Salamat, manong. You got us home. Your day on the road is complete."])
-countdown_duration = 240.0
-maximum_npc_vehicles = 10
+opening_dialogue = Array[String](["A straight trip back to the terminal.", "Expect a lot of passengers, Mang Nestor."])
+closing_dialogue = Array[String](["\"Maraming pasahero yun. Kakasya ba to para kay misis?\""])
+countdown_duration = 200.0
+maximum_npc_vehicles = 50
 objectives_scene = ExtResource("2")
+local_traffic_interval = 2.0
+localized_traffic_enabled = true
 
-[node name="Player" parent="."]
-position = Vector3(-330, 2.3, -380)
+[node name="Player" parent="." index="0" unique_id=233478642]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 295.65067, 2.3, -159.09615)
+
+[node name="Camera3D" parent="." index="1" unique_id=507281936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 303.01016, 0, -158.83057)
+
+[node name="DropoffEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="0" unique_id=1422393982]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -357.9928, 2.2354736, -252.12428)
+
+[editable path="HUD/Minimap"]
