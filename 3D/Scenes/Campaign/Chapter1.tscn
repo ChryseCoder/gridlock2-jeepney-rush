@@ -6,6 +6,8 @@
 [ext_resource type="SpriteFrames" uid="uid://dgr1v4ls3326x" path="res://3D/Assets/Images/Sprites/Passengers/outfit_01.tres" id="3_7nj25"]
 [ext_resource type="SpriteFrames" uid="uid://bvqa57ookodmi" path="res://3D/Assets/Images/Sprites/Passengers/hair_01.tres" id="4_5lo0a"]
 
+[ext_resource type="Environment" path="res://3D/Resources/ChapterLighting/Sunrise.tres" id="90_lighting"]
+
 [node name="Chapter1" unique_id=1818867448 instance=ExtResource("1")]
 chapter_number = 1
 chapter_title = "Just Another Day"
@@ -38,5 +40,14 @@ hair_sprite_frames = ExtResource("4_5lo0a")
 
 [node name="SidewalkPopulation" parent="." index="32" unique_id=365071677]
 maximum_population = 15
+
+[node name="WorldEnvironment" parent="." index="2" unique_id=270625465]
+environment = ExtResource("90_lighting")
+
+[node name="DirectionalLight3D" parent="." index="3" unique_id=1333669233]
+transform = Transform3D(0.422618262, -0.280064508, 0.861949927, 0.000000000, 0.951056516, 0.309016994, -0.906307787, -0.130596225, 0.401933852, 0.000000000, 30.000000000, 0.000000000)
+light_color = Color(1, 0.87, 0.75, 1)
+light_energy = 0.9
+metadata/_edit_lock_ = false
 
 [editable path="HUD/Minimap"]

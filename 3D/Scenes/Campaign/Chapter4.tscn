@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://d1046q7lmao84" path="res://3D/Scenes/Campaign/Chapter4Objectives.tscn" id="2"]
 [ext_resource type="AudioStream" uid="uid://b6pv3webr1jca" path="res://3D/Assets/Audio/Music/massobeats - rose water (royalty free lofi music).mp3" id="3_2v48e"]
 
+[ext_resource type="Environment" path="res://3D/Resources/ChapterLighting/MidAfternoon.tres" id="90_lighting"]
+
 [node name="Chapter4" unique_id=1283531125 instance=ExtResource("1")]
 chapter_number = 4
 chapter_title = "K.A.M.O.T.E."
@@ -29,5 +31,14 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -331.64008, 2.2354736, 
 
 [node name="PickupEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="1" unique_id=722726996]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -351.3569, 2.2354736, -332.17804)
+
+[node name="WorldEnvironment" parent="." index="2" unique_id=270625465]
+environment = ExtResource("90_lighting")
+
+[node name="DirectionalLight3D" parent="." index="3" unique_id=1333669233]
+transform = Transform3D(0.819152044, 0.426250361, -0.383797549, 0.000000000, 0.669130606, 0.743144825, 0.573576436, -0.608748603, 0.548119704, 0.000000000, 30.000000000, 0.000000000)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.0
+metadata/_edit_lock_ = false
 
 [editable path="HUD/Minimap"]

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://digp56ntsvwc2" path="res://3D/Scenes/Campaign/Chapter2Objectives.tscn" id="2"]
 [ext_resource type="AudioStream" uid="uid://cfaya17oh0lxx" path="res://3D/Assets/Audio/Music/massobeats - floral (royalty free lofi music).mp3" id="3_yh08h"]
 
+[ext_resource type="Environment" path="res://3D/Resources/ChapterLighting/Morning.tres" id="90_lighting"]
+
 [node name="Chapter2" unique_id=1955984653 instance=ExtResource("1")]
 chapter_number = 2
 chapter_title = "Rush Hour"
@@ -29,5 +31,14 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 268.44193, 2.2354736, -
 
 [node name="PickupEnforcer" parent="TrafficEnforcers" parent_id_path=PackedInt32Array(571170414) index="1" unique_id=722726996]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, -248.56114, 2.2354736, -179.03612)
+
+[node name="WorldEnvironment" parent="." index="2" unique_id=270625465]
+environment = ExtResource("90_lighting")
+
+[node name="DirectionalLight3D" parent="." index="3" unique_id=1333669233]
+transform = Transform3D(0.766044443, -0.430108863, 0.477684286, 0.000000000, 0.743144825, 0.669130606, -0.642787610, -0.512583783, 0.569281964, 0.000000000, 30.000000000, 0.000000000)
+light_color = Color(1, 0.96, 0.89, 1)
+light_energy = 1.0
+metadata/_edit_lock_ = false
 
 [editable path="HUD/Minimap"]

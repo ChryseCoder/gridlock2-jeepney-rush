@@ -3,7 +3,16 @@
 [ext_resource type="Script" uid="uid://omj3i4seapq5" path="res://3D/Scripts/NPC/traffic_spawner.gd" id="1_ndexk"]
 [ext_resource type="PackedScene" uid="uid://cylojmimk27we" path="res://3D/Scenes/NPC/npc_vehicle_1.tscn" id="2_770s6"]
 
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Variants/CompactBlue.tscn" id="v0"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Variants/SedanBlack.tscn" id="v1"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Variants/VanWhite.tscn" id="v2"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Variants/VanRed.tscn" id="v3"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Variants/PickupOlive.tscn" id="v4"]
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/Variants/PickupGray.tscn" id="v5"]
+
 [node name="TrafficSpawner" type="Node3D" unique_id=949443060 node_paths=PackedStringArray("traffic_path")]
 script = ExtResource("1_ndexk")
 npc_car_scene = ExtResource("2_770s6")
 traffic_path = NodePath("")
+vehicle_scenes = Array[PackedScene]([ExtResource("2_770s6"), ExtResource("v0"), ExtResource("v1"), ExtResource("v2"), ExtResource("v3"), ExtResource("v4"), ExtResource("v5")])
+vehicle_weights = PackedFloat32Array(2, 2, 1, 1, 1, 1, 1)

@@ -146,7 +146,7 @@ func _footprint(scene: PackedScene) -> Dictionary:
 					shape = value
 				elif name == &"transform":
 					shape_transform = value
-	if shape == null:
+	if shape == null or state.get_node_instance(0) != null:
 		# Inherited scenes store only their overrides in SceneState. Resolve
 		# their physical shape once without entering the gameplay tree.
 		var instance := scene.instantiate() as Node3D

@@ -98,6 +98,10 @@ func _configure_chapter_traffic() -> void:
 		locals.add_child(path)
 		var entrance = load("res://3D/Scenes/NPC/TrafficSpawner.tscn").instantiate()
 		entrance.name = str(route_name) + "Entrance"
+		entrance.npc_car_scene = source.npc_car_scene
+		entrance.vehicle_scenes.assign(source.vehicle_scenes)
+		entrance.vehicle_weights = source.vehicle_weights.duplicate()
+		entrance.variety_seed = source.variety_seed
 		entrance.traffic_path = path
 		entrance.camera = source.camera
 		entrance.spawn_interval = local_traffic_interval

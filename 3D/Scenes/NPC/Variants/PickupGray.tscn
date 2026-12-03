@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://3D/Scenes/NPC/npc_vehicle_1.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://2D (Legacy Gridlock)/Assets/Images/Sprites/Vehicles/pickup_gray.png" id="2"]
+
+[sub_resource type="BoxShape3D" id="Body"]
+size = Vector3(0.24761963, 0.17708588, 0.632569522)
+
+[node name="PickupGray" instance=ExtResource("1")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 0, 2.3, 0)
+front_offset = 1.067111
+sensor_width = 0.650000
+
+[node name="Sprite3D" parent="." index="0"]
+texture = ExtResource("2")
+
+[node name="CollisionShape3D" parent="." index="1"]
+shape = SubResource("Body")
