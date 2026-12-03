@@ -38,7 +38,7 @@
 [ext_resource type="Script" uid="uid://c2d13hjkcj57y" path="res://3D/Scripts/Mission/mission_manager.gd" id="24_os6ma"]
 [ext_resource type="Texture2D" uid="uid://e0hxmmayt2l8" path="res://3D/Assets/Images/Icons/Traffic/gas_pump.png" id="24_qvqqm"]
 [ext_resource type="PackedScene" uid="uid://bu4t2ainw4g20" path="res://3D/Scenes/HUD/minimap.tscn" id="26_0soa2"]
-[ext_resource type="MeshLibrary" uid="uid://l01qenpkc87f" path="res://3D/Assets/Models/meshlibrary/epoles.meshlib" id="32_7qnu0"]
+[ext_resource type="MeshLibrary" path="res://3D/Assets/Models/meshlibrary/epoles.meshlib" id="32_7qnu0"]
 [ext_resource type="AudioStream" uid="uid://n42vapvfnnwn" path="res://3D/Assets/Audio/refuel.mp3" id="34_0wcib"]
 [ext_resource type="AudioStream" uid="uid://bal8nthbv7ak0" path="res://3D/Assets/Audio/enforcer_whistle2.wav" id="37_6n616"]
 [ext_resource type="PackedScene" uid="uid://jcjgs5hooi5n" path="res://3D/Scenes/NPC/TrafficEnforcer.tscn" id="40_enforcer"]
@@ -973,6 +973,7 @@ engine_sound = ExtResource("3_0sj7o")
 gear_shift_up_sound = ExtResource("4_5g6g1")
 gear_shift_down_sound = ExtResource("5_kqcjb")
 horn_sound = ExtResource("6_kqcjb")
+horn_cooldown = 0.1
 collision_sound = ExtResource("4_ks30d")
 passenger_board_sound = ExtResource("5_re8j5")
 passenger_dropoff_sound = ExtResource("6_0wcib")
@@ -4577,10 +4578,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PauseMenu" parent="HUD" unique_id=104890076 node_paths=PackedStringArray("mission_failed_window", "results_window") instance=ExtResource("21_xlwa8")]
+grow_horizontal = 2
+grow_vertical = 2
 mission_failed_window = NodePath("../MissionFailed")
 results_window = NodePath("../LevelResults")
 
 [node name="EconomyHUD" parent="HUD" unique_id=1375781560 instance=ExtResource("41_economy")]
+anchors_preset = 5
 
 [node name="LevelResults" parent="HUD" unique_id=997478232 instance=ExtResource("42_results")]
 visible = false

@@ -40,8 +40,8 @@ offset_bottom = 40.0
 [node name="MapFrame" type="TextureRect" parent="." unique_id=2089665368]
 layout_mode = 1
 anchors_preset = -1
-anchor_right = 0.9590909
-anchor_bottom = 1.0
+anchor_right = 1.0045455
+anchor_bottom = 1.0454545
 offset_right = 1988.9998
 offset_bottom = 1979.9998
 scale = Vector2(0.1, 0.1)
