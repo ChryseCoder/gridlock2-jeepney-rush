@@ -8,6 +8,13 @@
 [ext_resource type="FontFile" uid="uid://ctrc8f8dqmfdq" path="res://3D/Assets/HUD/E1234-Regular.ttf" id="6_0mwkw"]
 [ext_resource type="Texture2D" uid="uid://ctipbhbr2ls0s" path="res://3D/Assets/HUD/watch.png" id="6_ho05o"]
 [ext_resource type="Texture2D" uid="uid://d1vojsohvhj77" path="res://3D/Assets/HUD/pointershaft1.png" id="6_u6iao"]
+[ext_resource type="FontFile" uid="uid://ch7wvufhip8tc" path="res://3D/Assets/HUD/TechnoRaceItalic-eZRWe.otf" id="9_kspxe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5btav"]
+font = ExtResource("9_kspxe")
+font_size = 20
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Hud" type="Control" unique_id=146529280]
 layout_mode = 3
@@ -162,17 +169,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="AreaNameLabel" type="Label" parent="."]
-visible = false
+[node name="AreaNameLabel" type="Label" parent="." unique_id=1539265705]
 layout_mode = 1
-anchor_right = 0.65
-offset_left = 24.0
-offset_top = 96.0
-offset_right = -24.0
-offset_bottom = 152.0
-mouse_filter = 2
+anchors_preset = -1
+anchor_left = 0.061631944
+anchor_top = 0.5648148
+anchor_right = 0.328125
+anchor_bottom = 0.65123445
 theme_override_colors/font_color = Color(0.95, 0.85, 0.65, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
+label_settings = SubResource("LabelSettings_5btav")
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
