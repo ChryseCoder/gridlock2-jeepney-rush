@@ -300,6 +300,7 @@ func release_passengers(destination: Node3D):
 	is_releasing_passengers = true
 
 	var index := 0
+	var time_bonus_awarded := false
 
 	while index < passengers.size():
 		var passenger_data = passengers[index]
@@ -331,11 +332,18 @@ func release_passengers(destination: Node3D):
 			passenger_count = passengers.size()
 			GameSession.award_fare()
 			if _dropoff_audio != null: _dropoff_audio.play_feature()
-# Award once, after this passenger leaves the onboard manifest.
-			var mission_timer = get_tree().get_first_node_in_group("MissionTimer")
-
-			if mission_timer:
-				mission_timer.award_passenger_dropoff()
+			# One bonus per unloading stop; fares remain per passenger.
+			if not time_bonus_awarded:
+				var mission_timer = get_tree().get_first_node_in_group("MissionTimer")
+				if mission_timer:
+					mission_timer.award_passenger_dropoff()
+				time_bonus_awarded = true
+			# Freeze only after the final required passenger leaves, with the
+			# final stop's bonus included. Walking/dialogue still gate results.
+			if passenger_data.get("is_mission_passenger", false):
+				var mission_manager = get_tree().get_first_node_in_group("MissionManager")
+				if mission_manager:
+					mission_manager.passenger_disembarked()
 
 			print("Passenger released! Remaining passengers: ", passenger_count)
 

@@ -51,6 +51,10 @@ func start_countdown(seconds: float) -> void:
 	running = true
 	_update_clock()
 
+func stop_countdown() -> void:
+	running = false
+	_update_clock()
+
 func _update_clock() -> void:
 	var total: int = ceili(time_left)
 	@warning_ignore("integer_division")

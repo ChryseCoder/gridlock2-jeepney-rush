@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://dwf13sw0fbave"]
 
+[ext_resource type="PackedScene" path="res://3D/Scenes/Environment/RiverBarriers.tscn" id="100_river_barriers"]
+
 [ext_resource type="PackedScene" uid="uid://dx27u6v8848ng" path="res://3D/Scenes/Player/Player.tscn" id="1_lxtvu"]
 [ext_resource type="PackedScene" uid="uid://dunjbjyfbqtqg" path="res://3D/Scenes/NPC/Direction.tscn" id="3_spb7i"]
 [ext_resource type="MeshLibrary" uid="uid://c8r3gs25typ3g" path="res://3D/Assets/Models/meshlibrary/city_builder.meshlib" id="4_3fjsm"]
@@ -4297,6 +4299,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 188.1688, 2.1, -257.14258)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.05309, 0, 100.11018)
 
 [node name="WorldBoundaries" type="Node3D" parent="." unique_id=1969791282]
+
+[node name="RiverBarriers" parent="WorldBoundaries" instance=ExtResource("100_river_barriers")]
 
 [node name="TrafficConesPermanent" type="GridMap" parent="WorldBoundaries" unique_id=736843044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
