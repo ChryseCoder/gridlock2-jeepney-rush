@@ -82,3 +82,19 @@ theme_override_constants/outline_size = 4
 label_settings = SubResource("LabelSettings_5btav")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="NorthIndicator" type="Label" parent="MapClip"]
+z_index = 3
+layout_mode = 0
+offset_left = 102.0
+offset_top = 7.0
+offset_right = 118.0
+offset_bottom = 29.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "N"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -13,6 +13,8 @@ extends Control
 @export var map_screen_offset: Vector2 = Vector2(0, 0)
 
 @export var follow_player_heading := false
+## Approximate time to complete 95% of a heading change. Smoothing is always active.
+@export_range(0.1, 2.0, 0.05) var rotation_response_seconds := 0.4
 
 @export_group("Map Markers")
 @export_range(0.0, 30.0, 1.0) var player_marker_padding: float = 8.0
@@ -74,23 +76,15 @@ func _ready():
 	map_clip.add_child(_marker_layer)
 
 	player_marker.z_index = 2
-	_set_rotation_mode(follow_player_heading)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("toggle_view_rotation") and not event.is_echo():
-		_set_rotation_mode(not follow_player_heading)
+	if event.is_action_pressed("toggle_minimap_rotation") and not event.is_echo():
+		follow_player_heading = not follow_player_heading
 		get_viewport().set_input_as_handled()
 
 
-func _set_rotation_mode(enabled: bool) -> void:
-	follow_player_heading = enabled
-	var camera := get_viewport().get_camera_3d()
-	if is_instance_valid(camera) and "follow_player_heading" in camera:
-		camera.follow_player_heading = enabled
-
-
-func _process(_delta):
+func _process(delta):
 	if not is_instance_valid(player) or map_top_left == null or map_bottom_right == null:
 		return
 
@@ -109,32 +103,16 @@ func _process(_delta):
 	map_content.scale = Vector2.ONE * zoom_level
 	var map_position = _world_to_map_position(player.global_position)
 
-	map_content.rotation = player.global_rotation.y if follow_player_heading else 0.0
+	var wanted_heading := player.global_rotation.y if follow_player_heading else 0.0
+	map_content.rotation = wrapf(lerp_angle(map_content.rotation, wanted_heading, 1.0 - exp(-3.0 * delta / rotation_response_seconds)), -PI, PI)
+	if absf(angle_difference(map_content.rotation, wanted_heading)) < 0.0001:
+		map_content.rotation = wanted_heading
 
 	# Follow the player until the map reaches an edge.
 	var center = map_clip.size / 2.0
 
-	if follow_player_heading:
-		_position_rotating_map(map_position, center)
-	else:
-		map_content.position = (
-			center
-			- map_position * zoom_level
-			+ map_screen_offset
-		)
-
-		# Prevent empty space from appearing beyond the map edges.
-		map_content.position.x = clampf(
-			map_content.position.x,
-			map_clip.size.x - map_texture.size.x * zoom_level,
-			0.0
-		)
-
-		map_content.position.y = clampf(
-			map_content.position.y,
-			map_clip.size.y - map_texture.size.y * zoom_level,
-			0.0
-		)
+	_position_rotating_map(map_position, center)
+	_update_north_indicator()
 
 	# Map texture and marker can have different parent transforms.
 	player_marker.pivot_offset = player_marker.size / 2.0
@@ -142,6 +120,15 @@ func _process(_delta):
 	_position_player_marker(map_position)
 
 	_update_map_markers()
+
+
+func _update_north_indicator() -> void:
+	var indicator := get_node_or_null("MapClip/NorthIndicator") as Label
+	if indicator == null:
+		return
+	var center := map_clip.size / 2.0
+	var radius := maxf(0.0, minf(center.x, center.y) - 18.0)
+	indicator.position = center + Vector2.UP.rotated(map_content.rotation) * radius - indicator.size / 2.0
 
 
 func _position_rotating_map(map_position: Vector2, center: Vector2) -> void:

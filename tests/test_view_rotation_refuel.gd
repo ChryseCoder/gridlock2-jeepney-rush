@@ -38,24 +38,39 @@ func run() -> void:
 	await process_frame
 	check(not camera.follow_player_heading and not map.follow_player_heading, "views default to their original fixed orientation")
 	await press_key(KEY_N)
-	check(not camera.follow_player_heading and not map.follow_player_heading, "N no longer changes either view")
+	check(camera.follow_player_heading and not map.follow_player_heading, "N toggles only the camera")
 	await press_key(KEY_M)
-	check(camera.follow_player_heading and map.follow_player_heading, "M toggles camera and minimap together")
+	check(camera.follow_player_heading and map.follow_player_heading, "M independently toggles the minimap")
 	paused = true
 	await press_key(KEY_N)
 	await press_key(KEY_M)
 	check(camera.follow_player_heading and map.follow_player_heading, "paused input does not toggle views")
 	paused = false
+	player.global_rotation = Vector3(0, PI/2, 0)
+	camera._physics_process(1.0/60)
+	map._process(1.0/60)
+	check(camera._heading>0 and camera._heading<PI/2 and map.map_content.rotation>0 and map.map_content.rotation<PI/2, "heading changes ease toward the target without snapping")
+	camera._heading = deg_to_rad(179)
+	map.map_content.rotation = deg_to_rad(179)
+	player.global_rotation.y = deg_to_rad(-179)
+	camera._physics_process(1.0/60)
+	map._process(1.0/60)
+	check(angle_difference(deg_to_rad(179), camera._heading)>0 and angle_difference(deg_to_rad(179), map.map_content.rotation)>0, "both views take the short turn across the angle seam")
 	var stations: Array = get_nodes_in_group("RefuelingAreas")
 	for angle in [0.0, PI/4, PI/2, PI, -PI/2]:
 		player.global_rotation = Vector3(0, angle, 0)
-		camera._physics_process(1.0/60)
+		for step in 120:
+			camera._physics_process(1.0/60)
+			map._process(1.0/60)
 		var forward := Vector3(-sin(angle), 0, -cos(angle))
 		check(camera.global_basis.y.normalized().dot(forward) > .999, "camera screen-up follows player heading")
 		for world_point in [Vector3.ZERO, Vector3(-440,2.3,-440), Vector3(440,2.3,440), Vector3(-440,2.3,440)]:
 			player.global_position = world_point
 			map._process(0.0)
 			check(is_zero_approx(map.player_marker.rotation), "rotating player arrow remains upright")
+			var north: Label = map.get_node("MapClip/NorthIndicator")
+			var north_vector: Vector2 = north.position+north.size/2-map.map_clip.size/2
+			check(north_vector.normalized().dot(Vector2.UP.rotated(map.map_content.rotation))>.999 and is_zero_approx(north.rotation), "north indicator tracks geographic north and keeps its letter upright")
 			if world_point == Vector3.ZERO:
 				var origin: Vector2 = map._position_in_control(map._world_to_map_position(world_point), map.map_clip)
 				var ahead: Vector2 = map._position_in_control(map._world_to_map_position(world_point + forward*10), map.map_clip)
@@ -82,9 +97,16 @@ func run() -> void:
 	stations[0].monitoring = false
 	map._process(0.0)
 	check(map._refuel_markers.size()==stations.size()-1, "inactive station markers are removed")
+	await press_key(KEY_N)
+	check(not camera.follow_player_heading and map.follow_player_heading, "N can restore fixed camera while minimap keeps rotating")
 	await press_key(KEY_M)
+	var previous_heading: float = map.map_content.rotation
 	camera._physics_process(1.0/60)
-	map._process(0.0)
+	map._process(1.0/60)
+	check(absf(map.map_content.rotation)>0 and absf(map.map_content.rotation)<absf(previous_heading), "returning to north-up eases rather than snaps")
+	for step in 120:
+		camera._physics_process(1.0/60)
+		map._process(1.0/60)
 	check(not camera.follow_player_heading and not map.follow_player_heading and camera.global_basis.is_equal_approx(camera._fixed_basis) and is_zero_approx(map.map_content.rotation), "second keypress restores both authored fixed orientations")
 	check(is_equal_approx(map.player_marker.rotation, -player.global_rotation.y), "fixed map restores heading arrow rotation")
 	level.free()
