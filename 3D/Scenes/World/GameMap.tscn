@@ -40,12 +40,14 @@
 [ext_resource type="PackedScene" uid="uid://bu4t2ainw4g20" path="res://3D/Scenes/HUD/minimap.tscn" id="26_0soa2"]
 [ext_resource type="MeshLibrary" path="res://3D/Assets/Models/meshlibrary/epoles.meshlib" id="32_7qnu0"]
 [ext_resource type="AudioStream" uid="uid://n42vapvfnnwn" path="res://3D/Assets/Audio/refuel.mp3" id="34_0wcib"]
-[ext_resource type="AudioStream" uid="uid://bal8nthbv7ak0" path="res://3D/Assets/Audio/enforcer_whistle2.wav" id="37_6n616"]
+[ext_resource type="AudioStream" uid="uid://dycvify17nbj5" path="res://3D/Assets/Audio/enforcer_whistle2.wav" id="37_6n616"]
 [ext_resource type="PackedScene" uid="uid://jcjgs5hooi5n" path="res://3D/Scenes/NPC/TrafficEnforcer.tscn" id="40_enforcer"]
 [ext_resource type="PackedScene" uid="uid://cr57ol4ip7dj5" path="res://3D/Scenes/HUD/EconomyHUD.tscn" id="41_economy"]
 [ext_resource type="PackedScene" path="res://3D/Scenes/Menu/LevelResults.tscn" id="42_results"]
 [ext_resource type="Script" uid="uid://bpcdvltnihtuu" path="res://3D/Scripts/NPC/sidewalk_population.gd" id="43_pedestrians"]
 [ext_resource type="Script" uid="uid://dvqjo21guetpo" path="res://3D/Scripts/Campaign/chapter_setup.gd" id="44_campaign"]
+[ext_resource type="AudioStream" uid="uid://buigy6ka5v8yw" path="res://3D/Assets/Audio/mission_passed.mp3" id="47_iha16"]
+[ext_resource type="AudioStream" uid="uid://ce3e6hyc22tkd" path="res://3D/Assets/Audio/mission_failed.mp3" id="48_ftg16"]
 [ext_resource type="PackedScene" path="res://3D/Scenes/Environment/RiverBarriers.tscn" id="100_river_barriers"]
 [ext_resource type="Script" uid="uid://ds8rvdvfpjy2" path="res://3D/Scripts/HUD/area_name_display.gd" id="101_area_display"]
 [ext_resource type="Script" uid="uid://wulvn5ri6ft3" path="res://3D/Scripts/HUD/area_name_zone.gd" id="102_area_zone"]
@@ -4630,6 +4632,8 @@ metadata/_edit_lock_ = true
 [node name="MissionManager" type="Node3D" parent="." unique_id=1830415221 node_paths=PackedStringArray("mission_failed_window", "results_window") groups=["MissionManager"]]
 process_mode = 3
 script = ExtResource("24_os6ma")
+completion_sound = ExtResource("47_iha16")
+failure_sound = ExtResource("48_ftg16")
 mission_failed_window = NodePath("../HUD/MissionFailed")
 results_window = NodePath("../HUD/LevelResults")
 
