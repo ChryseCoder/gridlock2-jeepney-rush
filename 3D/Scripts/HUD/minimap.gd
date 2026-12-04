@@ -12,15 +12,20 @@ extends Control
 @export_range(1.0, 5.0, 0.1) var zoom_level: float = 2.0
 @export var map_screen_offset: Vector2 = Vector2(0, 0)
 
+@export var follow_player_heading := false
+
 @export_group("Map Markers")
 @export_range(0.0, 30.0, 1.0) var player_marker_padding: float = 8.0
 @export_range(1.0, 200.0, 1.0) var passenger_detection_radius: float = 40.0
 @export var destination_marker_color: Color = Color("fb4140ff")
 @export var passenger_marker_color: Color = Color("7bf45aff")
 
+@export var refuel_marker_color: Color = Color("ff991fff")
+
 var _marker_layer: Control
 var _destination_markers: Dictionary = {}
 var _passenger_markers: Dictionary = {}
+var _refuel_markers: Dictionary = {}
 
 
 # Draw in a separate, unscaled layer so markers keep their size when zooming.
@@ -69,6 +74,20 @@ func _ready():
 	map_clip.add_child(_marker_layer)
 
 	player_marker.z_index = 2
+	_set_rotation_mode(follow_player_heading)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("toggle_view_rotation") and not event.is_echo():
+		_set_rotation_mode(not follow_player_heading)
+		get_viewport().set_input_as_handled()
+
+
+func _set_rotation_mode(enabled: bool) -> void:
+	follow_player_heading = enabled
+	var camera := get_viewport().get_camera_3d()
+	if is_instance_valid(camera) and "follow_player_heading" in camera:
+		camera.follow_player_heading = enabled
 
 
 func _process(_delta):
@@ -90,34 +109,51 @@ func _process(_delta):
 	map_content.scale = Vector2.ONE * zoom_level
 	var map_position = _world_to_map_position(player.global_position)
 
+	map_content.rotation = player.global_rotation.y if follow_player_heading else 0.0
+
 	# Follow the player until the map reaches an edge.
 	var center = map_clip.size / 2.0
 
-	map_content.position = (
-		center
-		- map_position * zoom_level
-		+ map_screen_offset
-	)
+	if follow_player_heading:
+		_position_rotating_map(map_position, center)
+	else:
+		map_content.position = (
+			center
+			- map_position * zoom_level
+			+ map_screen_offset
+		)
 
-	# Prevent empty space from appearing beyond the map edges.
-	map_content.position.x = clampf(
-		map_content.position.x,
-		map_clip.size.x - map_texture.size.x * zoom_level,
-		0.0
-	)
+		# Prevent empty space from appearing beyond the map edges.
+		map_content.position.x = clampf(
+			map_content.position.x,
+			map_clip.size.x - map_texture.size.x * zoom_level,
+			0.0
+		)
 
-	map_content.position.y = clampf(
-		map_content.position.y,
-		map_clip.size.y - map_texture.size.y * zoom_level,
-		0.0
-	)
+		map_content.position.y = clampf(
+			map_content.position.y,
+			map_clip.size.y - map_texture.size.y * zoom_level,
+			0.0
+		)
 
 	# Map texture and marker can have different parent transforms.
 	player_marker.pivot_offset = player_marker.size / 2.0
-	player_marker.rotation = -player.global_rotation.y
+	player_marker.rotation = -player.global_rotation.y + map_content.rotation
 	_position_player_marker(map_position)
 
 	_update_map_markers()
+
+
+func _position_rotating_map(map_position: Vector2, center: Vector2) -> void:
+	# Bound the inverse-rotated viewport, so rotation never exposes map corners.
+	var angle := map_content.rotation
+	var half_view := Vector2(
+		absf(cos(angle)) * center.x + absf(sin(angle)) * center.y,
+		absf(sin(angle)) * center.x + absf(cos(angle)) * center.y
+	) / zoom_level
+	var wanted := map_texture.position + map_position - map_screen_offset.rotated(-angle) / zoom_level
+	var map_center := wanted.clamp(map_texture.position + half_view, map_texture.position + map_texture.size - half_view)
+	map_content.position = center - map_center.rotated(angle) * zoom_level
 
 
 func _position_player_marker(map_position: Vector2) -> void:
@@ -167,7 +203,7 @@ func _update_map_markers() -> void:
 				destination.global_position
 			)
 
-	_sync_markers(destination_positions, _destination_markers, true)
+	_sync_markers(destination_positions, _destination_markers, true, destination_marker_color)
 
 	var passenger_positions: Dictionary = {}
 	var player_position := Vector2(
@@ -189,13 +225,20 @@ func _update_map_markers() -> void:
 				passenger.global_position
 			)
 
-	_sync_markers(passenger_positions, _passenger_markers, false)
+	_sync_markers(passenger_positions, _passenger_markers, false, passenger_marker_color)
+
+	var refuel_positions: Dictionary = {}
+	for station in get_tree().get_nodes_in_group("RefuelingAreas"):
+		if station.is_inside_tree() and not station.is_queued_for_deletion() and station.monitoring:
+			refuel_positions[station.get_instance_id()] = station.global_position
+	_sync_markers(refuel_positions, _refuel_markers, true, refuel_marker_color)
 
 
 func _sync_markers(
 	positions: Dictionary,
 	markers: Dictionary,
-	destinations: bool
+	destinations: bool,
+	color: Color
 ) -> void:
 	for id in markers.keys():
 		if not positions.has(id):
@@ -219,11 +262,7 @@ func _sync_markers(
 			_marker_layer
 		)
 
-		marker.marker_color = (
-			destination_marker_color
-			if destinations
-			else passenger_marker_color
-		)
+		marker.marker_color = color
 		marker.edge_direction = Vector2.ZERO
 
 		if destinations:

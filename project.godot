@@ -89,6 +89,11 @@ horn={
 ]
 }
 
+toggle_view_rotation={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":77)]
+}
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
