@@ -27,3 +27,23 @@ Change common typography, colors, padding, button states, and slider textures in
 Actual Godot renders of all six screen states (including chapter and campaign results separately) were captured using the OpenGL Compatibility renderer with Mesa software rendering on an isolated virtual display. Capture statistics are sample data, not saved player data. This checks appearance, not target GPU performance. Some headless shutdowns report ObjectDB leak warnings; these checks do not establish their cause.
 
 Manual release checks: test mouse and keyboard navigation, fullscreen on the target display, extreme statistic totals/long chapter titles, the peso glyph, and the exported build's audio. The tested layouts target 1152×648 or larger; small/mobile layouts are not part of this revision.
+
+## Follow-up: in-game HUD consistency and modal draw order
+
+- `3D/Scenes/HUD/minimap.tscn` now uses the shared theme. Its area-name LabelSettings uses Kenney Future at 16 px, keeping the title centered eight pixels above the map. North inherits the Kenney body font.
+- `3D/Scenes/HUD/EconomyHUD.tscn` uses the same grey Kenney panel texture and menu typography, with blue cash text and dark small text. The panel remains 360 logical pixels wide, centered eight pixels from the top; normal height is about 72 px. Its padding is deliberately smaller than menu panels. Temporary notices/refuel text wrap to at most two displayed lines. Existing balance, objective, refuel, and notice node paths and logic remain unchanged.
+- Results and failure roots now use absolute `z_index = 100` within the HUD canvas. Their backdrops therefore draw above the minimap's raised marker items (z 0–3). Pause retains its CanvasLayer 200, above HUD and passenger dialogue. Minimap content remains visible beneath dim overlays; markers no longer draw brightly over them. No minimap markers are disabled or deleted during a pause.
+- `tests/test_hud_theme_layers.gd`: 27 checks pass, covering the real player, destination, passenger, and station marker classes plus North/area title, modal draw ordering, the Kenney font/panel, and compact top-center HUD sizing at three logical resolutions with and without a notice.
+- Existing `test_pause_layout_poles.gd` passes 25 checks; `test_area_names.gd` passes 23 checks, including centered titles and Chapter 3's persisted ten disabled routes. Total for this follow-up: **75 passing checks**.
+
+Rendered captures were inspected with a UI-only fixture containing actual minimap/HUD/menu scenes over the existing menu photograph, using Mesa OpenGL on an isolated display. These verify font appearance, economy footprint, and marker dimming/occlusion; they are not screenshots of a live driving session. No campaign/economy calculations were changed.
+
+## Shared controls and minimap help
+
+`main_menu.tscn` and `pause_menu.tscn` have a small **?** button at the upper-right corner. Both instance `3D/Scenes/Menu/HelpWindow.tscn`, driven by `3D/Scripts/Menu/help_window.gd`.
+
+The shared guide uses the Kenney theme. It lists all ten keyboard input actions from the current Input Map (including S for brake/reverse, Q/E shifts, H horn, N camera and M minimap orientation). Its legend shows the actual white player-arrow texture, green passenger dot, red onboard-destination diamond, orange refueling diamond, and North indicator. In a level it reads the minimap's configured marker colors. Distant destination/station edge arrows and fully stopped refueling are explained.
+
+Close help using **Done** or **Escape**. Help uses CanvasLayer 300, above the pause layer. It blocks underlying menu buttons and restores their previous enabled states and focus to the launcher afterward. It never changes `SceneTree.paused`: main-menu help remains unpaused; pause-menu help keeps gameplay paused. Escape is consumed in `_input` before the pause menu handles it, and key repeats are ignored. A later separate Escape press resumes normally. Closing/hiding pause clears its help layer; a newly displayed results/failure window takes priority without unpausing gameplay. Settings, tutorial transitions, and end screens cannot open overlapping help. Existing AudioSettings button sounds are reused.
+
+`tests/test_menu_help.gd`: **26 passing checks**, including independent main/pause behavior, modal layout at three resolutions, current legend colors, Escape/repeat handling, focus, button availability, click sounds while paused, repeated opening, and results priority. Existing menu layout, startup audio, HUD draw-order, and pause-layout checks also pass. Rendered main-menu and pause help windows were inspected using the isolated Mesa display.

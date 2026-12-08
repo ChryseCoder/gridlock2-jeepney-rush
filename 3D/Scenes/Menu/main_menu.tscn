@@ -9,6 +9,8 @@
 
 [ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Extra/Default/icon_play_light.png" id="icon_PlayButton"]
 
+[ext_resource type="PackedScene" path="res://3D/Scenes/Menu/HelpWindow.tscn" id="help"]
+
 [node name="MainMenu" type="Control" unique_id=1259385397]
 anchors_preset = 15
 anchor_right = 1.0
@@ -197,3 +199,21 @@ text = "Done"
 [connection signal="value_changed" from="SettingsPanel/VBoxContainer/MusicVolume" to="." method="_on_music_volume_value_changed"]
 [connection signal="value_changed" from="SettingsPanel/VBoxContainer/SFXVolume" to="." method="_on_sfx_volume_value_changed"]
 [connection signal="pressed" from="SettingsPanel/VBoxContainer/CloseSetting" to="." method="_on_close_setting_pressed"]
+
+[node name="HelpButton" type="Button" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -68.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 24
+text = "?"
+tooltip_text = "Controls and minimap guide"
+
+[node name="HelpWindow" parent="." instance=ExtResource("help")]
+
+[connection signal="pressed" from="HelpButton" to="." method="_on_help_button_pressed"]

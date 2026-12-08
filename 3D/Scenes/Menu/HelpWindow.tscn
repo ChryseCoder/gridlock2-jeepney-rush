@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3D/Scripts/Menu/help_window.gd" id="script"]
+[ext_resource type="Theme" path="res://3D/Resources/UI/kenney_menu_theme.tres" id="theme"]
+
+[node name="HelpWindow" type="Control"]
+visible = false
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="HelpLayer" type="CanvasLayer" parent="."]
+layer = 300
+visible = false
+
+[node name="Backdrop" type="ColorRect" parent="HelpLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.025, 0.05, 0.9)
+
+[node name="Center" type="CenterContainer" parent="HelpLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="HelpLayer/Center"]
+custom_minimum_size = Vector2(840, 0)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("theme")
+
+[node name="Column" type="VBoxContainer" parent="HelpLayer/Center/Panel"]
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="HelpLayer/Center/Panel/Column"]
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 26
+text = "DRIVER'S GUIDE"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HelpLayer/Center/Panel/Column"]
+theme_override_font_sizes/font_size = 16
+text = "Know your controls. Find your next stop."
+horizontal_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="HelpLayer/Center/Panel/Column"]
+custom_minimum_size = Vector2(0, 300)
+horizontal_scroll_mode = 0
+
+[node name="Columns" type="HBoxContainer" parent="HelpLayer/Center/Panel/Column/Scroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 26
+
+[node name="Controls" type="VBoxContainer" parent="HelpLayer/Center/Panel/Column/Scroll/Columns"]
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="HelpLayer/Center/Panel/Column/Scroll/Columns/Controls"]
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 18
+text = "KEYBOARD"
+
+[node name="Keys" type="GridContainer" parent="HelpLayer/Center/Panel/Column/Scroll/Columns/Controls"]
+columns = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 5
+
+[node name="Legend" type="VBoxContainer" parent="HelpLayer/Center/Panel/Column/Scroll/Columns"]
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="HelpLayer/Center/Panel/Column/Scroll/Columns/Legend"]
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 18
+text = "MINIMAP"
+
+[node name="Items" type="VBoxContainer" parent="HelpLayer/Center/Panel/Column/Scroll/Columns/Legend"]
+theme_override_constants/separation = 7
+
+[node name="Note" type="Label" parent="HelpLayer/Center/Panel/Column/Scroll/Columns/Legend"]
+theme_override_font_sizes/font_size = 14
+text = "Edge arrows point to distant stops.\nStop fully inside orange areas to refuel.\nStop near passengers to board them."
+
+[node name="Hint" type="Label" parent="HelpLayer/Center/Panel/Column"]
+theme_override_font_sizes/font_size = 14
+text = "Close with Done or Escape. Pause-menu help keeps the game paused."
+horizontal_alignment = 1
+
+[node name="Close" type="Button" parent="HelpLayer/Center/Panel/Column"]
+custom_minimum_size = Vector2(180, 48)
+size_flags_horizontal = 4
+text = "Done"

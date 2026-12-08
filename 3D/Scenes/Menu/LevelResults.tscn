@@ -4,6 +4,8 @@
 [ext_resource type="Theme" path="res://3D/Resources/UI/kenney_menu_theme.tres" id="theme"]
 
 [node name="LevelResults" type="Control"]
+z_index = 100
+z_as_relative = false
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15

@@ -2,14 +2,20 @@
 
 [ext_resource type="Script" uid="uid://ds03e7kxoacxs" path="res://3D/Scripts/HUD/economy_hud.gd" id="1"]
 
-[sub_resource type="StyleBoxFlat" id="Panel"]
-bg_color = Color(0.035, 0.065, 0.1, 0.94)
-border_width_left = 4
-border_color = Color(0.95, 0.74, 0.2, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[ext_resource type="Theme" path="res://3D/Resources/UI/kenney_menu_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Grey/Default/button_rectangle_depth_flat.png" id="panel_texture"]
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+texture = ExtResource("panel_texture")
+modulate_color = Color(1, 1, 1, 0.93)
+texture_margin_left = 8.0
+texture_margin_right = 8.0
+texture_margin_top = 8.0
+texture_margin_bottom = 8.0
+content_margin_left = 0.0
+content_margin_right = 0.0
+content_margin_top = 0.0
+content_margin_bottom = 0.0
 
 [node name="EconomyHUD" type="PanelContainer" unique_id=1204661506]
 anchors_preset = 10
@@ -21,6 +27,7 @@ offset_right = 180.0
 offset_bottom = 74.0
 grow_horizontal = 2
 mouse_filter = 2
+theme = ExtResource("theme")
 theme_override_styles/panel = SubResource("Panel")
 script = ExtResource("1")
 
@@ -37,31 +44,36 @@ theme_override_constants/separation = 2
 
 [node name="Balance" type="Label" parent="Margin/Column" unique_id=898942021]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.82, 0.3, 1)
+theme_override_colors/font_color = Color(0.04, 0.36, 0.51, 1)
 theme_override_font_sizes/font_size = 18
 text = "CASH  ₱100.00"
 
 [node name="Ledger" type="Label" parent="Margin/Column" unique_id=1246772090]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.9, 0.94, 1, 1)
-theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+max_lines_visible = 2
+theme_override_colors/font_color = Color(0.1, 0.16, 0.23, 1)
+theme_override_font_sizes/font_size = 12
 text = "Fines due  ₱0.00    •    Violations  0"
 
 [node name="Objectives" type="Label" parent="Margin/Column" unique_id=1198475042]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.8, 0.87, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.25, 0.32, 0.4, 1)
+theme_override_font_sizes/font_size = 12
 text = "Passengers left: 2"
 
 [node name="FuelStatus" type="Label" parent="Margin/Column" unique_id=749767558]
+autowrap_mode = 2
+max_lines_visible = 2
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(0.5, 0.9, 0.75, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.04, 0.4, 0.25, 1)
+theme_override_font_sizes/font_size = 12
 
 [node name="Notice" type="Label" parent="Margin/Column" unique_id=210073431]
 visible = false
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.66, 0.35, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.64, 0.12, 0.15, 1)
+theme_override_font_sizes/font_size = 12
 autowrap_mode = 2
+max_lines_visible = 2

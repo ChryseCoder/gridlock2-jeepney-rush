@@ -32,13 +32,14 @@ func _ready():
 
 func _sync_settings_backdrop() -> void:
 	$SettingsBackdrop.visible = settings_panel.visible
+	$HelpButton.disabled = settings_panel.visible
 	for button in $VBoxContainer.get_children():
 		if button is BaseButton:
 			button.disabled = settings_panel.visible
 
 
 func _on_play_button_pressed():
-	if _starting_game:
+	if _starting_game or $HelpWindow.visible:
 		return
 	_starting_game = true
 	DialogueManager.cancel_dialogue()
@@ -72,6 +73,8 @@ func _enter_game() -> void:
 
 
 func _on_settings_button_pressed():
+	if $HelpWindow.visible:
+		return
 	_sync_volume_sliders()
 	settings_panel.show()
 	settings_panel.get_node("VBoxContainer/MasterVolume").grab_focus()
@@ -99,3 +102,9 @@ func _on_music_volume_value_changed(value):
 
 func _on_sfx_volume_value_changed(value):
 	AudioSettings.set_volume(&"SFX", value)
+
+
+func _on_help_button_pressed() -> void:
+	if _starting_game or settings_panel.visible:
+		return
+	$HelpWindow.open_help($HelpButton, [$HelpButton, $VBoxContainer/PlayButton, $VBoxContainer/SettingsButton, $VBoxContainer/ExitButton])
