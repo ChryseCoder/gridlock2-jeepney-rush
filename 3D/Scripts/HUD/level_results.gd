@@ -4,6 +4,7 @@ extends Control
 @onready var stats: GridContainer = $Center/Panel/Margin/Column/Stats
 @onready var penalty: Label = $Center/Panel/Margin/Column/Penalty
 @onready var next_button: Button = $Center/Panel/Margin/Column/Actions/Next
+@onready var menu_button: Button = $Center/Panel/Margin/Column/Actions/Menu
 var _next_level: String
 var _campaign_final := false
 
@@ -29,6 +30,8 @@ func show_results(results: Dictionary, next_level: String) -> void:
 	else:
 		penalty.text = "All fines settled. Violation points carry into the next level."
 	next_button.text = "Next level" if not _next_level.is_empty() else "Drive again"
+	menu_button.visible = not _campaign_final
+	next_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER if _campaign_final else Control.SIZE_EXPAND_FILL
 	if _campaign_final:
 		next_button.text = "Main menu"
 		penalty.text = "Fines paid: %s | Fuel-penalty shortfalls: %s\nRemaining cash: %s. Thank you for driving." % [GameSession.money(results.paid_fines), GameSession.money(results.unpaid_fines), GameSession.money(results.cash)]

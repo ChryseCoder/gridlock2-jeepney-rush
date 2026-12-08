@@ -178,6 +178,7 @@ autowrap_mode = 2
 [node name="Actions" type="HBoxContainer" parent="Center/Panel/Margin/Column"]
 layout_mode = 2
 theme_override_constants/separation = 14
+alignment = 1
 
 [node name="Next" type="Button" parent="Center/Panel/Margin/Column/Actions"]
 layout_mode = 2
