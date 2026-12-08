@@ -19,13 +19,22 @@ var _menu_music: AudioStreamPlayer
 
 
 func _ready():
+	settings_panel.visibility_changed.connect(_sync_settings_backdrop)
 	settings_panel.hide()
+	_sync_settings_backdrop()
 	_sync_volume_sliders()
 	AudioSettings.configure_click(button_click_sound)
 	_menu_music = FeatureSound.create_for(self, menu_music, &"Music", true)
 	if _menu_music != null:
 		_menu_music.volume_db = music_volume_db
 		_menu_music.play_feature()
+
+
+func _sync_settings_backdrop() -> void:
+	$SettingsBackdrop.visible = settings_panel.visible
+	for button in $VBoxContainer.get_children():
+		if button is BaseButton:
+			button.disabled = settings_panel.visible
 
 
 func _on_play_button_pressed():
@@ -65,10 +74,12 @@ func _enter_game() -> void:
 func _on_settings_button_pressed():
 	_sync_volume_sliders()
 	settings_panel.show()
+	settings_panel.get_node("VBoxContainer/MasterVolume").grab_focus()
 
 
 func _on_close_setting_pressed():
 	settings_panel.hide()
+	$VBoxContainer/SettingsButton.grab_focus()
 
 
 func _on_exit_button_pressed():

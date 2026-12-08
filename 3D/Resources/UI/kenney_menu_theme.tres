@@ -1,0 +1,130 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://3D/Assets/Images/Icons/kenney_ui-pack/Font/Kenney Future Narrow.ttf" id="body"]
+[ext_resource type="FontFile" path="res://3D/Assets/Images/Icons/kenney_ui-pack/Font/Kenney Future.ttf" id="heading"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Blue/Default/button_rectangle_depth_flat.png" id="blue"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Blue/Default/button_rectangle_flat.png" id="pressed"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Yellow/Default/button_rectangle_depth_flat.png" id="yellow"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Grey/Default/button_rectangle_depth_flat.png" id="grey"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Red/Default/button_rectangle_depth_flat.png" id="red"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Grey/Default/slide_horizontal_grey.png" id="track"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Blue/Default/slide_horizontal_color.png" id="fill"]
+[ext_resource type="Texture2D" path="res://3D/Assets/Images/Icons/kenney_ui-pack/PNG/Blue/Default/slide_hangle.png" id="grab"]
+
+[sub_resource type="StyleBoxTexture" id="blue"]
+texture = ExtResource("blue")
+texture_margin_left = 8.0
+content_margin_left = 16.0
+texture_margin_right = 8.0
+content_margin_right = 16.0
+texture_margin_top = 8.0
+content_margin_top = 12.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("pressed")
+texture_margin_left = 8.0
+content_margin_left = 16.0
+texture_margin_right = 8.0
+content_margin_right = 16.0
+texture_margin_top = 8.0
+content_margin_top = 12.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="yellow"]
+texture = ExtResource("yellow")
+texture_margin_left = 8.0
+content_margin_left = 16.0
+texture_margin_right = 8.0
+content_margin_right = 16.0
+texture_margin_top = 8.0
+content_margin_top = 12.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="grey"]
+texture = ExtResource("grey")
+texture_margin_left = 8.0
+content_margin_left = 28.0
+texture_margin_right = 8.0
+content_margin_right = 28.0
+texture_margin_top = 8.0
+content_margin_top = 28.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 28.0
+
+[sub_resource type="StyleBoxTexture" id="red"]
+texture = ExtResource("red")
+texture_margin_left = 8.0
+content_margin_left = 16.0
+texture_margin_right = 8.0
+content_margin_right = 16.0
+texture_margin_top = 8.0
+content_margin_top = 12.0
+texture_margin_bottom = 8.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="track"]
+texture = ExtResource("track")
+texture_margin_left = 16.0
+content_margin_left = 0.0
+texture_margin_right = 16.0
+content_margin_right = 0.0
+texture_margin_top = 0.0
+content_margin_top = 8.0
+texture_margin_bottom = 0.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="fill"]
+texture = ExtResource("fill")
+texture_margin_left = 16.0
+content_margin_left = 0.0
+texture_margin_right = 16.0
+content_margin_right = 0.0
+texture_margin_top = 0.0
+content_margin_top = 8.0
+texture_margin_bottom = 0.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.69, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[resource]
+default_font = ExtResource("body")
+default_font_size = 20
+Label/colors/font_color = Color(0.1, 0.16, 0.23, 1)
+Heading/base_type = &"Label"
+Heading/fonts/font = ExtResource("heading")
+Heading/font_sizes/font_size = 30
+Heading/colors/font_color = Color(0.04, 0.36, 0.51, 1)
+PanelContainer/styles/panel = SubResource("grey")
+Button/styles/normal = SubResource("blue")
+Button/styles/hover = SubResource("yellow")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/disabled = SubResource("grey")
+Button/styles/focus = SubResource("focus")
+Button/colors/icon_hover_color = Color(0.1, 0.16, 0.23, 1)
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(0.1, 0.16, 0.23, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(0.1, 0.16, 0.23, 1)
+DangerButton/base_type = &"Button"
+DangerButton/styles/normal = SubResource("red")
+VBoxContainer/constants/separation = 12
+HBoxContainer/constants/separation = 14
+HSlider/styles/slider = SubResource("track")
+HSlider/styles/grabber_area = SubResource("fill")
+HSlider/styles/grabber_area_highlight = SubResource("fill")
+HSlider/icons/grabber = ExtResource("grab")
+HSlider/icons/grabber_highlight = ExtResource("grab")
