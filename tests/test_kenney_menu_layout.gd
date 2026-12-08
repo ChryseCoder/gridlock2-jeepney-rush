@@ -8,7 +8,7 @@ func check(ok: bool, message: String):
 		failures += 1
 		push_error(message)
 func frames():
-	for i in 4: await process_frame
+	await create_timer(0.24).timeout
 func run():
 	var theme = load("res://3D/Resources/UI/kenney_menu_theme.tres")
 	var menu = load("res://3D/Scenes/Menu/main_menu.tscn").instantiate()
@@ -32,13 +32,13 @@ func run():
 			check(rect.position.x>=0 and rect.position.y>=0 and rect.end.x<=size.x+1 and rect.end.y<=size.y+1, "main menu/settings panel fits viewport")
 		var slider: HSlider = menu.get_node("SettingsPanel/VBoxContainer/MusicVolume")
 		check(slider.get_theme_stylebox("slider").get_minimum_size().y>=8, "slider track has visible height")
-		menu._on_close_setting_pressed()
+		await menu._on_close_setting_pressed()
 		check(not menu.settings_panel.visible and not menu.get_node("SettingsBackdrop").visible and not menu.get_node("VBoxContainer/PlayButton").disabled, "closing settings removes backdrop")
 		pause_ui.pause_game(); await frames()
 		var panel: Control = pause_ui.get_node("PauseLayer/PanelContainer")
 		check(paused and pause_ui.get_node("PauseLayer").visible and panel.theme==theme, "pause overlay and themed panel remain operational")
 		check(panel.get_global_rect().get_center().distance_to(Vector2(size)/2)<1, "pause panel is centered: %s requested %s actual viewport %s" % [panel.get_global_rect(),size,root.get_visible_rect()])
-		pause_ui.resume_game()
+		await pause_ui.resume_game()
 		failure_ui.show(); await frames()
 		check(failure_ui.get_node("Panel").get_global_rect().get_center().distance_to(Vector2(size)/2)<1, "failure panel is centered: %s viewport %s" % [failure_ui.get_node("Panel").get_global_rect(),root.get_visible_rect()])
 		failure_ui.hide()

@@ -1,5 +1,7 @@
 extends Control
 ## A menu-only modal. Never changes SceneTree.paused or owns gameplay state.
+const Motion = preload("res://3D/Scripts/UI/popup_motion.gd")
+var _closing := false
 const Marker = preload("res://3D/Scripts/HUD/minimap.gd").MapMarker
 const CONTROLS := [
 	[&"accelerate", "Accelerate"], [&"brake", "Brake / reverse"],
@@ -34,12 +36,20 @@ func open_help(launcher: BaseButton, buttons: Array) -> void:
 	_fill_legend()
 	$HelpLayer/Center/Panel/Column/Scroll.scroll_vertical = 0
 	show()
+	Motion.reveal($HelpLayer/Center/Panel)
+	Motion.reveal($HelpLayer/Backdrop)
 	close_button.grab_focus()
 
 func close_help() -> void:
-	if not visible:
+	if not visible or _closing:
 		return
+	_closing = true
+	close_button.disabled = true
+	Motion.dismiss($HelpLayer/Backdrop)
+	await Motion.dismiss($HelpLayer/Center/Panel)
 	hide()
+	_closing = false
+	close_button.disabled = false
 	for button in _blocked:
 		if is_instance_valid(button):
 			button.disabled = _blocked[button]

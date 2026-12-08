@@ -107,3 +107,14 @@ func _configure_chapter_traffic() -> void:
 		entrance.spawn_interval = local_traffic_interval
 		entrance.require_hidden_exit = true
 		locals.add_child(entrance)
+
+
+func prepare_for_reveal() -> void:
+	# Initialize the first visible frame without advancing gameplay or the clock.
+	var camera := get_node("Camera3D")
+	var player := get_node("Player")
+	camera.global_position = Vector3(player.global_position.x, camera.height, player.global_position.z)
+	camera.reset_physics_interpolation()
+	get_node("HUD/Minimap")._process(0.0)
+	get_node("HUD/Hud")._process(0.0)
+	get_node("HUD/EconomyHUD")._process(0.0)

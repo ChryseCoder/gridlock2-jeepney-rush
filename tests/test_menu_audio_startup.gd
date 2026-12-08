@@ -24,6 +24,7 @@ func _run_checks() -> void:
 	$VBoxContainer/SettingsButton.pressed.emit()
 	_check(settings_panel.visible, "Settings opens before Play has ever been pressed")
 	$SettingsPanel/VBoxContainer/CloseSetting.pressed.emit()
+	await get_tree().create_timer(0.24).timeout
 	_check(not settings_panel.visible, "Settings closes normally")
 	AudioSettings._bind_existing_buttons()
 	AudioSettings._bind_existing_buttons()

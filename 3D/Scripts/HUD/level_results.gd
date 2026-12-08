@@ -1,4 +1,5 @@
 extends Control
+const Motion = preload("res://3D/Scripts/UI/popup_motion.gd")
 
 @export_file("*.tscn") var main_menu_scene := "res://3D/Scenes/Menu/main_menu.tscn"
 @onready var stats: GridContainer = $Center/Panel/Margin/Column/Stats
@@ -36,6 +37,8 @@ func show_results(results: Dictionary, next_level: String) -> void:
 		next_button.text = "Main menu"
 		penalty.text = "Fines paid: %s | Fuel-penalty shortfalls: %s\nRemaining cash: %s. Thank you for driving." % [GameSession.money(results.paid_fines), GameSession.money(results.unpaid_fines), GameSession.money(results.cash)]
 	show()
+	Motion.reveal($Center/Panel)
+	Motion.reveal($Backdrop)
 	next_button.grab_focus()
 
 func _on_next_pressed() -> void:
@@ -43,14 +46,13 @@ func _on_next_pressed() -> void:
 		_on_menu_pressed()
 		return
 	DialogueManager.cancel_dialogue()
-	get_tree().paused = false
+	if SceneTransitions.busy: return
 	if _next_level.is_empty():
 		GameSession.reset_campaign()
-		get_tree().reload_current_scene()
+		SceneTransitions.reload_scene()
 	else:
-		get_tree().change_scene_to_file(_next_level)
+		SceneTransitions.change_scene(_next_level)
 
 func _on_menu_pressed() -> void:
 	DialogueManager.cancel_dialogue()
-	get_tree().paused = false
-	get_tree().change_scene_to_file(main_menu_scene)
+	SceneTransitions.change_scene(main_menu_scene, false)

@@ -18,6 +18,7 @@ config/icon="res://2D (Legacy Gridlock)/Assets/Images/Sprites/Player/icon.svg"
 [autoload]
 
 AudioSettings="*res://3D/Scripts/Audio/audio_settings.gd"
+SceneTransitions="*res://3D/Scripts/UI/scene_transitions.gd"
 TrafficPopulation="*res://3D/Scripts/Environment/TrafficPopulation.gd"
 GameSession="*res://3D/Scripts/Singleton/GameSession.gd"
 TrafficManager="*uid://4h0060gvww73"

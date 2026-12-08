@@ -21,6 +21,7 @@ func run() -> void:
 	session.tutorial_video_seen = true
 	change_scene_to_file("res://3D/Scenes/Campaign/Chapter1.tscn")
 	await scene_changed
+	while root.get_node("SceneTransitions").busy: await process_frame
 	await frames(3)
 	var chapter = current_scene
 	check(chapter.chapter_number == 1 and root.get_node("TrafficPopulation").max_vehicles == clampi(chapter.maximum_npc_vehicles, 1, 20), "Chapter 1 config applies before simulation")
@@ -32,6 +33,7 @@ func run() -> void:
 	session.violation_points = 2
 	reload_current_scene()
 	await scene_changed
+	while root.get_node("SceneTransitions").busy: await process_frame
 	await frames(3)
 	check(session.cash == original_cash and session.violation_points == 0 and session.fines == 0 and session.campaign_history.is_empty(), "failed retry restores opening ledger and cannot add history")
 	var total_delivered := 0
@@ -79,6 +81,7 @@ func run() -> void:
 			var cash: int = session.cash
 			results._on_next_pressed()
 			await scene_changed
+			while root.get_node("SceneTransitions").busy: await process_frame
 			await frames(3)
 			check(session.cash == cash and session.tutorial_video_seen, "next chapter carries wallet and tutorial memory: %d" % number)
 		else:
@@ -87,6 +90,7 @@ func run() -> void:
 			check(summary.delivered == total_delivered and summary.chapters == 5 and summary.violation_points == 1 and summary.paid_fines > 0 and summary.unpaid_fines > 0, "ending aggregates fares, deliveries, fines and penalty shortfalls")
 			results._on_next_pressed()
 			await scene_changed
+			while root.get_node("SceneTransitions").busy: await process_frame
 			check(current_scene.name == "MainMenu" and not paused, "ending returns to the main menu")
 	# The trigger ignores NPCs and fires once per attempt.
 	var trigger = load("res://3D/Scenes/Campaign/StoryTrigger.tscn").instantiate()
@@ -107,6 +111,7 @@ func run() -> void:
 	check(session.campaign_history.is_empty() and session.cash == 10000 and session.violation_points == 0 and session.tutorial_video_seen, "new campaign clears history while retaining tutorial session memory")
 	change_scene_to_file("res://3D/Scenes/World/GameMap.tscn")
 	await scene_changed
+	while root.get_node("SceneTransitions").busy: await process_frame
 	await frames(3)
 	check(current_scene.chapter_number == 0 and current_scene.get_node("MissionManager").remaining_mission_passengers == 2 and root.get_node("TrafficPopulation").max_vehicles == 20, "direct GameMap testing retains ordinary objectives with safe default cap")
 	check(not dialogue.is_dialog_active, "direct map testing does not start campaign dialogue")
@@ -116,6 +121,7 @@ func run() -> void:
 	session.pending_fuel_penalty = true
 	change_scene_to_file("res://3D/Scenes/Campaign/Chapter5.tscn")
 	await scene_changed
+	while root.get_node("SceneTransitions").busy: await process_frame
 	await frames(3)
 	chapter = current_scene
 	var mission = chapter.get_node("MissionManager")

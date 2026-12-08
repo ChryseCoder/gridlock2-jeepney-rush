@@ -12,7 +12,7 @@ func check(ok: bool, message: String):
 		failures += 1
 		push_error(message)
 func frames():
-	for i in 3: await process_frame
+	await create_timer(0.24).timeout
 func escape(echo := false):
 	var event := InputEventKey.new(); event.physical_keycode=KEY_ESCAPE; event.pressed=true; event.echo=echo
 	Input.parse_input_event(event); await frames()
@@ -37,8 +37,8 @@ func run():
 	check(menu.get_node("HelpButton").has_focus(),"closing returns focus to question mark")
 	menu._on_settings_button_pressed();menu._on_help_button_pressed()
 	check(not guide.visible and menu.get_node("HelpButton").disabled,"settings cannot overlap help")
-	menu._on_close_setting_pressed()
-	menu._on_help_button_pressed();guide.close_button.pressed.emit()
+	await menu._on_close_setting_pressed()
+	menu._on_help_button_pressed();guide.close_button.pressed.emit();await frames()
 	check(not guide.visible,"Done closes main-menu help")
 	menu._starting_game=true;menu._on_help_button_pressed()
 	check(not guide.visible,"tutorial transition cannot open help")
@@ -60,18 +60,18 @@ func run():
 	pause_ui._on_help_button_pressed();await frames()
 	guide.close_button.button_down.emit()
 	check(root.get_node("AudioSettings")._click.playing,"Done uses the existing click sound while paused")
-	guide.close_button.pressed.emit()
+	guide.close_button.pressed.emit();await frames()
 	check(paused and not guide.visible,"Done also preserves pause")
 	pause_ui._on_help_button_pressed();pause_ui._on_help_button_pressed()
 	check(guide.keys.get_child_count()==20 and guide.legend.get_child_count()==5,"reopening does not duplicate help content")
-	guide.close_help();await escape()
+	await guide.close_help();await escape()
 	check(not paused and not pause_ui.visible,"a subsequent Escape resumes normally")
-	pause_ui.pause_game();pause_ui._on_help_button_pressed();pause_ui.resume_game();await frames()
+	pause_ui.pause_game();pause_ui._on_help_button_pressed();await pause_ui.resume_game();await frames()
 	check(not guide.visible and not guide.get_node("HelpLayer").visible,"hiding pause clears its help layer")
 	var results:=Control.new();fixture.add_child(results);pause_ui.results_window=results
 	pause_ui.pause_game();pause_ui._on_help_button_pressed()
 	check(not guide.visible,"results screen cannot gain a pause-help overlay")
 	results.hide();pause_ui.pause_game();pause_ui._on_help_button_pressed();results.show();await frames()
 	check(not guide.visible and not pause_ui.visible and paused,"a newly shown results window dismisses pause/help without unpausing")
-	pause_ui.resume_game();fixture.free();await frames()
+	await pause_ui.resume_game();fixture.free();await frames()
 	print("MENU HELP: %d checks; %d failures"%[checks,failures]);quit(1 if failures else 0)

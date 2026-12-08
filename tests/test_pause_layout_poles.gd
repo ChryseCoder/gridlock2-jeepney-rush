@@ -27,7 +27,7 @@ func run():
  pause_ui.pause_game();await frames(3)
  check(paused and pause_layer.visible and economy.visible and dialogue.text_box.visible,"pause covers existing economy and dialogue without destroying them")
  check(dialogue._line_hold_left==before and dialogue.text_box.letter_index==letter_before,"paused dialogue does not advance underneath the overlay")
- pause_ui.resume_game();await frames(2)
+ await pause_ui.resume_game();await frames(2)
  check(not paused and not pause_layer.visible and dialogue.is_dialog_active,"resume restores normal layers and dialogue state")
  var panel:Control=pause_ui.get_node("PauseLayer/PanelContainer")
  check(economy.size.x<=362 and economy.size.y<110,"economy display is compact enough for the top center")
