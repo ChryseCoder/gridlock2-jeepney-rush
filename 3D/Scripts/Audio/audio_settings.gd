@@ -14,6 +14,9 @@ func _ready() -> void:
 			if (value is float or value is int) and is_finite(float(value)):
 				_set_bus(bus, float(value))
 	get_tree().node_added.connect(_node_added)
+	# The initial scene can enter before node_added notifications reach us.
+	# Scan once after startup; later buttons continue to use node_added.
+	call_deferred("_bind_existing_buttons")
 
 func volume(bus: StringName) -> float:
 	var index := AudioServer.get_bus_index(bus)
@@ -42,6 +45,10 @@ func configure_click(clip: AudioStream) -> void:
 
 func play_click() -> void:
 	if _click != null: _click.play_feature()
+
+func _bind_existing_buttons() -> void:
+	for button in get_tree().root.find_children("*", "BaseButton", true, false):
+		_node_added(button)
 
 func _node_added(node: Node) -> void:
 	# button_down precedes scene-changing pressed handlers, including keyboard use.

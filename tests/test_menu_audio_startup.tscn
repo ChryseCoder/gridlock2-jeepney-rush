@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://3D/Scenes/Menu/main_menu.tscn" id="1_menu"]
+[ext_resource type="Script" path="res://tests/test_menu_audio_startup.gd" id="2_test"]
+
+[node name="MainMenu" instance=ExtResource("1_menu")]
+script = ExtResource("2_test")
